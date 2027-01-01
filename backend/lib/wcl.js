@@ -11,10 +11,19 @@ const HYJAL_ENCOUNTER_MAX = 3349;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+function getTokens() {
+  const raw = (process.env.WCL_TOKEN || "").trim();
+  if (!raw) throw new Error("Нет доступа к Warcraft Logs API");
+  const tokens = raw
+    .split(/[\s,]+/)
+    .map((t) => t.trim())
+    .filter(Boolean);
+  if (!tokens.length) throw new Error("Нет доступа к Warcraft Logs API");
+  return tokens;
+}
+
 function getToken() {
-  const env = (process.env.WCL_TOKEN || "").trim();
-  if (env) return env;
-  throw new Error("Нет доступа к Warcraft Logs API");
+  return getTokens()[0];
 }
 
 function hasToken() {
@@ -76,11 +85,57 @@ function paced(task) {
   return run;
 }
 
+const tokenState = new Map();
+let tokenCursor = 0;
+
+function pickToken(exclude = new Set()) {
+  const tokens = getTokens();
+  const now = Date.now();
+  const start = tokenCursor;
+  tokenCursor = (tokenCursor + 1) % tokens.length;
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[(start + i) % tokens.length];
+    if (exclude.has(t)) continue;
+    const state = tokenState.get(t);
+    if (state && state.blockedUntil > now) continue;
+    return t;
+  }
+  return null;
+}
+
+function blockToken(token, ms) {
+  tokenState.set(token, { blockedUntil: Date.now() + Math.max(1000, ms) });
+}
+
+function rateLimitError() {
+  const tokens = getTokens();
+  const now = Date.now();
+  const waits = tokens
+    .map((t) => (tokenState.get(t)?.blockedUntil || 0) - now)
+    .filter((ms) => ms > 0);
+  const minWait = waits.length ? Math.min(...waits) : 0;
+  if (minWait > 0 && minWait < 55 * 60 * 1000) {
+    const mins = Math.max(1, Math.ceil(minWait / 60000));
+    return new Error(`Лимит запросов Warcraft Logs исчерпан. Попробуй позже — примерно через ${mins} мин.`);
+  }
+  return new Error("Лимит запросов Warcraft Logs исчерпан. Попробуй позже — лимит сбрасывается раз в час.");
+}
+
 async function gql(query, variables = {}, opts = {}) {
-  const token = getToken();
-  const tries = opts.tries || 7;
+  const tokens = getTokens();
+  const tries = Math.max(opts.tries || 7, tokens.length * 2);
   let lastErr = null;
+  const failedTokens = new Set();
   for (let attempt = 0; attempt < tries; attempt++) {
+    const token = pickToken(failedTokens);
+    if (!token) {
+      const waits = tokens
+        .map((t) => (tokenState.get(t)?.blockedUntil || 0) - Date.now())
+        .filter((ms) => ms > 0);
+      const minWait = waits.length ? Math.min(...waits) : 0;
+      if (minWait > 0) throw rateLimitError();
+      throw lastErr || new Error("Не удалось получить ответ WCL");
+    }
     try {
       const res = await paced(() =>
         fetch(API_URL, {
@@ -97,14 +152,9 @@ async function gql(query, variables = {}, opts = {}) {
       );
       if (res.status === 429) {
         const retryAfter = Number(res.headers.get("retry-after") || 0);
-        const mins = retryAfter > 0 ? Math.max(1, Math.ceil(retryAfter / 60)) : 0;
-        lastErr = new Error(
-          mins
-            ? `Лимит запросов Warcraft Logs исчерпан. Попробуй позже — примерно через ${mins} мин.`
-            : "Лимит запросов Warcraft Logs исчерпан. Попробуй позже — лимит сбрасывается раз в час."
-        );
-        if (retryAfter > 120) throw lastErr;
-        await sleep(1500 * (attempt + 1));
+        blockToken(token, retryAfter > 0 ? retryAfter * 1000 : 60 * 60 * 1000);
+        failedTokens.add(token);
+        lastErr = rateLimitError();
         continue;
       }
       if (res.status >= 500) {
@@ -121,8 +171,9 @@ async function gql(query, variables = {}, opts = {}) {
       if (json.errors && json.errors.length) {
         const msg = json.errors.map((e) => e.message || String(e)).join("; ");
         if (/rate limit|too many/i.test(msg)) {
-          lastErr = new Error("Лимит запросов Warcraft Logs исчерпан. Попробуй позже — лимит сбрасывается раз в час.");
-          await sleep(2000 * (attempt + 1));
+          blockToken(token, 60 * 60 * 1000);
+          failedTokens.add(token);
+          lastErr = rateLimitError();
           continue;
         }
         throw new Error("WCL API: " + msg.slice(0, 500));
