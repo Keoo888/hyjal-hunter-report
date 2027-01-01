@@ -16,7 +16,13 @@ const { enrichReport } = require("./enrich");
 const { mapLimit } = require("./async");
 
 const JOBS_DIR = path.join(DATA_DIR, "jobs");
-const MAX_CONCURRENT = Math.max(1, Number(process.env.REPORT_CONCURRENCY || 1));
+function intEnv(name, fallback, min, max) {
+  const n = Number(process.env[name]);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.max(min, Math.min(max, Math.floor(n)));
+}
+const MAX_CONCURRENT = intEnv("REPORT_CONCURRENCY", 1, 1, 20);
+const MAX_PENDING = intEnv("MAX_PENDING_JOBS", 10, 1, 100);
 const jobs = new Map();
 const queue = [];
 let active = 0;
@@ -30,6 +36,12 @@ function safeJobId(id) {
   return id;
 }
 
+function playerNameOf(job) {
+  if (job && job.player && typeof job.player === "object") return job.player.name || job.playerName || null;
+  if (job && typeof job.player === "string") return job.player;
+  return (job && job.playerName) || null;
+}
+
 function publicJob(job) {
   return {
     id: job.id,
@@ -38,12 +50,20 @@ function publicJob(job) {
     progressPct: job.progressPct || 0,
     error: job.error || null,
     reportCode: job.reportCode,
-    player: job.player ? job.player.name : job.playerName || null,
+    player: playerNameOf(job),
     createdAt: job.createdAt,
     updatedAt: job.updatedAt,
     resultUrl: job.status === "done" ? `/r/${job.id}` : null,
     summary: job.summary || null,
   };
+}
+
+function pendingCount() {
+  return active + queue.length;
+}
+
+function maxPendingJobs() {
+  return MAX_PENDING;
 }
 
 function persist(job) {
@@ -58,6 +78,18 @@ function updateJob(job, patch) {
 }
 
 function createJob({ code, player, sourceUrl }) {
+  const activeSame = [...jobs.values()].find((j) => {
+    if (j.status !== "queued" && j.status !== "running") return false;
+    if (j.reportCode !== code) return false;
+    const jp = j.player && typeof j.player === "object" ? j.player : null;
+    return (jp && player && jp.id != null && jp.id === player.id) || (playerNameOf(j) && player && playerNameOf(j) === player.name);
+  });
+  if (activeSame) return activeSame;
+  if (pendingCount() >= MAX_PENDING) {
+    const err = new Error("Очередь задач заполнена — попробуй позже");
+    err.code = "QUEUE_FULL";
+    throw err;
+  }
   const id = crypto.randomUUID();
   const now = new Date().toISOString();
   const job = {
@@ -169,7 +201,7 @@ function getJob(id) {
   if (jobs.has(id)) return publicJob(jobs.get(id));
   const disk = readJson(path.join(jobDir(id), "job.json"));
   if (!disk) return null;
-  return disk;
+  return publicJob({ ...disk, id: disk.id || id });
 }
 
 function listJobs(limit = 30) {
@@ -196,13 +228,13 @@ function recoverInterruptedJobs() {
       const file = path.join(jobDir(name), "job.json");
       const job = readJson(file);
       if (!job || (job.status !== "queued" && job.status !== "running")) continue;
-      writeJsonAtomic(file, {
+      writeJsonAtomic(file, publicJob({
         ...job,
         status: "error",
         error: "Сервер был перезапущен до завершения задачи — запусти сборку заново.",
         progress: "Прервано",
         updatedAt: new Date().toISOString(),
-      });
+      }));
     }
   } catch {}
 }
@@ -218,4 +250,4 @@ function reportPath(id, file) {
   return p;
 }
 
-module.exports = { createJob, getJob, listJobs, reportPath };
+module.exports = { createJob, getJob, listJobs, reportPath, pendingCount, maxPendingJobs };

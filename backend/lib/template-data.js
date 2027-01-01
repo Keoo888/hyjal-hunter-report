@@ -77,6 +77,10 @@ function simCastMap(casts) {
   return out;
 }
 
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
 function fmtDateRu(iso) {
   const d = new Date(iso);
   try {
@@ -329,10 +333,10 @@ function buildTemplateData(out) {
   const hmPass = out.summary.hmPass;
   const wisPass = out.summary.wisPass;
   const deathsText = deathFights.length
-    ? deathFights.map((f) => `${f.name} — смерть на ${f.deathTime} с`).join("; ") + " (не ошибка ротации; недолеченный урон)."
+    ? deathFights.map((f) => `${escHtml(f.name)} — смерть на ${f.deathTime} с`).join("; ") + " (не ошибка ротации; недолеченный урон)."
     : "Смертей нет.";
   const feignText = feignFights.length
-    ? feignFights.map((f) => `${f.name} — Feign Death на ${f.feigns.join(", ")} с`).join("; ") + "."
+    ? feignFights.map((f) => `${escHtml(f.name)} — Feign Death на ${f.feigns.join(", ")} с`).join("; ") + "."
     : "";
   const lowWis = out.fights.filter((f) => f.wisdom.pctAny < 90 || f.wisdom.procs === 0);
   const lowHm = out.fights.filter((f) => f.hm.pctAny < 90);

@@ -148,6 +148,8 @@ Environment variables:
 - `REPORT_DATA_DIR` — cache, simulation cache and local jobs directory.
 - `REPORTS_DIR` — output directory for CLI reports.
 - `WOWSIMCLI` — path to the `wowsimcli` binary.
+- `HOST` — local server bind address (default `127.0.0.1`; set `0.0.0.0` explicitly only if you need network access).
+- `MAX_PENDING_JOBS` / `API_RATE_LIMIT` — local queue limit and POST rate limit per minute (defaults: `10` / `20`).
 - `WCL_REQUEST_GAP_MS` / `WCL_REQUEST_CONCURRENCY` — WCL pacing (defaults:
   `300` ms, `3` concurrent requests).
 - `WCL_FETCH_CONCURRENCY` / `WCL_TOP_BOSS_CONCURRENCY` — parallel fight and
@@ -174,6 +176,15 @@ npm test
 - Removed the redundant sleep between event pages (pacing already covers it).
 - Cache writes are atomic with unique temporary files, and interrupted local
   jobs are marked as errors on server restart.
+
+#### Security notes
+
+- `WCL_TOKEN` is read only from the environment or the GitHub Actions secret and is never written to reports, job files or caches; the `wowsimcli` child process gets a filtered environment without tokens, passwords or keys. `.env*`, `backend/data/` and `backend/bin/` are ignored by git.
+- The local server binds to `127.0.0.1` by default (`SERVER_PORT` does not change the bind address). It has no built-in authentication or TLS: do not expose it to the internet without a reverse proxy and auth.
+- `POST /api/reports` requires `Content-Type: application/json`, a matching `Origin` when present and a loopback `Host` for the default bind; it also enforces `MAX_PENDING_JOBS` and `API_RATE_LIMIT`. Duplicate active requests for the same hunter and report return the running job.
+- WCL data is treated as untrusted: strings are HTML-escaped in reports, inline report JSON escapes `<`, U+2028 and U+2029, responses carry CSP and `nosniff`, and report/fight IDs are validated before use in cache paths.
+- `bootstrap-sim.js` verifies the SHA-256 of the downloaded `wowsimcli` binary; `WOWSIMCLI_SKIP_VERIFY=1` is for local debugging only.
+- The GitHub Actions workflow uses `secrets.WCL_TOKEN` and passes issue input through environment variables. Any GitHub user can open a report issue by design; monitor Actions/WCL limits or restrict requesters if needed.
 
 <a name="credits"></a>
 ### Credits
@@ -301,6 +312,8 @@ node backend/generate.js \
 - `REPORT_DATA_DIR` — кэш, кэш симов и локальные задачи.
 - `REPORTS_DIR` — папка для отчётов CLI.
 - `WOWSIMCLI` — путь к бинарю `wowsimcli`.
+- `HOST` — адрес привязки локального сервера (по умолчанию `127.0.0.1`; `0.0.0.0` задавай явно, только если нужен доступ по сети).
+- `MAX_PENDING_JOBS` / `API_RATE_LIMIT` — лимит очереди и лимит POST-запросов в минуту (по умолчанию `10` / `20`).
 - `WCL_REQUEST_GAP_MS` / `WCL_REQUEST_CONCURRENCY` — темп запросов к WCL
   (по умолчанию `300` мс и `3` одновременных запроса).
 - `WCL_FETCH_CONCURRENCY` / `WCL_TOP_BOSS_CONCURRENCY` — параллельная загрузка
@@ -328,6 +341,15 @@ npm test
   интервал).
 - Запись кэша атомарная с уникальными временными файлами; прерванные задачи
   локального сервера помечаются ошибкой при перезапуске.
+
+#### Безопасность
+
+- `WCL_TOKEN` читается только из окружения или секрета GitHub Actions и не попадает в отчёты, файлы задач или кэш; дочерний `wowsimcli` получает очищенное окружение без токенов, паролей и ключей. `.env*`, `backend/data/` и `backend/bin/` игнорируются git.
+- Локальный сервер по умолчанию слушает `127.0.0.1` (`SERVER_PORT` не меняет адрес привязки). Встроенной авторизации и HTTPS нет: не выставляй его в интернет без reverse proxy и авторизации.
+- `POST /api/reports` требует `Content-Type: application/json`, совпадающий `Origin` (если он есть) и loopback `Host` при привязке по умолчанию; действуют `MAX_PENDING_JOBS` и `API_RATE_LIMIT`. Повторная активная заявка на того же охотника и отчёт возвращает уже идущую задачу.
+- Данные WCL считаются недоверенными: строки экранируются в HTML-отчётах, JSON внутри отчёта экранирует `<`, U+2028 и U+2029, ответы получают CSP и `nosniff`, а коды отчётов и id боёв проверяются перед использованием в путях кэша.
+- `bootstrap-sim.js` проверяет SHA-256 скачанного `wowsimcli`; `WOWSIMCLI_SKIP_VERIFY=1` — только для локальной отладки.
+- Workflow GitHub Actions использует `secrets.WCL_TOKEN` и передаёт ввод issue через переменные окружения. Любой пользователь GitHub может открыть issue-заявку (так задумано); следи за лимитами Actions/WCL или ограничь заявителей при необходимости.
 
 <a name="благодарности"></a>
 ### Благодарности

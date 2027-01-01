@@ -15,6 +15,8 @@ const { buildKey, pointsOf, extractCombatant } = require("../lib/build");
 const top = require("../lib/top");
 const sim = require("../lib/sim");
 const prep = require("../lib/prep");
+const { buildTemplateData } = require("../lib/template-data");
+const server = require("../server");
 
 after(() => {
   fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -304,6 +306,70 @@ test("prep helpers recognize consumables and buff rules", () => {
   assert.equal(prep.useKind("Major Mana Potion"), "potion");
   assert.equal(prep.useKind("Explosive Trap"), null);
   assert.ok(prep.SIM_IGNORED_BUFFS.some((b) => b.key === "might"));
+});
+
+test("report HTML escapes WCL fight names in deaths note", () => {
+  const fight = { id: 1, name: '<img src=x onerror=alert(1)>', kill: true, encounterID: 3337, startTime: 0, endTime: 60000, friendlyPlayers: [1] };
+  const meta = {
+    code: "TESTXSS",
+    title: "Test",
+    startTime: 0,
+    fights: [fight],
+    masterData: {
+      abilities: [{ gameID: 75, name: "Auto Shot" }],
+      actors: [
+        { id: 1, type: "Player", subType: "Hunter", name: "Tester" },
+        { id: 2, type: "NPC", name: "Boss" },
+      ],
+    },
+  };
+  const out = analyzeReport({
+    meta,
+    fightData: [{ fight, events: [{ type: "death", targetID: 1, timestamp: 5000 }] }],
+    player: { id: 1, name: "Tester" },
+  });
+  const tpl = buildTemplateData(out);
+  assert.doesNotMatch(tpl.extraNotes.deathsNote, /<img/i);
+  assert.match(tpl.extraNotes.deathsNote, /&lt;img/);
+});
+
+test("cache keys reject invalid report and fight ids", async () => {
+  await assert.rejects(top.fetchTopFight("../bad", 1, "TopGuy"), /Некорректный код/);
+  await assert.rejects(top.fetchPlayerDetails("ABC123", "../bad", "TopGuy"), /Некорректный id боя/);
+  await assert.rejects(wcl.fetchFightEvents("ABC123", { id: "../bad" }), /Некорректный id боя/);
+  assert.match(sim.gearBlock([{ slot: 0, id: 123, enchantId: "1\nitem_swap: evil" }]), /"id":123\}/);
+});
+
+test("sim child processes do not inherit secrets", () => {
+  const prev = process.env.WCL_TOKEN;
+  process.env.WCL_TOKEN = "test-secret-value";
+  try {
+    const env = sim.childEnv();
+    assert.equal(env.WCL_TOKEN, undefined);
+    assert.ok(env.PATH || env.Path);
+  } finally {
+    if (prev === undefined) delete process.env.WCL_TOKEN;
+    else process.env.WCL_TOKEN = prev;
+  }
+});
+
+test("local server enforces host, origin, JSON and rate-limit guards", () => {
+  assert.equal(server.isLoopbackHost("127.0.0.1"), true);
+  assert.equal(server.isLoopbackHost("localhost"), true);
+  assert.equal(server.isLoopbackHost("example.com"), false);
+  assert.equal(server.isAllowedHost({ headers: { host: "127.0.0.1:8787" } }), true);
+  assert.equal(server.isAllowedHost({ headers: { host: "localhost:8787" } }), true);
+  assert.equal(server.isAllowedHost({ headers: { host: "evil.example:8787" } }), false);
+  assert.equal(server.isAllowedOrigin({ headers: { host: "127.0.0.1:8787", origin: "http://127.0.0.1:8787" } }), true);
+  assert.equal(server.isAllowedOrigin({ headers: { host: "127.0.0.1:8787", origin: "http://evil.example" } }), false);
+  assert.equal(server.isAllowedOrigin({ headers: { host: "127.0.0.1:8787", origin: "null" } }), false);
+  assert.equal(server.isJsonContentType({ headers: { "content-type": "application/json; charset=utf-8" } }), true);
+  assert.equal(server.isJsonContentType({ headers: { "content-type": "text/plain" } }), false);
+  const key = "test-rate-limit-" + Date.now();
+  let last;
+  for (let i = 0; i < 21; i++) last = server.checkRateLimit(key);
+  assert.equal(last.allowed, false);
+  assert.ok(last.retryAfter >= 1);
 });
 
 test("mapLimit preserves order and respects concurrency", async () => {

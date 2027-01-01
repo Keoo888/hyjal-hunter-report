@@ -8,6 +8,7 @@ const {
   fetchFightEvents,
   readJson,
   writeJsonAtomic,
+  safeCode,
 } = require("./wcl");
 
 const RANKINGS_DIR = path.join(CACHE_DIR, "_rankings");
@@ -147,6 +148,12 @@ function analyzeTopFight(events, masterData, fight, playerName) {
   };
 }
 
+function safeFightId(value) {
+  const id = Number(value);
+  if (!Number.isInteger(id) || id < 0) throw new Error("Некорректный id боя");
+  return id;
+}
+
 function rankingsPath(encounterID) {
   return path.join(RANKINGS_DIR, `e${Number(encounterID)}.json`);
 }
@@ -154,7 +161,7 @@ function rankingsPath(encounterID) {
 const rankingsInflight = new Map();
 async function fetchRankings(encounterID, opts = {}) {
   const enc = Number(encounterID);
-  if (!enc) return [];
+  if (!Number.isInteger(enc) || enc <= 0) return [];
   const file = rankingsPath(enc);
   if (!opts.fresh) {
     const cached = readJson(file);
@@ -181,6 +188,14 @@ async function fetchRankings(encounterID, opts = {}) {
     const out = [];
     for (const r of arr) {
       if (!r || !r.report || !r.report.code) continue;
+      let reportCode;
+      let fightId;
+      try {
+        reportCode = safeCode(r.report.code);
+        fightId = safeFightId(r.report.fightID);
+      } catch {
+        continue;
+      }
       const key = `${r.name}|${r.server ? r.server.id + ":" + r.server.name : ""}`;
       if (seen.has(key)) continue;
       seen.add(key);
@@ -189,8 +204,8 @@ async function fetchRankings(encounterID, opts = {}) {
         name: r.name,
         amount: +(Number(r.amount) || 0).toFixed(1),
         duration: +((Number(r.duration) || 0) / 1000).toFixed(1),
-        report: r.report.code,
-        fightID: r.report.fightID,
+        report: reportCode,
+        fightID: fightId,
         guild: r.guild ? r.guild.name : null,
         server: r.server ? `${r.server.name}-${r.server.region}` : null,
         bracketData: r.bracketData,
@@ -209,12 +224,16 @@ async function fetchRankings(encounterID, opts = {}) {
 }
 
 function topCacheKey(code, fightID, name) {
+  const safeReport = safeCode(code);
+  const safeFight = safeFightId(fightID);
   const h = crypto.createHash("sha1").update(String(name || "")).digest("hex").slice(0, 10);
-  return path.join(TOP_DIR, `${code}_f${fightID}_${h}.json`);
+  return path.join(TOP_DIR, `${safeReport}_f${safeFight}_${h}.json`);
 }
 
 const topInflight = new Map();
 async function fetchTopFight(code, fightID, playerName) {
+  code = safeCode(code);
+  fightID = safeFightId(fightID);
   const file = topCacheKey(code, fightID, playerName);
   const cached = readJson(file);
   if (cached && cached.stats) return cached;
@@ -238,11 +257,15 @@ async function fetchTopFight(code, fightID, playerName) {
 }
 
 function pdCacheKey(code, fightID) {
-  return path.join(PD_DIR, `${code}_f${fightID}.json`);
+  const safeReport = safeCode(code);
+  const safeFight = safeFightId(fightID);
+  return path.join(PD_DIR, `${safeReport}_f${safeFight}.json`);
 }
 
 const pdInflight = new Map();
 async function fetchPlayerDetails(code, fightID, playerName) {
+  code = safeCode(code);
+  fightID = safeFightId(fightID);
   const file = pdCacheKey(code, fightID);
   let cached = readJson(file);
   if (!cached || !cached.players) {

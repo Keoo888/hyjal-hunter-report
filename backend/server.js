@@ -7,18 +7,86 @@ const {
   resolvePlayer,
   listHyjalFights,
 } = require("./lib/wcl");
-const { createJob, getJob, listJobs, reportPath } = require("./lib/jobs");
+const { createJob, getJob, listJobs, reportPath, pendingCount, maxPendingJobs } = require("./lib/jobs");
 const { hasSimCli } = require("./lib/sim");
 
 const PUBLIC_DIR = path.join(__dirname, "public");
-const HOST = process.env.HOST || (process.env.SERVER_PORT ? "0.0.0.0" : "127.0.0.1");
-const PORT = Number(process.env.PORT || process.env.SERVER_PORT || 8787);
+const HOST = process.env.HOST || "127.0.0.1";
+const rawPort = Number(process.env.PORT || process.env.SERVER_PORT || 8787);
+const PORT = Number.isInteger(rawPort) && rawPort >= 0 && rawPort <= 65535 ? rawPort : 8787;
 const MAX_BODY = 64 * 1024;
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const rawRateLimit = Number(process.env.API_RATE_LIMIT);
+const API_RATE_LIMIT = Number.isFinite(rawRateLimit) ? Math.max(1, Math.min(10000, Math.floor(rawRateLimit))) : 20;
+const rateBuckets = new Map();
+
+function normalizeHost(host) {
+  return String(host || "").trim().toLowerCase().replace(/^\[|\]$/g, "");
+}
+
+function isLoopbackHost(host) {
+  const h = normalizeHost(host);
+  return h === "localhost" || h === "127.0.0.1" || h === "::1";
+}
+
+function hostHeaderName(req) {
+  const raw = req.headers && req.headers.host;
+  if (!raw) return null;
+  try {
+    return normalizeHost(new URL("http://" + raw).hostname);
+  } catch {
+    return null;
+  }
+}
+
+function isAllowedHost(req) {
+  if (!isLoopbackHost(HOST)) return true;
+  const h = hostHeaderName(req);
+  return !!h && isLoopbackHost(h);
+}
+
+function isJsonContentType(req) {
+  const ct = String((req.headers && req.headers["content-type"]) || "").split(";")[0].trim().toLowerCase();
+  return ct === "application/json";
+}
+
+function isAllowedOrigin(req) {
+  const origin = req.headers && req.headers.origin;
+  if (!origin) return true;
+  if (origin === "null") return false;
+  try {
+    const o = new URL(origin);
+    if (o.protocol !== "http:" && o.protocol !== "https:") return false;
+    return o.host.toLowerCase() === String(req.headers.host || "").toLowerCase();
+  } catch {
+    return false;
+  }
+}
+
+function checkRateLimit(key) {
+  const now = Date.now();
+  const bucket = rateBuckets.get(key);
+  if (!bucket || now - bucket.start >= RATE_LIMIT_WINDOW_MS) {
+    rateBuckets.set(key, { start: now, count: 1 });
+    if (rateBuckets.size > 1000) {
+      for (const [k, b] of rateBuckets) {
+        if (now - b.start >= RATE_LIMIT_WINDOW_MS) rateBuckets.delete(k);
+      }
+    }
+    return { allowed: true, retryAfter: 0 };
+  }
+  bucket.count++;
+  if (bucket.count > API_RATE_LIMIT) {
+    return { allowed: false, retryAfter: Math.max(1, Math.ceil((RATE_LIMIT_WINDOW_MS - (now - bucket.start)) / 1000)) };
+  }
+  return { allowed: true, retryAfter: 0 };
+}
 
 function baseHeaders(extra = {}) {
   return {
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
     ...extra,
   };
 }
@@ -28,33 +96,43 @@ function send(res, status, body, headers = {}) {
   res.end(body);
 }
 
-function sendJson(res, status, obj) {
-  res.writeHead(status, baseHeaders({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }));
+function sendJson(res, status, obj, extraHeaders = {}) {
+  res.writeHead(status, baseHeaders({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...extraHeaders }));
   res.end(JSON.stringify(obj));
 }
 
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let size = 0;
+    let done = false;
     const chunks = [];
+    const fail = (e) => {
+      if (done) return;
+      done = true;
+      reject(e);
+    };
     req.on("data", (c) => {
+      if (done) return;
       size += c.length;
       if (size > MAX_BODY) {
-        reject(new Error("Слишком большой запрос"));
-        req.destroy();
+        const e = new Error("Слишком большой запрос");
+        e.statusCode = 413;
+        fail(e);
         return;
       }
       chunks.push(c);
     });
     req.on("end", () => {
+      if (done) return;
       try {
         const raw = Buffer.concat(chunks).toString("utf8");
         resolve(raw ? JSON.parse(raw) : {});
       } catch {
-        reject(new Error("Некорректный JSON"));
+        fail(new Error("Некорректный JSON"));
       }
     });
-    req.on("error", reject);
+    req.on("aborted", () => fail(new Error("Запрос прерван")));
+    req.on("error", fail);
   });
 }
 
@@ -67,6 +145,7 @@ function serveFile(res, file, contentType, extraHeaders = {}) {
 }
 
 async function handle(req, res) {
+  if (!isAllowedHost(req)) return sendJson(res, 403, { error: "Доступ разрешён только с localhost" });
   const url = new URL(req.url, "http://localhost");
   const pathname = url.pathname;
 
@@ -86,11 +165,32 @@ async function handle(req, res) {
   }
 
   if (req.method === "POST" && pathname === "/api/reports") {
+    if (!isJsonContentType(req)) return sendJson(res, 415, { error: "Ожидается Content-Type: application/json" });
+    if (!isAllowedOrigin(req)) return sendJson(res, 403, { error: "Запрос с другого origin отклонён" });
+    const limit = checkRateLimit(req.socket.remoteAddress || "local");
+    if (!limit.allowed) {
+      return sendJson(res, 429, { error: "Слишком много запросов — попробуй позже" }, { "Retry-After": String(limit.retryAfter) });
+    }
+    if (pendingCount() >= maxPendingJobs()) {
+      return sendJson(res, 429, { error: "Очередь задач заполнена — попробуй позже" });
+    }
     let body;
     try {
       body = await readBody(req);
     } catch (e) {
-      return sendJson(res, 400, { error: e.message });
+      return sendJson(res, e.statusCode || 400, { error: e.message });
+    }
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return sendJson(res, 400, { error: "Ожидается JSON-объект" });
+    }
+    if (typeof body.url !== "string") {
+      return sendJson(res, 400, { error: "Вставь ссылку на отчёт Warcraft Logs" });
+    }
+    if (body.player != null && typeof body.player !== "string") {
+      return sendJson(res, 400, { error: "Имя охотника должно быть строкой" });
+    }
+    if (typeof body.player === "string" && body.player.length > 100) {
+      return sendJson(res, 400, { error: "Слишком длинное имя охотника" });
     }
     let input;
     try {
@@ -121,11 +221,17 @@ async function handle(req, res) {
     if (!kills.length) {
       return sendJson(res, 400, { error: `У охотника ${resolved.player.name} нет киллов Hyjal Summit в этом отчёте` });
     }
-    const job = createJob({
-      code: input.code,
-      player: resolved.player,
-      sourceUrl: input.url,
-    });
+    let job;
+    try {
+      job = createJob({
+        code: input.code,
+        player: resolved.player,
+        sourceUrl: input.url,
+      });
+    } catch (e) {
+      if (e && e.code === "QUEUE_FULL") return sendJson(res, 429, { error: e.message });
+      throw e;
+    }
     return sendJson(res, 202, { jobId: job.id, status: job.status });
   }
 
@@ -143,13 +249,14 @@ async function handle(req, res) {
     if (isData) return serveFile(res, file, "application/json; charset=utf-8", { "Cache-Control": "no-store" });
     return serveFile(res, file, "text/html; charset=utf-8", {
       "Cache-Control": "no-store",
-      "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'",
+      "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'",
     });
   }
 
   if (req.method === "GET" && (pathname === "/" || pathname === "/index.html")) {
     return serveFile(res, path.join(PUBLIC_DIR, "index.html"), "text/html; charset=utf-8", {
-      "Content-Security-Policy": "default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'",
+      "Cache-Control": "no-store",
+      "Content-Security-Policy": "default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'",
     });
   }
 
@@ -169,6 +276,13 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`Backend: http://${HOST}:${PORT}`);
-});
+if (require.main === module) {
+  server.listen(PORT, HOST, () => {
+    console.log(`Backend: http://${HOST}:${PORT}`);
+    if (!isLoopbackHost(HOST)) {
+      console.warn("Внимание: backend доступен не только с localhost — не выставляй его в интернет без авторизации и HTTPS.");
+    }
+  });
+}
+
+module.exports = { server, isLoopbackHost, isAllowedHost, isAllowedOrigin, isJsonContentType, checkRateLimit };

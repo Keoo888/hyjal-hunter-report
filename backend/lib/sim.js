@@ -81,6 +81,15 @@ const NAME_FIX = {
   13965: "Blackhand's Breadth",
 };
 
+function childEnv() {
+  const env = {};
+  for (const [k, v] of Object.entries(process.env)) {
+    if (/TOKEN|SECRET|PASSWORD|CREDENTIAL|AUTH|COOKIE|API_KEY/i.test(k)) continue;
+    env[k] = v;
+  }
+  return env;
+}
+
 function ensureCliExecutable() {
   if (process.platform === "win32") return;
   try {
@@ -105,7 +114,7 @@ function hasSimCli() {
 function runCliWithStdin(args, input, timeoutMs = TIMEOUT_MS) {
   ensureCliExecutable();
   return new Promise((resolve, reject) => {
-    const child = spawn(CLI, args, { stdio: ["pipe", "pipe", "pipe"] });
+    const child = spawn(CLI, args, { stdio: ["pipe", "pipe", "pipe"], env: childEnv() });
     const out = [];
     const err = [];
     let finished = false;
@@ -191,13 +200,16 @@ function gearBlock(gear) {
   let block = "gear:\n";
   for (const g of gear || []) {
     const slot = SLOT_KEYS[g.slot];
-    if (!slot || !g.id) continue;
-    if (g.id === 226885) {
-      block += `  ${slot.padEnd(10)} kindred_bands${g.enchantId ? " + bracer_agility_7656" : ""}\n`;
+    const id = Number(g && g.id);
+    if (!slot || !Number.isInteger(id) || id <= 0) continue;
+    const enchantId = Number(g && g.enchantId);
+    const hasEnchant = Number.isInteger(enchantId) && enchantId > 0;
+    if (id === 226885) {
+      block += `  ${slot.padEnd(10)} kindred_bands${hasEnchant ? " + bracer_agility_7656" : ""}\n`;
       continue;
     }
-    const ench = g.enchantId ? `,"enchant":${ENCHANT_MAP[g.enchantId] || g.enchantId}` : "";
-    block += `  ${slot.padEnd(10)} \`{"id":${g.id}${ench}}\`\n`;
+    const ench = hasEnchant ? `,"enchant":${ENCHANT_MAP[enchantId] || enchantId}` : "";
+    block += `  ${slot.padEnd(10)} \`{"id":${id}${ench}}\`\n`;
   }
   block += "  bonus_stats()\n";
   return block;
@@ -270,7 +282,7 @@ async function runSimText(simlText, iterations = ITERATIONS) {
   fs.writeFileSync(inFile, simlText);
   try {
     ensureCliExecutable();
-    await execFileAsync(CLI, ["sim", "--infile", inFile, "--outfile", outFile], { timeout: TIMEOUT_MS, maxBuffer: 32 * 1024 * 1024 });
+    await execFileAsync(CLI, ["sim", "--infile", inFile, "--outfile", outFile], { timeout: TIMEOUT_MS, maxBuffer: 32 * 1024 * 1024, env: childEnv() });
   } catch (e) {
     throw new Error(`wowsimcli: ${String((e && e.stderr) || (e && e.message) || e).slice(0, 300)}`);
   }
@@ -517,6 +529,7 @@ async function enrichSim({ data, buildCompare, progress }) {
 }
 
 module.exports = {
+  childEnv,
   enrichSim,
   hasSimCli,
   runSimText,

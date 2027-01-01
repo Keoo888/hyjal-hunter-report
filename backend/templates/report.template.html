@@ -4330,7 +4330,7 @@ sup a {
       return p >= 85 ? "ok" : p >= 70 ? "warn" : "bad";
     }
     function topReportLink(t) {
-      return `<a href="https://www.warcraftlogs.com/reports/${esc(t.report)}#fight=${t.fightID}" target="_blank" rel="noopener">WCL ↗</a>`;
+      return `<a href="https://www.warcraftlogs.com/reports/${esc(t.report)}#fight=${esc(t.fightID)}" target="_blank" rel="noopener noreferrer">WCL ↗</a>`;
     }
     function topFallback() {
       const fights = DATA.fights || [];
@@ -4515,7 +4515,7 @@ sup a {
         const diff = Math.abs(t.dps - t.rankingDps) / t.rankingDps;
         const evNote = diff > 0.02 ? `<br><span title="Сумма событий WCL включает урон от механик/окружения или другое окно боя; рейтинг WCL — основной">по событиям: ${fmt(t.dps, 1)} DPS</span>` : "";
         cards.push(`<div class="top-card">
-          <div class="rk">#${t.rank} в WCL</div>
+          <div class="rk">#${esc(t.rank)} в WCL</div>
           <div class="nm">${esc(t.name)}</div>
           <div class="dps">${fmt(t.rankingDps, 1)}<span>DPS</span></div>
           <div class="meta">${fmt(t.dur, 1)} с · ${esc([t.guild, t.server].filter(Boolean).join(" · ") || "—")}<br>${topReportLink(t)}${evNote}</div>
@@ -4554,12 +4554,12 @@ sup a {
       document.querySelector("#top-cpm-table tbody").innerHTML = rows.join("") || `<tr><td colspan="5" class="muted">-</td></tr>`;
       const rt = b.rankingsTop || [];
       document.querySelector("#top-rank-table tbody").innerHTML = rt.map((r) => `<tr>
-        <td>${r.rank}</td>
+        <td>${esc(r.rank)}</td>
         <td><strong>${esc(r.name)}</strong></td>
         <td class="tiny muted">${esc([r.guild, r.server].filter(Boolean).join(" · ") || "—")}</td>
         <td class="num">${fmt(r.amount, 1)}</td>
         <td class="num">${fmt(r.duration, 1)}</td>
-        <td class="tiny"><a href="https://www.warcraftlogs.com/reports/${esc(r.report)}#fight=${r.fightID}" target="_blank" rel="noopener">${esc(r.report)} ↗</a></td>
+        <td class="tiny"><a href="https://www.warcraftlogs.com/reports/${esc(r.report)}#fight=${esc(r.fightID)}" target="_blank" rel="noopener noreferrer">${esc(r.report)} ↗</a></td>
       </tr>`).join("") || `<tr><td colspan="6" class="muted">-</td></tr>`;
     }
     function renderTopCompare() {
@@ -4744,7 +4744,7 @@ sup a {
             const pillCls = key === "lone" ? "lone" : key === "focused" ? "focused" : "hybrid";
             return `<tr>
               <td><div class="boss-name">${bossIc(sTop.short)}<span>${esc(bossFull(sTop.short, sTop.boss))}</span></div><div class="tiny muted">топ-1: ${fmt(sTop.dur, 0)} с · ср. ${sTop.avgTargets.toFixed(1)} цел.</div></td>
-              <td><span class="player">${esc(sTop.player)}</span> <span class="build-pill ${pillCls}">${esc(buildName(key))}</span><div class="tiny muted">${sTop.ilvl != null ? sTop.ilvl : "-"} ilvl · T1 ${sTop.setPieces != null ? sTop.setPieces : "-"}</div></td>
+              <td><span class="player">${esc(sTop.player)}</span> <span class="build-pill ${pillCls}">${esc(buildName(key))}</span><div class="tiny muted">${sTop.ilvl != null ? esc(sTop.ilvl) : "-"} ilvl · T1 ${sTop.setPieces != null ? esc(sTop.setPieces) : "-"}</div></td>
               <td class="num"><strong>${fmt(sTop.actualDps, 0)}</strong></td>
               <td class="num">${fmt(sTop.simDps, 0)}<div class="tiny muted">± ${fmt(sTop.simStdev, 0)}</div></td>
               <td class="num"><span class="${cls}">${sTop.deltaPct > 0 ? "+" : ""}${fmt(sTop.deltaPct, 1)}%</span><div class="tiny muted">сим ${sTop.targets} цел.</div></td>
@@ -4754,7 +4754,7 @@ sup a {
           }
           return `<tr>
             <td><div class="boss-name">${bossIc(b.short)}<span>${esc(bossFull(b.short, b.boss))}</span></div><div class="tiny muted">топ-1: ${fmt(t.dur, 0)} с</div></td>
-            <td><span class="player">${esc(t.name)}</span> <span class="build-pill ${key === "lone" ? "lone" : key === "focused" ? "focused" : "hybrid"}">${esc(buildName(key))}</span><div class="tiny muted">${t.ilvl != null ? t.ilvl : "-"} ilvl · T1 ${t.setPieces != null ? t.setPieces : "-"}</div></td>
+            <td><span class="player">${esc(t.name)}</span> <span class="build-pill ${key === "lone" ? "lone" : key === "focused" ? "focused" : "hybrid"}">${esc(buildName(key))}</span><div class="tiny muted">${t.ilvl != null ? esc(t.ilvl) : "-"} ilvl · T1 ${t.setPieces != null ? esc(t.setPieces) : "-"}</div></td>
             <td class="num"><strong>${fmt(t.rankingDps, 0)}</strong></td>
             <td class="num">-</td>
             <td class="num muted">-</td>
@@ -4798,7 +4798,7 @@ sup a {
       const st2 = simVal("st_no_hawk");
       const hawkNoHawkArcane = st2 && st2.casts && typeof st2.casts["Arcane Shot"] === "number" ? st2.casts["Arcane Shot"] : null;
       document.getElementById("build-egor-list").innerHTML = `
-        <li><strong>Таланты:</strong> ${eg.points.bm} BM / ${eg.points.mm} MM / ${eg.points.sv} SV, ${esc(buildLabel)}; ${isLone ? "без пета и Hawk" : "пет + Hawk"}.</li>
+        <li><strong>Таланты:</strong> ${esc(eg.points.bm)} BM / ${esc(eg.points.mm)} MM / ${esc(eg.points.sv)} SV, ${esc(buildLabel)}; ${isLone ? "без пета и Hawk" : "пет + Hawk"}.</li>
         <li><strong>Сим:</strong> ${curSt != null ? `${fmt(curSt, 0)} на 1 цели / ${fmtOrDash(curTwo)} на 2 целях / ${fmtOrDash(curFour)} на 4+ целях` : "-"}${curSt != null && dps("st_no_pet") != null ? `; без пета ${signed(pct(dps("st_no_pet"), curSt))} на 1 цели, без Hawk ${signed(pct(dps("st_no_hawk"), curSt))} на 1 цели` : ""}.</li>
         <li><strong>Пет и Hawk:</strong> ${isLone ? "Lone Wolf — без пета и Hawk." : `пет ${fmt(DATA.meta.petDps)} DPS; бои с петом: ${petFights.length} из ${fights.length}; Hawk использовался в ${hawkFights.length} из ${fights.length} боёв.`}</li>
         <li><strong>Hawk и Arcane Shot:</strong> ${ownSt ? (isLone ? `Lone Wolf: Arcane Shot ${ownArcane != null ? ownArcane : "-"} за 180 с (${ownArcane != null ? (ownArcane / 3).toFixed(1) : "-"}/мин).` : `Сим на 1 цели: ${ownHawk != null ? ownHawk : "-"} Hawk + ${ownArcane != null ? ownArcane : "-"} Arcane за 180 с${ownHawk != null && ownArcane != null ? ` (${((ownHawk + ownArcane) / 3).toFixed(1)} каста/мин)` : ""}${hawkNoHawkArcane != null ? `; без Hawk — ${hawkNoHawkArcane} Arcane` : ""}. Summon Hawk и Arcane Shot делят 6-секундное КД.`) : "-"}</li>
@@ -5028,7 +5028,7 @@ sup a {
           const bosses = (it.bosses || []).map((b) => `<span class="prep-chip ${bossCls}">${esc(b.name || b.short)}${b.detail ? " — " + esc(b.detail) : ""}</span>`).join("");
           const evidence = (it.evidence || []).map((e) => `<span class="chip">${esc(e)}</span>`).join("");
           const action = it.actionTab
-            ? `<button type="button" class="btn small audit-action" data-audit-tab="${esc(it.actionTab)}"${it.actionBossId ? ` data-audit-boss="${it.actionBossId}"` : ""}>${esc(it.actionLabel || "Открыть")} →</button>`
+            ? `<button type="button" class="btn small audit-action" data-audit-tab="${esc(it.actionTab)}"${it.actionBossId ? ` data-audit-boss="${esc(it.actionBossId)}"` : ""}>${esc(it.actionLabel || "Открыть")} →</button>`
             : "";
           return `<div class="audit-item ${esc(it.status)}">
             <div class="audit-item-head">

@@ -377,8 +377,13 @@ function readJson(file) {
 function writeJsonAtomic(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const tmp = `${file}.${process.pid}.${Date.now()}.${crypto.randomBytes(4).toString("hex")}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(value));
-  fs.renameSync(tmp, file);
+  try {
+    fs.writeFileSync(tmp, JSON.stringify(value));
+    fs.renameSync(tmp, file);
+  } catch (e) {
+    try { fs.unlinkSync(tmp); } catch {}
+    throw e;
+  }
 }
 
 const META_QUERY = `query($code: String) {
@@ -444,12 +449,14 @@ const EVENTS_QUERY = `query($code: String, $fightIDs: [Int], $start: Float, $end
 const eventsInflight = new Map();
 async function fetchFightEvents(code, fight, opts = {}) {
   code = safeCode(code);
-  const file = path.join(cacheDir(code), `f${fight.id}.json`);
+  const fightId = Number(fight && fight.id);
+  if (!Number.isInteger(fightId) || fightId < 0) throw new Error("Некорректный id боя");
+  const file = path.join(cacheDir(code), `f${fightId}.json`);
   if (!opts.fresh) {
     const cached = readJson(file);
     if (cached && cached.fight && Array.isArray(cached.events)) return cached;
   }
-  const flightKey = `${code}:${fight.id}`;
+  const flightKey = `${code}:${fightId}`;
   if (!opts.fresh && eventsInflight.has(flightKey)) return eventsInflight.get(flightKey);
   const task = (async () => {
     let all = [];
@@ -458,7 +465,7 @@ async function fetchFightEvents(code, fight, opts = {}) {
     do {
       const data = await gql(EVENTS_QUERY, {
         code,
-        fightIDs: [fight.id],
+        fightIDs: [fightId],
         start: next || fight.startTime,
         end: fight.endTime,
       });

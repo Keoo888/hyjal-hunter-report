@@ -42,7 +42,7 @@ node backend/generate.js --url "https://www.warcraftlogs.com/reports/CODE" --pla
 | Метод | Путь | Назначение |
 | --- | --- | --- |
 | `GET` | `/api/health` | Проверка сервера и наличия `wowsimcli`. |
-| `POST` | `/api/reports` | Запуск сборки по `{ "url": "...", "player": "..." }`. Если в логе несколько охотников, возвращает `needsPlayer` и список кандидатов. |
+| `POST` | `/api/reports` | Запуск сборки по `{ "url": "...", "player": "..." }`. Нужен `Content-Type: application/json`; если в логе несколько охотников, возвращает `needsPlayer` и список кандидатов. |
 | `GET` | `/api/jobs` | Последние задачи (до 30, новые первыми). |
 | `GET` | `/api/jobs/:id` | Статус, прогресс, ошибка или результат задачи. |
 | `GET` | `/r/:id` | Готовый HTML-отчёт задачи. |
@@ -56,6 +56,10 @@ node backend/generate.js --url "https://www.warcraftlogs.com/reports/CODE" --pla
 | Переменная | По умолчанию | Назначение |
 | --- | --- | --- |
 | `WCL_TOKEN` | — | Токен WCL или пары `client_id:client_secret` через запятую/пробел. Не коммитить. |
+| `HOST` | `127.0.0.1` | Адрес привязки локального сервера. `0.0.0.0` задавай только осознанно: встроенной авторизации нет. |
+| `PORT` / `SERVER_PORT` | `8787` | Порт локального сервера. |
+| `MAX_PENDING_JOBS` | `10` | Максимум задач в очереди и работе; сверх лимита `POST /api/reports` отвечает 429. |
+| `API_RATE_LIMIT` | `20` | Лимит `POST /api/reports` с одного IP в минуту. |
 | `REPORT_DATA_DIR` | `backend/data` | Кэш WCL, кэш симов, временные файлы и локальные задачи. |
 | `REPORTS_DIR` | `reports` | Куда CLI пишет готовые отчёты. |
 | `WOWSIMCLI` | поиск в `backend/bin` / `wowsimcli/` | Путь к бинарю `wowsimcli`. |
@@ -81,7 +85,7 @@ node backend/generate.js --url "https://www.warcraftlogs.com/reports/CODE" --pla
 - `_rankings/e<encounterID>.json` — `characterRankings` с TTL 6 часов и fallback на устаревший кэш при лимите WCL;
 - `_top/<report>_f<fight>_<hash>.json` — разобранная статистика боя топа;
 - `_pd/<report>_f<fight>.json` — `playerDetails` с гиром и талантами;
-- `_sim/*.json` — результаты `wowsimcli` по хэшу `.siml` и APL.
+- `_sim/*.json` — результаты `wowsimcli` по хэшу входных данных (`.siml` и APL); одинаковые входы не пересчитываются.
 
 Оптимизации:
 
@@ -93,6 +97,16 @@ node backend/generate.js --url "https://www.warcraftlogs.com/reports/CODE" --pla
 - При 429 ключ блокируется до `Retry-After` или на час; при наличии других ключей запрос уходит на следующий. Ошибка лимита показывает, сколько осталось ждать сброса.
 
 Кэш можно безопасно удалить: следующий запуск перекачает данные из WCL.
+
+## Безопасность
+
+- `WCL_TOKEN` читается только из окружения или секрета GitHub Actions и не записывается в отчёты, `meta.json`, `job.json` или кэш. Дочерний `wowsimcli` запускается с очищенным окружением без токенов, паролей и ключей. `.env*`, `backend/data/` и `backend/bin/` добавлены в `.gitignore`.
+- Локальный сервер по умолчанию слушает только `127.0.0.1`; `SERVER_PORT` не меняет адрес привязки. Для доступа из сети задай `HOST=0.0.0.0` явно. Встроенной авторизации и HTTPS нет — не выставляй сервер в интернет без reverse proxy и авторизации.
+- `POST /api/reports` принимает только `Content-Type: application/json`, проверяет совпадение `Origin` с `Host` (если браузер прислал `Origin`) и при loopback-привязке — loopback `Host` (защита от DNS rebinding). Действуют лимит очереди `MAX_PENDING_JOBS` и лимит запросов `API_RATE_LIMIT`; повторная заявка на того же охотника в том же отчёте возвращает уже идущую задачу.
+- Данные WCL считаются недоверенными: строки экранируются при сборке HTML (включая имена боёв, игроков и гильдий), JSON отчёта сериализуется с экранированием `<`, U+2028 и U+2029, а страницы отдаются с CSP и `X-Content-Type-Options: nosniff`. Отчёт не делает внешних запросов; ссылки на WCL открываются с `rel="noopener noreferrer"`.
+- Коды отчётов и id боёв проверяются перед использованием в путях кэша; временные файлы атомарной записи удаляются при ошибке.
+- `bootstrap-sim.js` скачивает `wowsimcli` с проверкой SHA-256; `WOWSIMCLI_SKIP_VERIFY=1` отключает проверку и подходит только для локальной отладки.
+- GitHub Actions workflow берёт `WCL_TOKEN` из `secrets` и передаёт ввод issue через переменные окружения, а не в shell. Открывать issue-заявки может любой пользователь GitHub (это включено намеренно); при необходимости ограничь круг заявителей или следи за лимитами Actions/WCL.
 
 ## Тесты
 
