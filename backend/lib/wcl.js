@@ -5,25 +5,47 @@ const ROOT = path.resolve(__dirname, "..", "..");
 const DATA_DIR = process.env.REPORT_DATA_DIR || path.join(__dirname, "..", "data");
 const CACHE_DIR = path.join(DATA_DIR, "cache");
 const API_URL = process.env.WCL_API_URL || "https://www.warcraftlogs.com/api/v2/user";
+const CLIENT_API_URL =
+  process.env.WCL_CLIENT_API_URL ||
+  (API_URL.endsWith("/user") ? API_URL.slice(0, -5) + "/client" : "https://www.warcraftlogs.com/api/v2/client");
+const OAUTH_URL = process.env.WCL_OAUTH_URL || "https://www.warcraftlogs.com/oauth/token";
 const REQUEST_GAP_MS = Number(process.env.WCL_REQUEST_GAP_MS || 300);
 const HYJAL_ENCOUNTER_MIN = 3337;
 const HYJAL_ENCOUNTER_MAX = 3349;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function getTokens() {
+function getEntries() {
   const raw = (process.env.WCL_TOKEN || "").trim();
   if (!raw) throw new Error("Нет доступа к Warcraft Logs API");
-  const tokens = raw
+  const entries = raw
     .split(/[\s,]+/)
     .map((t) => t.trim())
     .filter(Boolean);
-  if (!tokens.length) throw new Error("Нет доступа к Warcraft Logs API");
-  return tokens;
+  if (!entries.length) throw new Error("Нет доступа к Warcraft Logs API");
+  return entries;
+}
+
+function parseCredential(entry) {
+  const idx = entry.indexOf(":");
+  if (idx > 0) {
+    return {
+      key: entry,
+      kind: "client",
+      clientId: entry.slice(0, idx),
+      clientSecret: entry.slice(idx + 1),
+      endpoint: CLIENT_API_URL,
+    };
+  }
+  return { key: entry, kind: "token", token: entry, endpoint: API_URL };
+}
+
+function getCredentials() {
+  return getEntries().map(parseCredential);
 }
 
 function getToken() {
-  return getTokens()[0];
+  return getEntries()[0];
 }
 
 function hasToken() {
@@ -85,33 +107,75 @@ function paced(task) {
   return run;
 }
 
-const tokenState = new Map();
-let tokenCursor = 0;
+const credState = new Map();
+let credCursor = 0;
 
-function pickToken(exclude = new Set()) {
-  const tokens = getTokens();
+function stateFor(cred) {
+  let state = credState.get(cred.key);
+  if (!state) {
+    state = { blockedUntil: 0, accessToken: null, expiresAt: 0, endpoint: cred.endpoint };
+    credState.set(cred.key, state);
+  }
+  return state;
+}
+
+async function accessTokenFor(cred) {
+  if (cred.kind !== "client") return cred.token;
+  const state = stateFor(cred);
+  if (state.accessToken && state.expiresAt > Date.now() + 30000) return state.accessToken;
+  const basic = Buffer.from(`${cred.clientId}:${cred.clientSecret}`).toString("base64");
+  const res = await paced(() =>
+    fetch(OAUTH_URL, {
+      method: "POST",
+      headers: {
+        authorization: "Basic " + basic,
+        "content-type": "application/x-www-form-urlencoded",
+        accept: "application/json",
+        "user-agent": "hyjal-hunter-report/1.0",
+      },
+      body: "grant_type=client_credentials",
+      signal: AbortSignal.timeout(45000),
+    })
+  );
+  if (!res.ok) {
+    if (res.status === 401 || res.status === 403) {
+      throw new Error("WCL отклонил Client ID/Secret. Проверь пару и для Forever нажми Use New Limits у клиента");
+    }
+    throw new Error(`WCL OAuth вернул HTTP ${res.status}`);
+  }
+  const json = await res.json();
+  if (!json || !json.access_token) throw new Error("WCL OAuth не вернул access_token");
+  state.accessToken = json.access_token;
+  state.expiresAt = Date.now() + Math.max(60, Number(json.expires_in) || 3500) * 1000;
+  return state.accessToken;
+}
+
+function pickCredential(exclude = new Set()) {
+  const creds = getCredentials();
   const now = Date.now();
-  const start = tokenCursor;
-  tokenCursor = (tokenCursor + 1) % tokens.length;
-  for (let i = 0; i < tokens.length; i++) {
-    const t = tokens[(start + i) % tokens.length];
-    if (exclude.has(t)) continue;
-    const state = tokenState.get(t);
-    if (state && state.blockedUntil > now) continue;
-    return t;
+  const start = credCursor;
+  credCursor = (credCursor + 1) % creds.length;
+  for (let i = 0; i < creds.length; i++) {
+    const cred = creds[(start + i) % creds.length];
+    if (exclude.has(cred.key)) continue;
+    const state = stateFor(cred);
+    if (state.blockedUntil > now) continue;
+    return cred;
   }
   return null;
 }
 
-function blockToken(token, ms) {
-  tokenState.set(token, { blockedUntil: Date.now() + Math.max(1000, ms) });
+function blockCredential(key, ms) {
+  const state = credState.get(key) || { blockedUntil: 0, accessToken: null, expiresAt: 0, endpoint: null };
+  state.blockedUntil = Date.now() + Math.max(1000, ms);
+  credState.set(key, state);
 }
 
 function rateLimitError() {
-  const tokens = getTokens();
+  const creds = getCredentials();
   const now = Date.now();
-  const waits = tokens
-    .map((t) => (tokenState.get(t)?.blockedUntil || 0) - now)
+  const waits = creds
+    .map((c) => (credState.get(c.key)?.blockedUntil || 0) - now)
     .filter((ms) => ms > 0);
   const minWait = waits.length ? Math.min(...waits) : 0;
   if (minWait > 0 && minWait < 55 * 60 * 1000) {
@@ -122,23 +186,34 @@ function rateLimitError() {
 }
 
 async function gql(query, variables = {}, opts = {}) {
-  const tokens = getTokens();
-  const tries = Math.max(opts.tries || 7, tokens.length * 2);
+  const creds = getCredentials();
+  const tries = Math.max(opts.tries || 7, creds.length * 2);
   let lastErr = null;
-  const failedTokens = new Set();
+  const failed = new Set();
+  const refreshTried = new Set();
   for (let attempt = 0; attempt < tries; attempt++) {
-    const token = pickToken(failedTokens);
-    if (!token) {
-      const waits = tokens
-        .map((t) => (tokenState.get(t)?.blockedUntil || 0) - Date.now())
+    const cred = pickCredential(failed);
+    if (!cred) {
+      const now = Date.now();
+      const waits = creds
+        .map((c) => (credState.get(c.key)?.blockedUntil || 0) - now)
         .filter((ms) => ms > 0);
-      const minWait = waits.length ? Math.min(...waits) : 0;
-      if (minWait > 0) throw rateLimitError();
+      if (waits.length) throw rateLimitError();
       throw lastErr || new Error("Не удалось получить ответ WCL");
     }
+    let token;
+    try {
+      token = await accessTokenFor(cred);
+    } catch (e) {
+      lastErr = e;
+      failed.add(cred.key);
+      continue;
+    }
+    const state = stateFor(cred);
+    const endpoint = state.endpoint || cred.endpoint;
     try {
       const res = await paced(() =>
-        fetch(API_URL, {
+        fetch(endpoint, {
           method: "POST",
           headers: {
             authorization: "Bearer " + token,
@@ -150,10 +225,22 @@ async function gql(query, variables = {}, opts = {}) {
           signal: AbortSignal.timeout(45000),
         })
       );
+      if (res.status === 401 && cred.kind === "client" && !refreshTried.has(cred.key)) {
+        refreshTried.add(cred.key);
+        state.accessToken = null;
+        state.expiresAt = 0;
+        lastErr = new Error("WCL отклонил ключ (HTTP 401)");
+        continue;
+      }
+      if ((res.status === 401 || res.status === 403) && cred.kind === "token" && state.endpoint === API_URL) {
+        state.endpoint = CLIENT_API_URL;
+        lastErr = new Error(`WCL отклонил ключ (HTTP ${res.status})`);
+        continue;
+      }
       if (res.status === 429) {
         const retryAfter = Number(res.headers.get("retry-after") || 0);
-        blockToken(token, retryAfter > 0 ? retryAfter * 1000 : 60 * 60 * 1000);
-        failedTokens.add(token);
+        blockCredential(cred.key, retryAfter > 0 ? retryAfter * 1000 : 60 * 60 * 1000);
+        failed.add(cred.key);
         lastErr = rateLimitError();
         continue;
       }
@@ -171,8 +258,8 @@ async function gql(query, variables = {}, opts = {}) {
       if (json.errors && json.errors.length) {
         const msg = json.errors.map((e) => e.message || String(e)).join("; ");
         if (/rate limit|too many/i.test(msg)) {
-          blockToken(token, 60 * 60 * 1000);
-          failedTokens.add(token);
+          blockCredential(cred.key, 60 * 60 * 1000);
+          failed.add(cred.key);
           lastErr = rateLimitError();
           continue;
         }
