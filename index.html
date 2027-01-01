@@ -2682,15 +2682,6 @@ sup a {
           <span class="sub">сим на гире и билде топ-1 · 4000 итераций · факт WCL против сима</span>
         </div>
         <div class="build-callout" id="build-top-verdict"></div>
-        <h3 class="top-h3">Сим топ-билдов и гира · 180 с</h3>
-        <div class="table-scroll">
-          <table class="data build-top-table" id="build-top-archetype-table">
-            <thead>
-              <tr><th>Билд и гир</th><th class="num">ST</th><th class="num">2 цели</th><th class="num">4 цели</th><th>Вывод</th></tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
         <h3 class="top-h3">Топ-1 на каждом боссе: факт против сима</h3>
         <div class="table-scroll">
           <table class="data build-top-table" id="build-top-boss-table">
@@ -2705,7 +2696,7 @@ sup a {
 
       <div class="panel">
         <div class="panel-head">
-          <h2>Сим-проверка: пет, Hawk и Lone Wolf</h2>
+          <h2>Сим-проверка: билды, топ-гир и BiS</h2>
           <span class="sub">wowsimcli · 4000 итераций · твой гир, если не указано иное</span>
         </div>
         <div class="table-scroll">
@@ -4214,7 +4205,7 @@ sup a {
         { l: "Гир · Hunter Raid BiS", v: `${fmt(dps("st_bis_pet"), 0)} DPS ST`, s: `${signed(pct(dps("st_bis_pet"), dps("st_base")))} к твоему гиру · 5 T1 · лук 70` },
       ];
       document.getElementById("build-cards").innerHTML = cards.map((c) => `<div class="sim-card"><div class="l">${esc(c.l)}</div><div class="v">${esc(c.v)}</div><div class="s">${esc(c.s)}</div></div>`).join("");
-      document.getElementById("build-callout").innerHTML = `<strong>Коротко:</strong> в топ-39 WCL — ${bc.counts.lone} Lone Wolf, ${bc.counts.focused} Focused Fire, ${bc.counts.hybrid} гибрид. Но сим на твоём гире: Focused Fire сильнее на 1–2 целях (${fmt(dps("st_base"), 0)} / ${fmt(dps("2t_base"), 0)} против ${fmt(dps("st_lone_wolf"), 0)} / ${fmt(dps("2t_lone_wolf"), 0)}), а Lone Wolf — при 4 и более целях (${fmt(dps("4t_lone_wolf"), 0)} против ${fmt(dps("4t_base"), 0)}, ${signed(pct(dps("4t_lone_wolf"), dps("4t_base")))}). Держи два спека: Focused Fire по умолчанию; Lone Wolf — на Council, Time-Lost, Minderel (4 и более целей) и тяжёлом AoE; переключай до пула, не в бою.`;
+      document.getElementById("build-callout").innerHTML = `<strong>Коротко:</strong> на твоём гире Focused Fire сильнее на 1–2 целях (${fmt(dps("st_base"), 0)} / ${fmt(dps("2t_base"), 0)} против ${fmt(dps("st_lone_wolf"), 0)} / ${fmt(dps("2t_lone_wolf"), 0)}), а Lone Wolf — при 4 и более целях (${fmt(dps("4t_lone_wolf"), 0)} против ${fmt(dps("4t_base"), 0)}, ${signed(pct(dps("4t_lone_wolf"), dps("4t_base")))}). Держи два спека: Focused Fire по умолчанию; Lone Wolf — на Council, Time-Lost, Minderel (4 и более целей) и тяжёлом AoE; переключай спек и пета до пула, не в бою. Почему топы чаще играют LW и не накрутка ли это — в блоке «Топы WCL» ниже.`;
 
       const shortBuild = (e) => e.buildKey === "lone" ? "LW 5/43/3" : e.buildKey === "hybrid" ? `гибрид ${e.points.bm}/${e.points.mm}/${e.points.sv}` : e.buildKey === "focused" ? (e.points.bm === 16 && e.points.mm === 32 && e.points.sv === 3 ? "FF 16/32/3" : `FF ${e.points.bm}/${e.points.mm}/${e.points.sv}`) : "другой";
       const recInfo = (b, top) => {
@@ -4267,20 +4258,6 @@ sup a {
             <li><strong>Прокало и бафы:</strong> на том же гире и билде сим совпадает с фактом у ${within} из ${bt.length} боссов (±6%); средний факт ${fmt(avg(bt, (x) => x.actualDps), 0)} против сима ${fmt(avg(bt, (x) => x.simDps), 0)}. Где факт выше — ${up.map((x) => `${x.short} ${signed(x.deltaPct)}`).join(", ")} — это короткие бои 74–122 с, полный набор зелий/world buffs${up.some((x) => x.aoeShare >= 15) ? " и AoE/бомбы" : ""}; где сим выше — ${down.map((x) => x.short).join(", ")} — в реальном бою фазы одной цели и механики. У топ-1 в среднем ${avg(bt, (x) => x.ilvl).toFixed(1)} ilvl и ${avg(bt, (x) => x.setPieces).toFixed(1)} T1 против ${bc.egor.ilvl} ilvl и ${bc.egor.setPieces} T1 у тебя.</li>
           </ul>`;
 
-        const archRows = [
-          { label: "Egor · FF 16/32/3 · твой гир (62 ilvl, 0 T1)", st: dps("st_base"), t2: dps("2t_base"), t4: dps("4t_base"), note: "база Egor" },
-          { label: "Egor · LW 5/43/3 · твой гир", st: dps("st_lone_wolf"), t2: dps("2t_lone_wolf"), t4: dps("4t_lone_wolf"), note: `ST ${signed(pct(dps("st_lone_wolf"), dps("st_base")))} · 4T ${signed(pct(dps("4t_lone_wolf"), dps("4t_base")))} к FF` },
-          { label: "Топ-гир FF · Haylando Asd · 65 ilvl, 2 T1", st: av(ffTop.st), t2: av(ffTop["2t"]), t4: av(ffTop["4t"]), note: `ST ${signed(pct(av(ffTop.st), dps("st_base")))} к твоему гиру` },
-          { label: "Топ-гир LW · Jennifer Bøwpez · 65 ilvl, 3 T1", st: av(lwTop.st), t2: av(lwTop["2t"]), t4: av(lwTop["4t"]), note: `ST ${signed(pct(av(lwTop.st), av(ffTop.st)))} · 4T ${signed(pct(av(lwTop["4t"]), av(ffTop["4t"])))} к топ-FF` },
-        ];
-        document.querySelector("#build-top-archetype-table tbody").innerHTML = archRows.map((r) => `<tr>
-          <td>${esc(r.label)}</td>
-          <td class="num"><strong>${fmt(r.st, 0)}</strong></td>
-          <td class="num">${fmt(r.t2, 0)}</td>
-          <td class="num">${fmt(r.t4, 0)}</td>
-          <td class="tiny muted">${esc(r.note)}</td>
-        </tr>`).join("");
-
         const buildName = (k) => k === "lone" ? "LW 5/43/3" : k === "focused" ? "FF 16/32/3" : k === "hybrid" ? "гибрид" : "другой";
         const verdictOf = (x) => {
           if (Math.abs(x.deltaPct) <= 6) return x.targets >= 4 ? "4 цели: сим = факт" : x.aoeShare >= 15 ? "билд+гир + AoE аддов" : "билд+гир объясняют";
@@ -4304,14 +4281,20 @@ sup a {
       }
 
 
-      const cell = (prefix, k) => { const key = prefix ? `${prefix}_${k}` : k; return sim[key] ? fmt(sim[key].dps, 0) : "—"; };
+      const topLw = ts && ts.archetypes ? { st: ts.archetypes.top_lw_jennifer_st || {}, "2t": ts.archetypes.top_lw_jennifer_2t || {}, "4t": ts.archetypes.top_lw_jennifer_4t || {} } : {};
+      const simAll = { ...sim, st_top_lw_jennifer: topLw.st, "2t_top_lw_jennifer": topLw["2t"], "4t_top_lw_jennifer": topLw["4t"] };
+      const cell = (prefix, k) => { const key = prefix ? `${prefix}_${k}` : k; return simAll[key] && simAll[key].dps ? fmt(simAll[key].dps, 0) : "—"; };
+      const topLwNote = topLw.st.dps && sim.st_top_gear_pet && sim["4t_top_gear_pet"]
+        ? `ST ${signed(pct(topLw.st.dps, sim.st_top_gear_pet.dps))} · 4T ${signed(pct(topLw["4t"].dps, sim["4t_top_gear_pet"].dps))} к топ-FF`
+        : "топ-1 LW";
       const simRows = [
         { label: "Focused Fire · пет + Hawk", k: "base", note: "база на твоём гире" },
         { label: "Focused Fire · без пета", k: "no_pet", note: `${signed(pct(dps("st_no_pet"), dps("st_base")))} ST: Focused Fire не работает без пета` },
         { label: "Focused Fire · без Hawk", k: "no_hawk", note: `${signed(pct(dps("st_no_hawk"), dps("st_base")))} ST; но простой Hawk на Council / Minderel / Time-Lost бьёт сильнее` },
         { label: "Focused Fire · без пета и Hawk", k: "no_pet_no_hawk", note: `${signed(pct(dps("st_no_pet_no_hawk"), dps("st_base")))} ST` },
         { label: "Lone Wolf · 5/43/3", k: "lone_wolf", note: `ST ${signed(pct(dps("st_lone_wolf"), dps("st_base")))} · 2T ${signed(pct(dps("2t_lone_wolf"), dps("2t_base")))} · 4T ${signed(pct(dps("4t_lone_wolf"), dps("4t_base")))} к Focused Fire` },
-        { label: "Focused Fire · топ-гир Haylando Asd", k: "top_gear_pet", note: `${signed(pct(dps("st_top_gear_pet"), dps("st_base")))} ST к твоему гиру` },
+        { label: "Focused Fire · топ-гир Haylando Asd", k: "top_gear_pet", note: `${signed(pct(dps("st_top_gear_pet"), dps("st_base")))} ST к твоему гиру · топ-1 FF` },
+        { label: "Lone Wolf · топ-гир Jennifer Bøwpez", k: "top_lw_jennifer", note: topLwNote },
         { label: "Focused Fire · Hunter Raid BiS", k: "bis_pet", note: `${signed(pct(dps("st_bis_pet"), dps("st_base")))} ST к твоему гиру` },
         { label: "Lone Wolf · Hunter Raid BiS", k: "bis_lone_wolf", note: `ST ${signed(pct(dps("st_bis_lone_wolf"), dps("st_bis_pet")))} · 2T ${signed(pct(dps("2t_bis_lone_wolf"), dps("2t_bis_pet")))} · 4T ${signed(pct(dps("4t_bis_lone_wolf"), dps("4t_bis_pet")))} к FF BiS` },
       ];

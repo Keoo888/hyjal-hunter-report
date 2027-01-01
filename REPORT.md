@@ -28,13 +28,13 @@
 ## 2. Исходные данные и методика
 
 - **WCL-отчёт**: `J7ZAMWnXVdNzQCPq`, Hyjal Summit. Egor Mashina — actor 20. Питомцы: 23 Squirtonite (кот), 24 Hawk (ястреб), 32 Skilled Bonesmith, 117 Mire Runestag, 152 Field Repair Bot 74A.
-- **Бои**: 13 киллов — f2 Bandalar, f5 Old Gloomlurker, f8 Gharalis, f14 Kathris, f19 Ancient of Decay, f24 Time-Lost Battalion, f28 Sylvestris, f34 Anara, f41 Elder Minderel, f45 Tracker Stillwind, f48 Council of Thorns, f50 Nythus, f57 The Wild King. Плюс 7 вайпов (f13, f40, f44, f52, f53, f54, f56) — они выгружены, но в разбор ротации не входят.
+- **Бои**: 13 киллов — Bandalar, Old Gloomlurker, Gharalis, Kathris, Ancient of Decay, Time-Lost Battalion, Sylvestris, Anara, Elder Minderel, Tracker Stillwind, Council of Thorns, Nythus, The Wild King. Плюс 7 вайпов — они выгружены, но в разбор ротации не входят.
 - **Симулятор**: `C:\Games\forever\parse\wowsimcli\wowsimcli.exe` v1.0.181 (старый бинарник v0.1.92 в `C:\Games\backport\sim` не умеет `.siml` и не использовался).
 - **Настройки**: приложенный `wowsims.siml` (сохранён в `sim\wowsims.siml`). APL вытащен в `sim\hunter_hyjal.apl.siml`. Базовый сим — 12 500 итераций, варианты — 4 000 итераций.
 - **Проблема гира**: приложенный `wowsims.siml` — это **Hunter Raid BiS**-сет, а не гир Egor из логов WCL:
   - Hunter Raid BiS (`sim/wowsims.siml`): Wildstalker's Helm/Spaulders/Breastplate/Gauntlets/Greaves, Locket of Forbidden Love, Omenfur Pelt, Kindred Bands, Moonsplitter Cord, Leggings of Borrowed Flesh, Loop of Lingering Echoes, Gloomrunner's Ring, Blackhand's Breadth, Rune of the Guard Captain, Blackmaw Chopper, **Premier High Warlord's Recurve (1.8 скорости)**;
-  - фактический гир в WCL (f2): Black Dragonscale Helm, Mark of Fordring, Bone Golem Shoulders, Phantom Commander Cloak, Dawn Armor, Beastmaster's Bindings, Devilsaur Gauntlets, Ranger's Belt, Devilsaur Leggings, Windreaver Greaves, Don Julio's Band, Gloomrunner's Ring, Heart of Wyrmthalak, Blackhand's Breadth, Beastslayer's Trident, **Bloodseeker (3.3 скорости)**.
-  - Поэтому абсолютный DPS приложенного симла (1156.7 ST) несопоставим с логом. Для честного сравнения сделан сим на **фактическом гире из WCL** (`sim\v_hyjal_gear.siml`, 992.6 ST). Гир берётся из событий `combatantinfo` (sourceID 20) в JSON каждого боя — это снапшот экипировки на старте боя; названия предметов — маппинг item ID на ключи базы wowsims. По всем 13 киллам набор одинаков, кроме trinket1: на f8 Gharalis, f14 Kathris и f19 Ancient of Decay надет Seal of the Dawn (13209) вместо Heart of Wyrmthalak (22321); в Hyjal-симе везде Heart of Wyrmthalak. Оговорки: `beastmasters_bindings` (226885) в базе симла маппится на отсутствующий item 22011, поэтому в Hyjal-симе на запястьях оставлены `kindred_bands`; зачарования, патроны, колчан, раса/таланты/профессии взяты из приложенного `wowsims.siml` (ID зачарований из WCL поштучно не сверялись).
+  - фактический гир в WCL: Black Dragonscale Helm, Mark of Fordring, Bone Golem Shoulders, Phantom Commander Cloak, Dawn Armor, Beastmaster's Bindings, Devilsaur Gauntlets, Ranger's Belt, Devilsaur Leggings, Windreaver Greaves, Don Julio's Band, Gloomrunner's Ring, Heart of Wyrmthalak, Blackhand's Breadth, Beastslayer's Trident, **Bloodseeker (3.3 скорости)**.
+  - Поэтому абсолютный DPS приложенного симла (1156.7 ST) несопоставим с логом. Для честного сравнения сделан сим на **фактическом гире из WCL** (`sim\v_hyjal_gear.siml`, 992.6 ST). Гир берётся из событий `combatantinfo` (sourceID 20) в JSON каждого боя — это снапшот экипировки на старте боя; названия предметов — маппинг item ID на ключи базы wowsims. По всем 13 киллам набор одинаков, кроме trinket1: на Gharalis, Kathris и Ancient of Decay надет Seal of the Dawn (13209) вместо Heart of Wyrmthalak (22321); в Hyjal-симе везде Heart of Wyrmthalak. Оговорки: `beastmasters_bindings` (226885) в базе симла маппится на отсутствующий item 22011, поэтому в Hyjal-симе на запястьях оставлены `kindred_bands`; зачарования, патроны, колчан, раса/таланты/профессии взяты из приложенного `wowsims.siml` (ID зачарований из WCL поштучно не сверялись).
 - **Допущения сима**: 180 с, один манекен (Raid Target id 31146, 63 лвл, броня 3731, 1 428 900 HP), полный набор рейд-баффов/дебаффов, стояние на 12 ярдах (APL `Shoot spot = 12`), без движения и механик, все цели живы. Поэтому сравнение с логом — по частоте кастов и относительным вариантам, а не по абсолютным цифрам.
 - **Таланты**: в WCL spec ID 1485; talentTree не декодировался. Сим считает с талантами из `wowsims.siml` (`50212005001-0053052001523051-3`). Возможное расхождение талантов — ещё одна причина различий в проке Quick Shots и абсолютном DPS.
 
@@ -96,19 +96,19 @@ Buff-аптайм в симе: Quick Shots (6150) — 68.2 с / 180 (37.9%), 7.3
 
 | Босс | Длит., с | DPS | Игрок | Пет | Целей ср/макс | Время 1 / 2–3 / 4 и более целей, с |
 |---|---:|---:|---:|---:|---|---|
-| f2 Bandalar, Summit Guardian | 101 | 984 | 762 | 222 | 1.8 / 2 | 25 / 77 / 0 |
-| f5 Old Gloomlurker | 99 | 833 | 610 | 223 | 2.0 / 2 | 6 / 93 / 0 |
-| f8 Gharalis the Abyssal | 82 | 684 | 517 | 167 | 1.3 / 2 | 52 / 30 / 0 |
-| f14 Kathris the Haunted | 96 | 1002 | 776 | 227 | 1.6 / 2 | 52 / 45 / 0 |
-| f19 Ancient of Decay | 65 | 1050 | 819 | 231 | 1.0 / 1 | 66 / 0 / 0 |
-| f24 Time-Lost Battalion | 136 | 711 | 535 | 176 | 2.6 / 5 | 51 / 56 / 29 |
-| f28 Sylvestris Dusksong | 140 | 568 | 449 | 119 | 1.9 / 2 | 26 / 114 / 0 |
-| f34 Anara Chillwind | 85 | 948 | 717 | 231 | 1.0 / 1 | 85 / 0 / 0 |
-| f41 Elder Minderel | 176 | 836 | 642 | 195 | 3.5 / 5 | 9 / 100 / 68 |
-| f45 Tracker Stillwind | 111 | 882 | 630 | 252 | 1.0 / 1 | 111 / 0 / 0 |
-| f48 Council of Thorns | 123 | 1136 | 961 | 174 | 4.0 / 4 | 0 / 0 / 123 |
-| f50 Nythus the Dreambound | 164 | 1204 | 942 | 262 | 1.4 / 2 | 108 / 57 / 0 |
-| f57 The Wild King | 202 | 962 | 734 | 228 | 1.8 / 3 | 72 / 130 / 0 |
+| Bandalar, Summit Guardian | 101 | 984 | 762 | 222 | 1.8 / 2 | 25 / 77 / 0 |
+| Old Gloomlurker | 99 | 833 | 610 | 223 | 2.0 / 2 | 6 / 93 / 0 |
+| Gharalis the Abyssal | 82 | 684 | 517 | 167 | 1.3 / 2 | 52 / 30 / 0 |
+| Kathris the Haunted | 96 | 1002 | 776 | 227 | 1.6 / 2 | 52 / 45 / 0 |
+| Ancient of Decay | 65 | 1050 | 819 | 231 | 1.0 / 1 | 66 / 0 / 0 |
+| Time-Lost Battalion | 136 | 711 | 535 | 176 | 2.6 / 5 | 51 / 56 / 29 |
+| Sylvestris Dusksong | 140 | 568 | 449 | 119 | 1.9 / 2 | 26 / 114 / 0 |
+| Anara Chillwind | 85 | 948 | 717 | 231 | 1.0 / 1 | 85 / 0 / 0 |
+| Elder Minderel | 176 | 836 | 642 | 195 | 3.5 / 5 | 9 / 100 / 68 |
+| Tracker Stillwind | 111 | 882 | 630 | 252 | 1.0 / 1 | 111 / 0 / 0 |
+| Council of Thorns | 123 | 1136 | 961 | 174 | 4.0 / 4 | 0 / 0 / 123 |
+| Nythus the Dreambound | 164 | 1204 | 942 | 262 | 1.4 / 2 | 108 / 57 / 0 |
+| The Wild King | 202 | 962 | 734 | 228 | 1.8 / 3 | 72 / 130 / 0 |
 | **Итого / среднее** | **1579** | **909** | **701** | **208** | | |
 
 **Структура урона (все киллы, DPS / доля):**
@@ -134,12 +134,12 @@ Buff-аптайм в симе: Quick Shots (6150) — 68.2 с / 180 (37.9%), 7.3
 Вклад ястребов целиком (Melee + dive + Flame Lash): **66.2 DPS (7.3%)**; кот: 162.7 DPS (17.9%). На Council ястребов не было вообще (0 DPS от них).
 
 **Смерти и механики на киллах:**
-- f14 Kathris: реальная смерть на 87.4 с (Malady от адда 89), 8.6 с без урона.
-- f28 Sylvestris: реальная смерть на 87.1 с (Rain of Arrows / Storm Leap), **53 с мёртв** (до конца боя 140 с), без реза. DPS по времени жизни ~913 против 568 в таблице.
-- f19 Ancient of Decay: Feign Death на 25.4 с (не смерть; простой ~1.5 с).
-- f24 Time-Lost: Feign Death на 59.9 с (простой ~4.9 с).
-- f41 Minderel: 119.9–130.4 с — только Auto Shot (10.5 с без выстрелов/инстантов), затем Cyclonic Winds 130.4–139.7 с (механика, ~9.5 с без действий).
-- f24 Time-Lost: 36–44 с — только Auto Shot (≈8 с без выстрелов/инстантов).
+- Kathris: реальная смерть на 87.4 с (Malady от адда 89), 8.6 с без урона.
+- Sylvestris: реальная смерть на 87.1 с (Rain of Arrows / Storm Leap), **53 с мёртв** (до конца боя 140 с), без реза. DPS по времени жизни ~913 против 568 в таблице.
+- Ancient of Decay: Feign Death на 25.4 с (не смерть; простой ~1.5 с).
+- Time-Lost: Feign Death на 59.9 с (простой ~4.9 с).
+- Minderel: 119.9–130.4 с — только Auto Shot (10.5 с без выстрелов/инстантов), затем Cyclonic Winds 130.4–139.7 с (механика, ~9.5 с без действий).
+- Time-Lost: 36–44 с — только Auto Shot (≈8 с без выстрелов/инстантов).
 
 ---
 
@@ -165,7 +165,7 @@ Buff-аптайм в симе: Quick Shots (6150) — 68.2 с / 180 (37.9%), 7.3
 | Dark Rune + Demonic Rune | 14 / 0.53 | 0.67 | на ST 0.69 — норма |
 | Major Mana Potion (Restore Mana) | 5 / 0.19 | 0.33 | |
 
-### 5.2. Чистый одноцелевой бой (f19 + f34 + f45, 261 с): DPS 945 против 992.6 в симе (95%)
+### 5.2. Чистый одноцелевой бой (Decay + Anara + Stillwind, 261 с): DPS 945 против 992.6 в симе (95%)
 
 | Способность | Факт / мин | Сим / мин | Разница |
 |---|---:|---:|---:|
@@ -177,12 +177,12 @@ Buff-аптайм в симе: Quick Shots (6150) — 68.2 с / 180 (37.9%), 7.3
 | Summon Hawk | 5.75 | 6.50 | −12% |
 | Rapid Fire / Blood Fury / BH / Frenzy / Dark Rune | 0.69 каждое | 0.33–0.67 | норма (1 каст за бой) |
 | Multi-Shot / Volley | 0 | 0 | — |
-| Quick Shots (аптайм) | 60 с / 261 с = 23% (f19 24 с, f34 0 с, f45 36 с) | 37.9% | 5 проков / 261 с = 1.15/мин против 2.43/мин |
+| Quick Shots (аптайм) | 60 с / 261 с = 23% (Decay 24 с, Anara 0 с, Stillwind 36 с) | 37.9% | 5 проков / 261 с = 1.15/мин против 2.43/мин |
 | Rapid Recuperation | 245.8 с / 261 с = 94% | 90.4% | совпадает |
 
 **Вывод по ST**: ротация выдержана; основные потери — не в приоритете Aimed/Serpent, а в (а) меньшем числе Auto Shot (связано с Quick Shots/крит-рейтом и, возможно, клиппингом), (б) небольшом недоборе Hawk/Arcane/Sniper (≈10–24%), (в) раннем обновлении Serpent (интервалы 10.7–14.5 с вместо 15 с; штраф в симе `st_serpent_overlap2s` — 6.7 DPS, −0.7%), (г) отсутствии rank 1 Aimed как мана-фолбэка (но фактически он кастует полный Aimed с той же частотой — это скорее плюс по урону, чем минус).
 
-### 5.3. Двухцелевые бои (f2, f5, f8, f14, f28, f50, f57; 883 с): DPS 911 против 1135.9 в симе 2t_base (80%)
+### 5.3. Двухцелевые бои (Bandalar, Gloomlurker, Gharalis, Kathris, Sylvestris, Nythus, Wild King; 883 с): DPS 911 против 1135.9 в симе 2t_base (80%)
 
 | Способность | Факт / мин | Сим 2t_base / мин |
 |---|---:|---:|
@@ -216,7 +216,7 @@ Buff-аптайм в симе: Quick Shots (6150) — 68.2 с / 180 (37.9%), 7.3
 
 Hunter's Mark: на Gharalis Egor на 43.8 с перевёл метку с босса на Kathris; на Sylvestris на 30.2 с — с Sylvestris на Stormwraith; на Wild King метка на Valdrus упала на 118.3 с и обновлена только на 156.5 с (38 с без метки). На Nythus метка от Heiwit (32.1 с, refresh 149.4 с) — 132 с из 164 с.
 
-### 5.4. Бои с 3–5 целями (f24, f41, f48; 435 с): DPS 881 против 992.6–1309.8 в симе
+### 5.4. Бои с 3–5 целями (Time-Lost, Minderel, Council; 435 с): DPS 881 против 992.6–1309.8 в симе
 
 | Способность | Факт / мин | Сим 4t_base / мин | Сим 2t_base / мин |
 |---|---:|---:|---:|
@@ -271,8 +271,8 @@ Hunter's Mark: на Gharalis Egor на 43.8 с перевёл метку с бо
 ## 7. Детальный разбор отклонений
 
 ### 7.1. Multi-Shot и Volley
-- 19 кастов Multi-Shot за все 20 боёв: f24 — 1, f41 — 2, f48 — 16. На всех 2-целевых киллах — **0**.
-- 6 кастов Volley за все 20 боёв: f13 (вайп) 1, f24 1, f50 3, f57 1; на киллах — 5. На Council (4 цели весь бой) — 0, на Minderel (4 и более целей 68 с) — 0, на Time-Lost (4 и более целей 29 с) — 1.
+- 19 кастов Multi-Shot за все 20 боёв: Time-Lost — 1, Minderel — 2, Council — 16. На всех 2-целевых киллах — **0**.
+- 6 кастов Volley за все 20 боёв: вайп (Kathris) 1, Time-Lost 1, Nythus 3, Wild King 1; на киллах — 5. На Council (4 цели весь бой) — 0, на Minderel (4 и более целей 68 с) — 0, на Time-Lost (4 и более целей 29 с) — 1.
 - На Nythus (2 цели 57 с) Volley использовался 3 раза вместо Multi-Shot: `2t_volley2` показывает −9.1% к `2t_base` (и всего +4% к одноцелевой ротации), тогда как Multi-Shot даёт +14.4%.
 - На Wild King (2 цели 130 с) — 1 Volley и 0 Multi-Shot; на Bandalar (2 цели 77 с), Gloomlurker (93 с), Kathris (45 с), Sylvestris (114 с) — ни Multi-Shot, ни Volley.
 
@@ -287,8 +287,8 @@ Hunter's Mark: на Gharalis Egor на 43.8 с перевёл метку с бо
 - **Сравнение с топами WCL**: топы почти не играют через Hawk/HHA — у топ-1 Summon Hawk 0 на 9 из 13 боссов, у всех топ-3 — на 6 из 13. Их преимущество в Multi-Shot/Volley, Arcane Shot, Auto Shot, Serpent Sting и кулдаунах. Поэтому Hawk/HHA — вторичный sim-ориентир, а не главная причина отставания от топов.
 
 ### 7.4. Кулдауны и расходники
-- **Gharalis (f8)**: нет Rapid Fire, Blood Fury и Blackhand's Breadth вообще (только Major Frenzy Potion на 6.1 с и Dark Rune на 27.7 с). Потеря пакета кулдаунов в симе — 8.9% DPS; на этом бою фактический DPS 684 — второй худший.
-- **Time-Lost (f24), Minderel (f41), Council (f48)**: нет Major Frenzy Potion (0 кастов).
+- **Gharalis**: нет Rapid Fire, Blood Fury и Blackhand's Breadth вообще (только Major Frenzy Potion на 6.1 с и Dark Rune на 27.7 с). Потеря пакета кулдаунов в симе — 8.9% DPS; на этом бою фактический DPS 684 — второй худший.
+- **Time-Lost, Minderel, Council**: нет Major Frenzy Potion (0 кастов).
 - Задержки старта кулдаунов относительно 5 с в симе: Bandalar 0.3 с (рано/норм), Time-Lost 2.8 с, Sylvestris 2.3 с, Anara 2.4–5.8 с, Gloomlurker 5.9 с, Council 6.0 с, Kathris 7.7 с, Wild King 8.6 с, Stillwind 11.8–11.9 с, Decay 11.8–12.0 с, Minderel 14.2 с, Nythus 19.4–19.6 с.
 - Rapid Fire: 1 каст на бой (на Wild King 2 — бой 202 с), на Gharalis 0. Blood Fury: 1–2 на бой, на Gharalis 0. Blackhand's Breadth: 1 на бой, на Gharalis 0. Dark Rune: 1 на бой на ST (норма), 1–2 на длинных боях; Major Mana Potion: 5 кастов (Time-Lost 1, Minderel 2, Council 1, Wild King 1).
 
@@ -343,9 +343,11 @@ Hunter's Mark: на Gharalis Egor на 43.8 с перевёл метку с бо
   - **Focused Fire без Hawk:** 965.3 ST (−2.7%), 1112.9 2T (−2.0%), 1296.0 4T (−1.1%).
   - **Focused Fire без пета и Hawk:** 782.6 ST (−21.1%), 925.6 2T (−18.5%), 1105.6 4T (−15.6%).
   - **Lone Wolf 5/43/3 на том же гире:** 944.7 ST (−4.8% к Focused Fire), 1127.6 2T (−0.7%), 1422.1 4T (**+8.5%**).
-  - **На топ-гире Haylando Asd (65 ilvl):** Focused Fire 1075.8 ST (+8.4% к твоему гиру), Lone Wolf 1022.0 ST (−5.0% к Focused Fire на том же гире).
+  - **На топ-гире Haylando Asd (65 ilvl, 2 T1):** Focused Fire 1075.8 ST / 1242.9 2T / 1431.5 4T (+8.4% ST к твоему гиру); Lone Wolf на том же гире 1022.0 ST (−5.0% к FF).
+  - **На топ-гире Jennifer Bøwpez (65 ilvl, 3 T1):** Lone Wolf 1028.3 ST / 1250.2 2T / 1578.3 4T — +10.3% к FF Haylando на 4T, −4.4% на ST, паритет на 2T (+0.6%).
   - **Hunter Raid BiS (приложенный сим):** Focused Fire 1155.7 ST (+16.5% к твоему гиру), Lone Wolf 1054.2 ST (−8.8% к Focused Fire на том же гире).
   - Вывод: на 1–2 целях сильнее **Focused Fire**, при 4 и более целях — **Lone Wolf**. Поэтому имеет смысл держать **два спека**: Focused Fire по умолчанию, Lone Wolf при 4 и более целях (Council, Time-Lost, Minderel) и тяжёлом AoE. Топ-логи: средний ranking DPS 9 записей 16/32/3 — 1226.7 против 1162.6 у Lone Wolf; pet-билд берёт #1 на Anara (Giggidy Goober), Minderel (Haylando Asd), Nythus (Rulero Hunterr) и Wild King (Tree Ranger), Lone Wolf — на 9 боссах.
+- **Проверка топов: факт против сима (13 боссов, топ-1, 4000 итераций):** WCL-рейтинг считается только по бою с боссом, треш в него не входит. На чистом ST (Decay, Anara, Stillwind) у топ-1 1200 / 1313 / 1059 DPS при доле AoE/бомб 1.0% / 0% / 2.8% — это не паддинг. На боссах с аддами AoE/бомбы дают: Council 52.9%, Bandalar 42.9%, Minderel 22.4%, Gloomlurker 18.9%, Sylvestris 17.3%. Сим на том же гире и билде совпал с фактом у 6 из 13 боссов в пределах ±6%; средний факт 1197 против 1227 у сима. Факт выше сима: Anara +20.1%, Bandalar +12.9%, Decay +12.1% (короткие бои 74–122 с, фулбафы/зелья и AoE/бомбы на Bandalar); сим выше факта: Minderel, Time-Lost, Gharalis, Kathris (в бою фазы одной цели и механики). У топ-1 в среднем 63.7 ilvl и 1.3 T1 против 62 ilvl и 0 T1 у Egor.
 - **Гир и статы Egor vs топы:** Egor — 62 ilvl, 506 Agility, 84 Crit, 203 Intellect, 0 предметов Tier 1 (set 2101). Топы 16/32/3 — 64.7 ilvl, 661 Agility, 92 Crit, 245 Intellect, у всех 9 записей 2+ предмета Tier 1. Lone Wolf — 63.4 ilvl, 624 Agility, 101 Crit, 239 Intellect, 7 из 28 записей с 2+ Tier 1. Всего 16 из 39 записей (10 игроков) носят 2+ предмета Tier 1 (3P — 3 записи, 4P — 1). Средний ilvl лука у топов 68.2 против Bloodseeker (63); плечи 66.8 против 62, руки 63.8 против 58, ступни 67.2 против 61, ноги 64.3 против 60. Частые апгрейды: Wildstalker's Spaulders/Gauntlets/Greaves/Legguards, Featherstorm Longbow / Crystalstring Hornbow / Buriza-Do Kyanon, Cutthroat's Signet, Onyxia Tooth Pendant. **Hunter Raid BiS** (из приложенного сима): Wildstalker's Helm / Spaulders / Breastplate / Gauntlets / Greaves, Locket of Forbidden Love, Omenfur Pelt, Kindred Bands, Moonsplitter Cord, Leggings of Borrowed Flesh, Loop of Lingering Echoes, Gloomrunner's Ring, Blackhand's Breadth, Rune of the Guard Captain, Blackmaw Chopper, Premier High Warlord's Recurve.
 - **Ротация по билдам (CPM):** Egor vs топы того же 16/32/3 vs Lone Wolf: Auto 19.9 / 28.6 / 24.5; Aimed 5.8 / 5.3 / 3.8; Multi-Shot 0.69 / 1.79 / 3.07; Volley 0.14 / 0.39 / 0.51; Serpent 4.9 / 5.0 / 5.6; Arcane 1.9 / 3.4 / 9.4; Sniper 2.7 / 2.4 / 2.3; Hawk 3.9 / 4.8 / 0. Разница Arcane объясняется билдом: Lone Wolf берёт Improved Arcane Shot 5/5 и Efficiency 5/5, не тратит GCD на пета и Hawk; в 16/32/3 Arcane нужен в основном для HHA (2 Hawk → Arcane) и как filler без Hawk. Egor не должен копировать Arcane-спам Lone Wolf; ему нужно добить Auto Shot, Hawk/HHA, Multi-Shot/Volley.
 - **Пет и Hawk:** в 13 киллах пет Egor не умирал; кот даёт 128–204 DPS, Hawk — 28–76 DPS, вместе 15–29% общего DPS. В текущем 16/32/3 убирать пета или Hawk нельзя: без Hawk сим теряет 2.7% на ST, 2.1% на 2 целях и 1.0% на 4 целях; без пета — 18.5% / 16.4% / 14.5%. Нужно добить Hawk: Council — 0 кастов (ошибка для pet-билда), Minderel — 127.8 с без ястребов (4 каста), Time-Lost — 42.8 с, Sylvestris — 59.3 с, Wild King — 60.5 с. В билде Lone Wolf, наоборот, пета и Hawk быть не должно на всех боссах: все 28 Lone Wolf-записей играют с 0 Summon Hawk.
@@ -376,27 +378,28 @@ Hunter's Mark: на Gharalis Egor на 43.8 с перевёл метку с бо
 ## 9. Ограничения анализа
 
 - Сравнение абсолютного DPS с симом некорректно: сим на 180 с с полным набором баффов/дебаффов, без движения и механик; фактические бои 65–202 с, с аддами, смертями, Feign Death, Cyclonic Winds, сменой целей и потерями на перемещение. Поэтому в отчёте основной упор — на частоту кастов и варианты сима с одинаковыми условиями.
-- Hyjal-сим собран по гиру из WCL (f2), но `beastmasters_bindings` заменён на `kindred_bands` из-за отсутствия item 22011 в базе симла; таланты 16/32/3 взяты из приложенного `wowsims.siml`, Lone Wolf 5/43/3 в симе — билд `5-0053552511523051-3` (5 BM / 43 MM / 3 SV, Imp Arcane Shot 5/5, Efficiency 5/5).
+- Hyjal-сим собран по гиру из WCL, но `beastmasters_bindings` заменён на `kindred_bands` из-за отсутствия item 22011 в базе симла; таланты 16/32/3 взяты из приложенного `wowsims.siml`, Lone Wolf 5/43/3 в симе — билд `5-0053552511523051-3` (5 BM / 43 MM / 3 SV, Imp Arcane Shot 5/5, Efficiency 5/5).
 - Реальные рейд-баффы/дебаффы в логе не сверялись поштучно; часть разницы в Quick Shots/Auto Shot может быть из-за них.
 - Разбивка целей по времени приблизительная (окно ±3 с по активности урона рейда).
 - `Rapid Recuperation` (1242512) в WCL и симе — почти постоянно висящий бафф (~90% в обоих); на ротацию не влияет.
-- 7 вайпов (f13, f40, f44, f52, f53, f54, f56) выгружены в `wcl\hyjal`, но детально не разбирались.
+- 7 вайпов выгружены в `wcl\hyjal`, но детально не разбирались.
 
 ---
 
 ## 10. Файлы в `C:\Games\forever\parse`
 
 - `REPORT.md` — этот отчёт.
-- `wowsimcli\wowsimcli.exe`, `wowsimcli\wowsimcli_windows_amd64.zip` — CLI v1.0.181.
+- `wowsimcli\wowsimcli.exe`, `wowsimcli\wowsimcli.zip` — CLI v1.0.181.
 - `sim\wowsims.siml` — исходный приложенный симл; `sim\hunter_hyjal.apl.siml` — вытащенный APL.
 - `sim\hunter_hyjal_sim.json` — базовый сим на приложенном гире (12 500 итераций, 1155.8 DPS); `sim\apl_sim_result.json` — результат `siml sim` с таймлайном.
 - `sim\v_hyjal_gear.siml`, `sim\out_hyjal_gear_4k.json` — сим на фактическом гире из WCL (992.6 DPS).
-- `sim\variants\` — варианты для приложенного гира (`summary.json`); `sim\variants_hyjal\` — варианты для Hyjal-гира (`summary_hyjal.json`, 19 вариантов); `sim\build_variants\` — варианты билда (пет / Hawk / Lone Wolf, топ-гир и Hunter Raid BiS, `summary_build_variants.json`, 4000 итераций); `sim\upgrade_variants\` — апгрейд-путь по слотам и Tier 1 (`summary_upgrades.json`).
+- `sim\variants\` — варианты для приложенного гира (`summary.json`); `sim\variants_hyjal\` — варианты для Hyjal-гира (`summary_hyjal.json`, 19 вариантов); `sim\build_variants\` — варианты билда (пет / Hawk / Lone Wolf, топ-гир и Hunter Raid BiS, `summary_build_variants.json`, 4000 итераций); `sim\upgrade_variants\` — апгрейд-путь по слотам и Tier 1 (`summary_upgrades.json`); `sim\top_sims\` — симы топ-1 на 13 боссах и топ-гира (Jennifer Bøwpez LW / Haylando Asd FF, `summary_top_sims.json`, 4000 итераций).
 - `wcl\hyjal\f*.json` — события всех 20 боёв Hyjal (13 киллов + 7 вайпов), `wcl\hyjal\_meta.json` — акторы/способности.
 - `wcl\hyjal_analysis.json`, `hyjal_multitarget.json`, `hyjal_details.json`, `hyjal_uptimes.json` — агрегаты по DPS, кастам, целям, ястребам/коту, Serpent, баффам, HM.
 - `scripts\fetch_hyjal.js` — выгрузка боёв из WCL (использует `scripts\wcl_token.txt`, токен не публиковать).
 - `scripts\analyze_hyjal.js`, `analyze_multitarget.js`, `analyze_details.js`, `analyze_uptimes.js` — генерация агрегатов.
-- `scripts\run_variants.js`, `run_variants_hyjal.js`, `run_variants_extra.js`, `run_build_variants.js`, `run_upgrade_variants.js` — генерация и запуск вариантов симов.
+- `scripts\run_variants.js`, `run_variants_hyjal.js`, `run_variants_extra.js`, `run_build_variants.js`, `run_upgrade_variants.js`, `run_top_sims.js` — генерация и запуск вариантов симов и топ-билдов.
+- `scripts\report.template.html`, `build_report_data.js`, `build_report_html.js`, `serve.js` — шаблон, сборка и локальный сервер интерактивного отчёта.
 - `scripts\wcl_token.txt` — секрет WCL, не передавать и не коммитить.
 - `wcl\WCL_LOG_ANALYSIS.md`, `wcl\wcl_rotation_report.md` — прежние (не симовые) заметки, оставлены для истории.
 
@@ -422,7 +425,7 @@ node run_variants_extra.js
 
 ## Приложение: приложенный гир (`wowsims.siml`) — основные цифры
 
-Базовый ST-сим: **1155.8 ± 35.2** (12 500 итераций); 4000 итераций: 1156.7 ± 35.9. 2 цели: 1291.1; 4 цели: 1563.9.
+Базовый ST-сим: **1155.8 ± 35.2** (12 500 итераций); 4000 итераций: **1155.7 ± 35.8**. 2 цели: **1292.0 ± 36.0**; 4 цели: **1562.5 ± 44.2**.
 Касты ST (180 с): Auto Shot 143.2, Aimed Shot 25.1, Serpent Sting 11.6, Sniper Shot 10.0, Arcane Shot 9.0, Summon Hawk 19.0, Hunter's Mark 2, Rapid Fire 1, Blood Fury 2, Blackhand's Breadth 1, Major Frenzy Potion 1, Major Mana Potion 1, Demonic Rune 2, Aspect 1.
 DPS-разбивка ST: Auto 420, Aimed 187, кот 132.5, Serpent 129.5, Sniper 83.4, Claw 47, Hawk1 44.8, Hawk2 43.2, Arcane 36, Summon Hawk dive 24.5, Bite 3.6, Aimed rank1 2.6, item 12662 9.4.
 
