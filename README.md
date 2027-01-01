@@ -10,23 +10,121 @@
   <img src="https://img.shields.io/badge/status-live-brightgreen?style=for-the-badge">
 </p>
 
-<h1 align="center">Hyjal Hunter Report</h1>
+<h1 align="center">Hyjal Summit — отчёты охотников</h1>
 
 <p align="center">
-  <b>Interactive Hunter performance report for Hyjal Summit in World of Warcraft Forever.</b><br>
-  <i>Warcraft Logs facts, wowsimcli simulations, WCL top comparisons and a human-readable action plan.</i>
+  <b>Интерактивный разбор охотника на Hyjal Summit в World of Warcraft Forever.</b><br>
+  <i>Факты Warcraft Logs, симы wowsimcli, сравнение с топами WCL и понятный план действий.</i>
 </p>
 
-<p align="center">
-  <a href="#english">English</a> ·
-  <a href="#russian">Русский</a>
-</p>
+<h3 align="center"><a href="https://keoo888.github.io/hyjal-hunter-report/reports/">▶ Собрать отчёт охотника</a></h3>
 
 <p align="center">
-  <a href="https://keoo888.github.io/hyjal-hunter-report/reports/">Report generator</a> ·
-  <a href="https://keoo888.github.io/hyjal-hunter-report/">Example report</a> ·
+  <a href="https://keoo888.github.io/hyjal-hunter-report/">Пример отчёта</a> ·
   <a href="backend/README.md">Backend docs</a>
 </p>
+
+<p align="center">
+  <a href="#russian">Русский</a> ·
+  <a href="#english">English</a>
+</p>
+
+---
+
+<a name="russian"></a>
+## Русский
+
+<p align="center">
+  <a href="#возможности">Возможности</a> ·
+  <a href="#как-это-работает">Как это работает</a> ·
+  <a href="#благодарности">Благодарности</a>
+</p>
+
+### Об отчёте
+
+**Hyjal Hunter Report** превращает отчёт Warcraft Logs с Hyjal Summit в
+**World of Warcraft Forever** в самостоятельный HTML-отчёт по
+охотнику. Backend читает бои, касты, баффы,
+дебаффы и combatant info из WCL, запускает `wowsimcli` на гире и APL игрока,
+сравнивает результат с топами WCL (Hunter / Marksmanship) и объясняет, что
+исправить в первую очередь.
+
+Отчёт собирается автоматически по ссылке WCL через
+[страницу генератора](https://keoo888.github.io/hyjal-hunter-report/reports/)
+или GitHub issue.
+Готовый отчёт — один HTML-файл без внешних скриптов и базы данных.
+
+<a name="возможности"></a>
+### Возможности
+
+#### Итог
+
+<img src="docs/screenshots/overview.png" alt="Итог отчёта: оценка, главные исправления, внешние факторы и подготовка" width="880" />
+
+Короткая человеческая сводка вместо стены цифр: оценка и DPS относительно
+персонального сима, главное исправление, нумерованный список действий с
+иконками способностей, внешние факторы (смерти, рейд-баффы, Wisdom) и заметки
+по подготовке. Названия боссов кликабельны и открывают таймлайн боя.
+
+#### Боссы и таймлайн
+
+<img src="docs/screenshots/bosses.png" alt="Интерактивный таймлайн боя: касты, ошибки и кулдауны" width="880" />
+
+Таблица по боссам: DPS, цели, оценка, замечания по ротации, тринкет и
+пре-пот. Клик по боссу открывает интерактивный таймлайн с кастами, фазами
+целей, кулдаунами, маркерами Feign Death, эталоном сима и призраками
+пропущенных действий.
+
+#### Топы WCL
+
+<img src="docs/screenshots/top.png" alt="Сравнение с топами WCL: ты, сим и топ-1 на каждом боссе" width="880" />
+
+Для каждого босса: твой DPS, сим на твоём гире без ошибок и топ-1 WCL в одном
+масштабе. В разборе ниже — карточки топ-3, полосы DPS, отличия в кастах и
+кулдаунах, сравнение каст/мин и топ-10 рейтинга WCL.
+
+#### Билд
+
+<img src="docs/screenshots/build.png" alt="Сравнение билдов Focused Fire и Lone Wolf" width="880" />
+
+Focused Fire против Lone Wolf на твоём гире для 1 цели, 2 целей и 4+ целей;
+топ-3 WCL и их гир по боссам; сим-проверка билда топ-1; апгрейды гира и
+Hunter Raid BiS.
+
+#### Подготовка
+
+<img src="docs/screenshots/prep.png" alt="Подготовка: баффы, энчанты, расходники и траты" width="880" />
+
+Что было на пуле, что нажато за рейд и что осталось неиспользованным: фляги,
+эликсиры, еда, баффы на оружие, энчанты, рейд-баффы, зелья и руны. Blessing of
+Might намеренно не требуется: сим показывает отсутствие прироста DPS у
+охотника и пета.
+
+<a name="как-это-работает"></a>
+### Как это работает
+
+1. Вставь ссылку на отчёт Warcraft Logs в
+   [генератор](https://keoo888.github.io/hyjal-hunter-report/reports/) или
+   создай GitHub issue со ссылкой на лог.
+2. Backend находит охотника, скачивает киллы Hyjal Summit и разбирает урон,
+   касты, дебаффы, баффы, смерти и combatant info.
+3. Отчёт обогащается топами WCL, билдом/гиром и симами `wowsimcli` на гире
+   игрока.
+4. Самостоятельный HTML-отчёт складывается в `reports/<slug>/` и публикуется
+   на GitHub Pages.
+
+Совместимость: собрано и протестировано на **World of Warcraft Forever**.
+
+Исходный статический отчёт Egor Mashina по-прежнему доступен в
+[корне репозитория](https://keoo888.github.io/hyjal-hunter-report/); новые
+отчёты публикуются в `/reports/`.
+
+<a name="благодарности"></a>
+### Благодарности
+
+- Warcraft Logs API — данные отчётов, рейтинги и события.
+- [wowsimcli](https://github.com/wowsims/forever) — симы охотника и APL.
+- Дизайн отчёта и backend — **Keoo**.
 
 ---
 
@@ -67,7 +165,7 @@ notes. Boss names link straight to the fight timeline.
 
 #### Bosses and timeline
 
-<img src="docs/screenshots/bosses.png" alt="Boss table and interactive fight timeline" width="880" />
+<img src="docs/screenshots/bosses.png" alt="Interactive fight timeline with casts, errors and cooldowns" width="880" />
 
 A per-boss table with DPS, targets, grade, rotation notes, trinket and pre-pot
 reminders. Clicking a boss opens the interactive timeline with casts, target
@@ -125,100 +223,3 @@ are published under `/reports/`.
 - Warcraft Logs API — report data, rankings and events.
 - [wowsimcli](https://github.com/wowsims/forever) — Hunter simulations and APL.
 - Report design and backend — **Keoo**.
-
----
-
-<a name="russian"></a>
-## Русский
-
-<p align="center">
-  <a href="#возможности">Возможности</a> ·
-  <a href="#как-это-работает">Как это работает</a> ·
-  <a href="#благодарности">Благодарности</a>
-</p>
-
-### Об отчёте
-
-**Hyjal Hunter Report** превращает отчёт Warcraft Logs с Hyjal Summit в
-**World of Warcraft Forever** в самостоятельный HTML-отчёт по
-охотнику. Backend читает бои, касты, баффы,
-дебаффы и combatant info из WCL, запускает `wowsimcli` на гире и APL игрока,
-сравнивает результат с топами WCL (Hunter / Marksmanship) и объясняет, что
-исправить в первую очередь.
-
-Отчёт собирается автоматически по ссылке WCL через
-[страницу генератора](https://keoo888.github.io/hyjal-hunter-report/reports/)
-или GitHub issue.
-Готовый отчёт — один HTML-файл без внешних скриптов и базы данных.
-
-<a name="возможности"></a>
-### Возможности
-
-#### Итог
-
-<img src="docs/screenshots/overview.png" alt="Итог отчёта: оценка, главные исправления, внешние факторы и подготовка" width="880" />
-
-Короткая человеческая сводка вместо стены цифр: оценка и DPS относительно
-персонального сима, главное исправление, нумерованный список действий с
-иконками способностей, внешние факторы (смерти, рейд-баффы, Wisdom) и заметки
-по подготовке. Названия боссов кликабельны и открывают таймлайн боя.
-
-#### Боссы и таймлайн
-
-<img src="docs/screenshots/bosses.png" alt="Таблица боссов и интерактивный таймлайн боя" width="880" />
-
-Таблица по боссам: DPS, цели, оценка, замечания по ротации, тринкет и
-пре-пот. Клик по боссу открывает интерактивный таймлайн с кастами, фазами
-целей, кулдаунами, маркерами Feign Death, эталоном сима и призраками
-пропущенных действий.
-
-#### Топы WCL
-
-<img src="docs/screenshots/top.png" alt="Сравнение с топами WCL: ты, сим и топ-1 на каждом боссе" width="880" />
-
-Для каждого босса: твой DPS, сим на твоём гире без ошибок и топ-1 WCL в одном
-масштабе. В разборе ниже — карточки топ-3, полосы DPS, отличия в кастах и
-кулдаунах, сравнение каст/мин и топ-10 рейтинга WCL.
-
-#### Билд
-
-<img src="docs/screenshots/build.png" alt="Сравнение билдов Focused Fire и Lone Wolf" width="880" />
-
-Focused Fire против Lone Wolf на твоём гире для 1 цели, 2 целей и 4+ целей;
-топ-3 WCL и их гир по боссам; сим-проверка билда топ-1; апгрейды гира и
-Hunter Raid BiS.
-
-#### Подготовка
-
-<img src="docs/screenshots/prep.png" alt="Подготовка: баффы, энчанты, расходники и траты" width="880" />
-
-Что было на пуле, что нажато за рейд и что осталось неиспользованным: фляги,
-эликсиры, еда, баффы на оружие, энчанты, рейд-баффы, зелья и руны. Blessing of
-Might намеренно не требуется: сим показывает отсутствие прироста DPS у
-охотника и пета.
-
-<a name="как-это-работает"></a>
-### Как это работает
-
-1. Вставь ссылку на отчёт Warcraft Logs в
-   [генератор](https://keoo888.github.io/hyjal-hunter-report/reports/) или
-   создай GitHub issue со ссылкой на лог.
-2. Backend находит охотника, скачивает киллы Hyjal Summit и разбирает урон,
-   касты, дебаффы, баффы, смерти и combatant info.
-3. Отчёт обогащается топами WCL, билдом/гиром и симами `wowsimcli` на гире
-   игрока.
-4. Самостоятельный HTML-отчёт складывается в `reports/<slug>/` и публикуется
-   на GitHub Pages.
-
-Совместимость: собрано и протестировано на **World of Warcraft Forever**.
-
-Исходный статический отчёт Egor Mashina по-прежнему доступен в
-[корне репозитория](https://keoo888.github.io/hyjal-hunter-report/); новые
-отчёты публикуются в `/reports/`.
-
-<a name="благодарности"></a>
-### Благодарности
-
-- Warcraft Logs API — данные отчётов, рейтинги и события.
-- [wowsimcli](https://github.com/wowsims/forever) — симы охотника и APL.
-- Дизайн отчёта и backend — **Keoo**.
