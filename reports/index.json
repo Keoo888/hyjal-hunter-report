@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "slug": "j7zamwnxvdnzqcpq-egor-mashina",
+    "player": "Egor Mashina",
+    "report": "J7ZAMWnXVdNzQCPq",
+    "kills": 13,
+    "dur": 1579,
+    "dps": 909,
+    "playerDps": 701,
+    "petDps": 208,
+    "build": "Focused Fire",
+    "ilvl": 62.1,
+    "generatedAt": "2027-01-01T15:55:31.962Z",
+    "htmlBytes": 1118327,
+    "path": "reports/j7zamwnxvdnzqcpq-egor-mashina/"
+  }
+]
