@@ -138,7 +138,7 @@ function renderIndexHtml(reports) {
         <input id="player" placeholder="Egor Mashina">
       </label>
       <button type="submit">Собрать отчёт</button>
-      <p class="hint">Откроется GitHub Issue с ссылкой — отправь его. Workflow соберёт отчёт за 1–3 минуты, опубликует его здесь и напишет ссылку в issue. Нужен бесплатный GitHub-аккаунт.</p>
+      <p class="hint">Откроется GitHub Issue с ссылкой — отправь его. Workflow соберёт отчёт за 1–3 минуты, опубликует его здесь и напишет ссылку в issue. Нужен бесплатный GitHub-аккаунт и лог, где охотник был на киллах Hyjal Summit.</p>
     </form>
   </div>
   <h2>Готовые отчёты</h2>
@@ -198,11 +198,11 @@ async function main() {
   const resolved = resolvePlayer(meta, { player: player || undefined, sourceId: input.sourceId });
   if (!resolved.player) {
     const names = (resolved.candidates || []).map((c) => c.name).join(", ");
-    throw new Error(`В отчёте несколько охотников (${names}); укажи имя в поле Player`);
+    throw new Error(`В отчёте несколько охотников (${names}); укажи имя охотника в заявке`);
   }
   const hunter = resolved.player;
   const { kills, wipes } = listHyjalFights(meta, hunter.id);
-  if (!kills.length) throw new Error(`В отчёте ${input.code} нет киллов Hyjal Summit для ${hunter.name}`);
+  if (!kills.length) throw new Error(`В отчёте ${input.code} нет киллов Hyjal Summit с участием ${hunter.name}. Нужен лог, где этот охотник был на киллах Hyjal Summit`);
   const fightData = [];
   for (let i = 0; i < kills.length; i++) {
     const f = kills[i];
@@ -261,7 +261,13 @@ async function main() {
 
 if (require.main === module) {
   main().catch((e) => {
-    console.error("ERROR: " + String((e && e.message) || e));
+    const msg = String((e && e.message) || e).replace(/[\r\n]+/g, " ").slice(0, 1000);
+    console.error("ERROR: " + msg);
+    if (process.env.REPORT_ERROR_FILE) {
+      try {
+        fs.writeFileSync(process.env.REPORT_ERROR_FILE, msg);
+      } catch {}
+    }
     process.exit(1);
   });
 }

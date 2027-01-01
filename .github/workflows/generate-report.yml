@@ -53,6 +53,7 @@ jobs:
           REPORT_URL: ${{ inputs.url || '' }}
           REPORT_PLAYER: ${{ inputs.player || '' }}
           ISSUE_BODY: ${{ github.event.issue.body || '' }}
+          REPORT_ERROR_FILE: report-error.txt
           PAGES_BASE_URL: https://keoo888.github.io/hyjal-hunter-report/
         run: node backend/generate.js
 
@@ -89,7 +90,18 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          gh issue comment "$ISSUE_NUMBER" --body "Не удалось собрать отчёт. Проверь ссылку WCL и имя охотника (если охотников несколько — нужно точное имя). Лог: $RUN_URL"
+          reason="Не удалось собрать отчёт. Проверь ссылку WCL и имя охотника."
+          if [ -s report-error.txt ]; then
+            reason="$(cat report-error.txt)"
+          fi
+          {
+            echo "Не удалось собрать отчёт: ${reason}"
+            echo ""
+            echo "Нужен лог Hyjal Summit с киллами, где участвовал этот охотник, и точное имя как в логе."
+            echo ""
+            echo "Лог: ${RUN_URL}"
+          } > failure-comment.md
+          gh issue comment "$ISSUE_NUMBER" --body-file failure-comment.md
 
       - name: Add summary
         if: success()
