@@ -2559,18 +2559,18 @@ sup a {
   <div class="wrap">
     <div class="topbar">
       <div class="brand"><i></i> WCL + wowsimcli · разбор ротации</div>
-      <div>Отчёт <code>J7ZAMWnXVdNzQCPq</code> · Hyjal Summit · 13 киллов · 1 января 2027</div>
+      <div>Отчёт <code>J7ZAMWnXVdNzQCPq</code> · Hyjal Summit · 13 боссов · 1 января 2027</div>
     </div>
 
     <section class="hero-card" id="hero">
       <div>
-        <div class="hero-player"><strong>Egor Mashina</strong><span class="sep">·</span> Охотник <span class="sep">·</span> Hyjal Summit <span class="sep">·</span> 13 киллов, 1579 с</div>
+        <div class="hero-player"><strong>Egor Mashina</strong><span class="sep">·</span> Охотник <span class="sep">·</span> Hyjal Summit</div>
         <div class="hero-main">
           <div class="hero-dps" id="hero-dps">909<small>DPS</small></div>
           <div class="grade-ring g-c" id="hero-grade">C</div>
           <div style="font-size:13px;color:var(--muted-1);line-height:1.5">
-            <div><strong style="color:var(--text)">701</strong> игрок + <strong style="color:var(--text)">208</strong> пет</div>
-            <div>Оценка <strong style="color:var(--text)">C</strong>: 95% сима на одной цели, 80% на двух, 67% на 3–5 целях (сим 4t)</div>
+            <div><strong style="color:var(--text)">701</strong> DPS игрок + <strong style="color:var(--text)">208</strong> DPS питомец</div>
+            <div>13 боссов · 26 мин 19 с боя</div>
           </div>
         </div>
         <p class="hero-caption" id="hero-caption"></p>
@@ -2618,7 +2618,7 @@ sup a {
       <div class="panel">
         <div class="panel-head">
           <h2>Чеклист правил</h2>
-          <span class="sub"><span class="src-tag fact">факт WCL</span> + порог · как в WoWAnalyzer</span>
+          <span class="sub"><span class="src-tag fact">факт WCL</span> + порог</span>
         </div>
         <p class="sec-intro">Семь правил, которые определяют качество ротации в этих логах. Полоса — выполнение относительно порога, справа — что именно происходит.</p>
         <div id="checklist"></div>
@@ -2630,7 +2630,7 @@ sup a {
           <span class="sub"><span class="src-tag fact">факт WCL</span> и базовая линия 992.6 DPS на Hyjal-гире</span>
         </div>
         <div id="overview-chart" class="chart-box"></div>
-        <p class="tl-note">Выше линии 992.6 при 2 и более целях только Kathris the Haunted, Council of Thorns и Nythus the Dreambound; Bandalar, Summit Guardian, Old Gloomlurker, Gharalis the Abyssal, Sylvestris Dusksong, Elder Minderel и Time-Lost Battalion — ниже. Это не только ротация: сказываются смерти (недолеченный урон, не ошибка ротации), механики и гир, но на двух и более целях она видна и по кастам.</p>
+        <p class="tl-note">Выше линии 992.6 на 2+ целях только Kathris the Haunted, Council of Thorns и Nythus the Dreambound; остальные — ниже. Это не только ротация: сказываются смерти (недолеченный урон), механики и гир, но на 2+ целях она видна и по кастам.</p>
       </div>
     </section>
 
@@ -2640,7 +2640,7 @@ sup a {
           <h2>Боссы: DPS, цели и оценка</h2>
           <span class="sub"><span class="src-tag fact">факт WCL</span> + <span class="src-tag opinion">оценка</span> · клик открывает таймлайн</span>
         </div>
-        <p class="sec-intro">Средний DPS 909 за 1579 с. На Sylvestris Dusksong 53 с боя мёртв (смерть на 87.1 с), поэтому 568 DPS за бой — это ~913 DPS по времени жизни. Смерть — не ошибка ротации, а недолеченный урон (ошибка хила). На Ancient of Decay и Time-Lost Battalion был Feign Death, а не смерть.</p>
+        <p class="sec-intro">Средний DPS 909 за 26 мин 19 с боя. На Sylvestris Dusksong 53 с боя мёртв (смерть на 87.1 с), поэтому 568 DPS за бой — ~913 DPS по времени жизни. Смерть — не ошибка ротации, а недолеченный урон (ошибка хила). На Ancient of Decay и Time-Lost Battalion был Feign Death.</p>
         <div class="filter-pills" id="boss-filters" role="tablist" aria-label="Фильтр боссов">
           <button type="button" class="active" data-filter="all">Все 13</button>
           <button type="button" data-filter="st">1 цель</button>
@@ -2664,9 +2664,9 @@ sup a {
             <tbody></tbody>
           </table>
         </div>
-        <p class="tl-note">DPS — средний за бой (игрок + питомцы) по WCL. Оценка — экспертная: учитывает DPS относительно сима, ротацию и механику боя, а не только процент от сима; смерти не считаются ошибкой Egor — это недолеченный урон, поэтому для них смотри DPS по времени жизни. Клик по строке или «Таймлайн →» открывает разбор боя.</p>
+        <p class="tl-note">DPS — средний за бой (игрок + питомцы) по WCL. Оценка — экспертная: DPS относительно сима, ротация и механика; смерти не считаются ошибкой Egor — это недолеченный урон (ошибка хила). Клик по строке открывает таймлайн.</p>
         <aside class="tl-note" style="margin-top:14px;border-left:2px solid var(--gold);padding-left:12px;color:var(--muted-1)">
-          <strong style="color:var(--gold)">Смерти и механики.</strong> Kathris the Haunted — смерть на 87.4 с (Malady от адда), 8.6 с без урона. Sylvestris Dusksong — смерть на 87.1 с (Rain of Arrows / Storm Leap), 53 с без урона. Обе смерти — не прохил и не ошибка ротации. Time-Lost Battalion — 36–44 с только Auto Shot, Feign Death на 59.9 с. Elder Minderel — 119.9–130.4 с только Auto Shot, затем Cyclonic Winds 130.4–139.7 с (механика).
+          <strong style="color:var(--gold)">Смерти и механики.</strong> Kathris the Haunted — смерть на 87.4 с (Malady от адда), 8.6 с без урона; Sylvestris Dusksong — смерть на 87.1 с (Rain of Arrows / Storm Leap), 53 с без урона. Обе — не прохил и не ошибка ротации. Time-Lost Battalion — 36–44 с только Auto Shot, Feign Death на 59.9 с. Elder Minderel — 119.9–130.4 с только Auto Shot, затем Cyclonic Winds 130.4–139.7 с (механика).
         </aside>
       </div>
     </section>
@@ -2753,11 +2753,11 @@ sup a {
           <h2>Билд: два спека</h2>
           <span class="sub"><span class="src-tag sim">сим</span> + <span class="src-tag fact">факт WCL</span> · 4000 итераций</span>
         </div>
-        <p class="sec-intro">Какой билд брать на каждом боссе и что даёт сим на твоём гире. Гир, BiS и тяжёлые таблицы — в сворачиваемых блоках ниже; источники: WCL и wowsimcli.</p>
+        <p class="sec-intro">Какой билд брать на каждом боссе и что даёт сим на твоём гире. Гир, BiS и тяжёлые таблицы — в сворачиваемых блоках ниже.</p>
         <div class="build-cards" id="build-cards"></div>
         <div class="build-callout" id="build-callout"></div>
         <h3 class="top-h3">Какой билд на каком боссе</h3>
-        <p class="build-note" id="build-boss-intro"><strong>Как читать:</strong> <strong>FF+Hawk</strong> — твой полный билд Focused Fire 16/32/3 с петом и Summon Hawk; <strong>LW</strong> — Lone Wolf 5/43/3 без пета и Hawk. Строки сгруппированы по числу целей: в заголовке группы — сравнение сима, ниже — кто из топ-3 каким билдом играл, рекомендация и что учесть.</p>
+        <p class="build-note" id="build-boss-intro"><strong>Как читать:</strong> <strong>FF+Hawk</strong> — Focused Fire 16/32/3 + пет + Summon Hawk; <strong>LW</strong> — Lone Wolf 5/43/3 без пета и Hawk. В заголовках групп — сравнение сима, в строках — топ-3, рекомендация и что учесть.</p>
         <div class="table-scroll">
           <table class="data build-boss-table" id="build-boss-table">
             <thead>
@@ -2891,7 +2891,7 @@ sup a {
           <span><i class="sw sw-ghost"></i> призрак — как надо было</span>
         </div>
         <p class="tl-note">Красные призраки с «!» на дорожках — касты, которые эталон APL ставит в этот момент, а у тебя их нет (Multi-Shot при 2 и более целях, Volley при 3 и более целях, Serpent Sting, кулдауны, ястребы, предкаст Sniper Shot). Клик по призраку или плашке ошибки показывает разбор и «как надо»; клик по пустому месту ставит курсор, кнопка «Играть» двигает его по бою, масштаб 1×/1.5×/2× приближает таймлайн.</p>
-        <p class="tl-note">Дорожка «Сим APL» — эталонная ротация wowsimcli на Hyjal-гире (ST / 2t / 4t по группе боя), обрезанная по длительности боя. В ней не отрисованы Auto Shot и ястребы/Arcane из HHA-связки (Summon Hawk и Arcane Shot делят 6-секундное КД, HHA — это Hawk → Hawk → Arcane с шагом 6 с): таймлайн APL-симулятора логирует HHA одной меткой, а частоты этих способностей есть в таблице Cast Efficiency. Точка Auto Shot — тонкая вертикальная черта.</p>
+        <p class="tl-note">Дорожка «Сим APL» — эталонная ротация wowsimcli на Hyjal-гире (ST / 2t / 4t по группе боя), обрезанная по длительности боя. В ней не отрисованы Auto Shot и ястребы/Arcane из HHA-связки: таймлайн APL логирует HHA одной меткой, а частоты есть в Cast Efficiency. Точка Auto Shot — тонкая вертикальная черта.</p>
       </div>
     </section>
 
@@ -2922,8 +2922,8 @@ sup a {
             <tbody></tbody>
           </table>
         </div>
-        <p class="tl-note">Ожидаемое число кастов = частота сима на Hyjal-гире × длительность группы. Шкала полосы 0–150%, риска на 100% — уровень сима. Aimed Shot в симе включает rank 1; фактически все 149 кастов — rank 6. Статус «нажал больше, чем надо» (полоса >100%) — не плюс, а перерасход кастов. Пример — Serpent Sting: он висит 15 с и тикает каждые 3 с (на 3, 6, 9, 12 и 15-й секунде), поэтому обновлять его нужно только после спада/последнего тика, а не за 1–4 с до конца: раннее обновление обрезает последний тик.</p>
-        <p class="tl-note"><strong>Seal of Wisdom и мана:</strong> Judgement of Wisdom (дебафф от Seal of Wisdom) возвращает ману при ударах и является основным источником маны. В 11 из 13 боёв он был на текущей цели 96–100%; на Elder Minderel — только на аддах (9%, 0 проков и 0 маны у Egor), на Council of Thorns — 79% (метка на Mave с 25.6 с, 25.6 с без Wisdom). Без Wisdom мана кончается и ротация невозможна: это рейд-координация, а не ошибка кастов Egor; на Minderel он выжал 2 Mana Potion и Demonic Rune, но Hawk не активен 128 с.</p>
+        <p class="tl-note">Ожидаемое число кастов = частота сима × длительность группы; риска на 100% — уровень сима. Aimed Shot в симе включает rank 1; фактически все 149 кастов — rank 6. Статус «нажал больше, чем надо» (>110%) — перерасход кастов. Пример: Serpent Sting висит 15 с и тикает каждые 3 с; обновлять его нужно после спада/последнего тика, а не за 1–4 с до конца — раннее обновление обрезает последний тик.</p>
+        <p class="tl-note"><strong>Seal of Wisdom и мана:</strong> Judgement of Wisdom (Seal of Wisdom) — основной источник маны: 11 из 13 боёв 96–100%; Elder Minderel — 0 проков и 0 маны (Wisdom только на аддах, 9%), Council of Thorns — 79% (метка на Mave с 25.6 с). Без Wisdom мана кончается; на Minderel Egor выжал 2 Mana Potion и Demonic Rune, но Hawk не активен 128 с.</p>
       </div>
 
       <div class="panel">
@@ -2946,7 +2946,7 @@ sup a {
           </table>
         </div>
         <p class="tl-note">Major Frenzy Potion — 1 ожидаемое использование на бой (вторая банка делит 2-минутный КД с мана-потом). Dark Rune / Demonic Rune — 2 на 180 с. Blackhand's Breadth — 5 минут, поэтому 1 на бой.</p>
-        <p class="tl-note"><strong>Бурсты и Quick Shots:</strong> не ждать прок 30% скорости атаки. В логах Egor первый прок Quick Shots — на 0.9–42.8 с, а на Gharalis the Abyssal и Anara Chillwind проков 0 за бой. Сим на Hyjal-гире (4000 итераций): бурсты на 5 с — 992.3 DPS; ждать только Quick Shots — 973.4 (−1.9%); ждать с фолбэком 15/20/30 с — 986.8 / 988.0 / 985.2 (−0.4…−0.7%). Нажимай Rapid Fire / Blood Fury / Blackhand / Major Frenzy в начале боя: Quick Shots — бонус сверху, а не условие для бурстов.</p>
+        <p class="tl-note"><strong>Бурсты и Quick Shots:</strong> не ждать прок 30% скорости атаки. Сим: бурсты на 5 с — 992.3 DPS; ждать Quick Shots — 973.4 (−1.9%); ждать с фолбэком 15/20/30 с — 986.8 / 988.0 / 985.2. В логах Egor первый прок на 0.9–42.8 с, на Gharalis the Abyssal и Anara Chillwind проков 0. Нажимай Rapid Fire / Blood Fury / Blackhand / Major Frenzy в начале боя.</p>
       </div>
 
       <div class="panel">
@@ -2956,7 +2956,7 @@ sup a {
         </div>
         <div class="preset-pills" id="opening-presets"></div>
         <div class="seq-grid" id="opening-grid"></div>
-        <p class="tl-note">У сима в начале видны препул-действия (отрицательное время): Track, Hunter's Mark, Aspect of the Hawk и предкаст Sniper Shot за 3.48 с до пула. У Egor предкаста Sniper Shot нет ни в одном бою. HM до пула — не обязательно каст Egor: в рейде её может повесить другой охотник (в логе — Heiwit Xrw); важно, чтобы метка была на текущей цели.</p>
+        <p class="tl-note">У сима в начале видны препул-действия (отрицательное время): Track, Hunter's Mark, Aspect of the Hawk и предкаст Sniper Shot за 3.48 с до пула. У Egor предкаста Sniper Shot нет ни в одном бою; HM может повесить другой охотник (в логе — Heiwit Xrw).</p>
       </div>
     </section>
 
@@ -2966,7 +2966,7 @@ sup a {
           <h2>План исправлений</h2>
           <span class="sub"><span class="src-tag opinion">приоритет</span> · по ожидаемому эффекту на DPS</span>
         </div>
-        <p class="sec-intro">Сначала пять главных действий — по одному-два предложения. Остальные улучшения и заметки по боссам — в раскрывающихся блоках ниже.</p>
+        <p class="sec-intro">Пять главных действий; остальное — в раскрывающихся блоках ниже.</p>
         <div class="plan-list" id="plan-list"></div>
         <details class="plan-details" id="plan-minor-details">
           <summary>Остальные улучшения (Minor): опенер, метка, HHA, Serpent, Auto Shot</summary>
@@ -3132,8 +3132,7 @@ sup a {
       gr.textContent = h.grade;
       gr.className = "grade-ring " + gradeClass(h.grade);
       document.getElementById("hero-caption").innerHTML =
-        `За 13 киллов средний DPS <strong>${fmt(DATA.meta.dps)}</strong>: <strong>${fmt(DATA.meta.playerDps)}</strong> игрок и <strong>${fmt(DATA.meta.petDps)}</strong> пет. ` +
-        `На одной цели <strong>${DATA.groups.st.dps}</strong> против ${DATA.groups.st.simDps} в симе (${DATA.groups.st.pct}%), на двух — <strong>${DATA.groups.two.dps}</strong> против ${DATA.groups.two.simDps} (${DATA.groups.two.pct}%).`;
+        `Оценка <strong>${esc(h.grade)}</strong> — средний DPS против сима Hyjal-гира; разбивка по целям — в карточках ниже.`;
       const f = h.fix;
       document.getElementById("fix-card").innerHTML = `
         <div class="fix-kicker">${ic(f.icon)} Главное исправить</div>
@@ -4168,7 +4167,7 @@ sup a {
       lead.innerHTML = `Лучше всего: <strong style="color:var(--text)">${esc(bossFull(best.short, best.boss))}</strong> — ${(best.egor.dps / best.top[0].rankingDps * 100).toFixed(0)}% от топ-1 (${fmt(best.egor.dps, 1)} против ${fmt(best.top[0].rankingDps, 1)} DPS). Хуже всего: <strong style="color:var(--text)">${esc(bossFull(worst.short, worst.boss))}</strong> — ${(worst.egor.dps / worst.top[0].rankingDps * 100).toFixed(0)}% (${fmt(worst.egor.dps, 1)} против ${fmt(worst.top[0].rankingDps, 1)} DPS)${esc(worstNote)}.`;
       const noHawkTop1 = valid.filter((b) => ((b.top[0].castCats || {}).hawk || 0) === 0).length;
       const hawkNote = document.getElementById("top-hawk-note");
-      if (hawkNote) hawkNote.innerHTML = `<strong style="color:var(--gold)">Hawk / HHA:</strong> 28 из 39 топ-записей — Lone Wolf 5/43/3 без пета и Hawk (у топ-1 Summon Hawk 0 на ${noHawkTop1} из ${valid.length} боссов), 10 — Focused Fire с петом. Hawk не критерий отставания; HHA (Hawk → Hawk → Arcane, общее 6-секундное КД) — ориентир сима для FF+Hawk, подробности — в «Билде».`;
+      if (hawkNote) hawkNote.innerHTML = `<strong style="color:var(--gold)">Hawk / HHA:</strong> 28 из 39 топ-записей — Lone Wolf 5/43/3 без пета и Hawk (у топ-1 Summon Hawk 0 на ${noHawkTop1} из ${valid.length} боссов), 10 — Focused Fire с петом. Hawk не критерий отставания; подробности — в «Билде».`;
     }
     function renderTopBossTable() {
       const valid = topValidBosses();
