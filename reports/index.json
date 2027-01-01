@@ -1,5 +1,20 @@
 [
   {
+    "slug": "pbjv3xaczqfytwry-trickster-windranger",
+    "player": "Trickster Windranger",
+    "report": "PBjv3XaczqFYtWRy",
+    "kills": 13,
+    "dur": 1648,
+    "dps": 855,
+    "playerDps": 657,
+    "petDps": 199,
+    "build": "Focused Fire",
+    "ilvl": 63.4,
+    "generatedAt": "2027-01-01T16:53:43.261Z",
+    "htmlBytes": 1115135,
+    "path": "reports/pbjv3xaczqfytwry-trickster-windranger/"
+  },
+  {
     "slug": "2yhc8nthlzapkdfz-solvery-hunt",
     "player": "Solvery Hunt",
     "report": "2yHc8NthLZApkdfz",
