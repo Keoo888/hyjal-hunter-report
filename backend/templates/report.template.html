@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hyjal Summit: разбор ротации</title>
+  <title>Hyjal Summit — отчёт охотника</title>
   <style>
 /* capy:page:start */
 /* Standalone page base stylesheet (inlined by scripts/inline.mjs).
@@ -2758,7 +2758,7 @@ sup a {
 <body>
   <div class="wrap">
     <div class="topbar">
-      <div class="brand"><i></i> WCL · разбор ротации</div>
+      <div class="brand"><i></i> Hyjal Summit · отчёт охотника</div>
       <div class="topbar-right">
         <div id="topbar-report">Отчёт <code>-</code> · Hyjal Summit · - боссов · -</div>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить на светлую тему" title="Переключить на светлую тему" aria-pressed="false">☀ Светлая</button>
@@ -5137,7 +5137,7 @@ sup a {
       const ex = DATA.extraNotes || {};
       const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
       const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
-      document.title = `${m.player} · Hyjal Summit: разбор ротации`;
+      document.title = `${m.player} · Hyjal Summit — отчёт охотника`;
       setHtml("topbar-report", `Отчёт <code>${esc(m.report)}</code> · Hyjal Summit · ${m.kills} боссов · ${esc(m.date)}`);
       setText("hero-player-name", m.player);
       setHtml("hero-breakdown", `<div><strong style="color:var(--text)">${fmt(m.playerDps)}</strong> DPS игрок + <strong style="color:var(--text)">${fmt(m.petDps)}</strong> DPS питомец</div><div>${m.kills} боссов · ${fmtDur(m.dur)} боя</div>`);

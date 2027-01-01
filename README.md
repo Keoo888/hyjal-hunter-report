@@ -110,7 +110,6 @@
 ### Благодарности
 
 - Warcraft Logs — данные логов и рейтинги.
-- Дизайн отчёта — **Keoo**.
 
 ---
 
@@ -198,4 +197,3 @@ The example report for Egor Mashina is available
 ### Credits
 
 - Warcraft Logs — logs and rankings.
-- Report design — **Keoo**.
