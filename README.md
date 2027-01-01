@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Hyjal%20Summit-WotLK%203.3.5a-ff8800?style=for-the-badge">
+  <img src="https://img.shields.io/badge/WoW%20Forever-3.3.5a-ff8800?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Hyjal%20Summit-raid-6f42c1?style=for-the-badge">
   <img src="https://img.shields.io/badge/Warcraft%20Logs-report-3e63dd?style=for-the-badge">
   <img src="https://img.shields.io/badge/wowsimcli-v1.0.181-3dd68c?style=for-the-badge">
   <img src="https://img.shields.io/badge/status-live-brightgreen?style=for-the-badge">
@@ -12,7 +13,7 @@
 <h1 align="center">Hyjal Hunter Report</h1>
 
 <p align="center">
-  <b>Interactive Hunter performance report for Hyjal Summit in World of Warcraft 3.3.5a (WotLK).</b><br>
+  <b>Interactive Hunter performance report for Hyjal Summit in World of Warcraft 3.3.5a — WoW Forever.</b><br>
   <i>Warcraft Logs facts, wowsimcli simulations, WCL top comparisons and a human-readable action plan.</i>
 </p>
 
@@ -41,8 +42,9 @@
 
 ### About
 
-**Hyjal Hunter Report** turns a Warcraft Logs report from Hyjal Summit into a
-self-contained HTML report for a Hunter. It reads the fights, casts, buffs,
+**Hyjal Hunter Report** turns a Warcraft Logs report from Hyjal Summit in
+**World of Warcraft 3.3.5a — WoW Forever** into a self-contained HTML report
+for a Hunter. It reads the fights, casts, buffs,
 debuffs and combatant info from WCL, runs `wowsimcli` on the player's own gear
 and APL, compares the result with the top Hunter / Marksmanship rankings on
 Warcraft Logs, and explains what to improve first.
@@ -111,6 +113,9 @@ shows no DPS gain for the Hunter or the pet.
    `wowsimcli` simulations on the player's gear.
 4. A single self-contained HTML report is written to `reports/<slug>/` and
    published on GitHub Pages.
+
+Compatibility: built and tested on **WoW Forever** — World of Warcraft 3.3.5a
+(Interface 30300).
 
 The original static Egor Mashina report is still available at the
 [repository root](https://keoo888.github.io/hyjal-hunter-report/); new reports
@@ -192,7 +197,8 @@ npm test
 ### Об отчёте
 
 **Hyjal Hunter Report** превращает отчёт Warcraft Logs с Hyjal Summit в
-самостоятельный HTML-отчёт по охотнику. Backend читает бои, касты, баффы,
+**World of Warcraft 3.3.5a — WoW Forever** в самостоятельный HTML-отчёт по
+охотнику. Backend читает бои, касты, баффы,
 дебаффы и combatant info из WCL, запускает `wowsimcli` на гире и APL игрока,
 сравнивает результат с топами WCL (Hunter / Marksmanship) и объясняет, что
 исправить в первую очередь.
@@ -260,6 +266,9 @@ Might намеренно не требуется: сим показывает о
    игрока.
 4. Самостоятельный HTML-отчёт складывается в `reports/<slug>/` и публикуется
    на GitHub Pages.
+
+Совместимость: собрано и протестировано на **WoW Forever** — World of
+Warcraft 3.3.5a (Interface 30300).
 
 Исходный статический отчёт Egor Mashina по-прежнему доступен в
 [корне репозитория](https://keoo888.github.io/hyjal-hunter-report/); новые
