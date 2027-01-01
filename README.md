@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/World%20of%20Warcraft-3.3.5a-ff8800?style=for-the-badge">
+  <img src="https://img.shields.io/badge/World%20of%20Warcraft-Forever-ff8800?style=for-the-badge">
   <img src="https://img.shields.io/badge/Hyjal%20Summit-raid-6f42c1?style=for-the-badge">
   <img src="https://img.shields.io/badge/Warcraft%20Logs-report-3e63dd?style=for-the-badge">
   <img src="https://img.shields.io/badge/wowsimcli-v1.0.181-3dd68c?style=for-the-badge">
@@ -42,7 +42,7 @@
 ### About
 
 **Hyjal Hunter Report** turns a Warcraft Logs report from Hyjal Summit in
-**World of Warcraft 3.3.5a — WoW Forever** into a self-contained HTML report
+**World of Warcraft Forever** into a self-contained HTML report
 for a Hunter. It reads the fights, casts, buffs,
 debuffs and combatant info from WCL, runs `wowsimcli` on the player's own gear
 and APL, compares the result with the top Hunter / Marksmanship rankings on
@@ -113,8 +113,7 @@ shows no DPS gain for the Hunter or the pet.
 4. A single self-contained HTML report is written to `reports/<slug>/` and
    published on GitHub Pages.
 
-Compatibility: built and tested on **World of Warcraft 3.3.5a — WoW Forever**
-(game version 3.3.5a, not 3.3.5; Interface 30300).
+Compatibility: built and tested on **World of Warcraft Forever**.
 
 The original static Egor Mashina report is still available at the
 [repository root](https://keoo888.github.io/hyjal-hunter-report/); new reports
@@ -141,7 +140,7 @@ are published under `/reports/`.
 ### Об отчёте
 
 **Hyjal Hunter Report** превращает отчёт Warcraft Logs с Hyjal Summit в
-**World of Warcraft 3.3.5a — WoW Forever** в самостоятельный HTML-отчёт по
+**World of Warcraft Forever** в самостоятельный HTML-отчёт по
 охотнику. Backend читает бои, касты, баффы,
 дебаффы и combatant info из WCL, запускает `wowsimcli` на гире и APL игрока,
 сравнивает результат с топами WCL (Hunter / Marksmanship) и объясняет, что
@@ -211,8 +210,7 @@ Might намеренно не требуется: сим показывает о
 4. Самостоятельный HTML-отчёт складывается в `reports/<slug>/` и публикуется
    на GitHub Pages.
 
-Совместимость: собрано и протестировано на **World of Warcraft 3.3.5a — WoW
-Forever** (версия игры 3.3.5a, не 3.3.5; Interface 30300).
+Совместимость: собрано и протестировано на **World of Warcraft Forever**.
 
 Исходный статический отчёт Egor Mashina по-прежнему доступен в
 [корне репозитория](https://keoo888.github.io/hyjal-hunter-report/); новые
