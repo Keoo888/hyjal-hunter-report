@@ -17,7 +17,7 @@
 <h3 align="center"><a href="https://keoo888.github.io/hyjal-hunter-report/reports/">▶ Собрать отчёт охотника</a></h3>
 
 <p align="center">
-  <a href="https://keoo888.github.io/hyjal-hunter-report/">Пример отчёта</a>
+  <a href="https://keoo888.github.io/hyjal-hunter-report/reports/j7zamwnxvdnzqcpq-egor-mashina/">Пример отчёта</a>
 </p>
 
 <p align="center">
@@ -104,7 +104,7 @@
 Совместимость: **World of Warcraft Forever**.
 
 Пример отчёта Egor Mashina доступен
-[здесь](https://keoo888.github.io/hyjal-hunter-report/).
+[здесь](https://keoo888.github.io/hyjal-hunter-report/reports/j7zamwnxvdnzqcpq-egor-mashina/).
 
 <a name="благодарности"></a>
 ### Благодарности
@@ -192,7 +192,7 @@ runes.
 Compatibility: **World of Warcraft Forever**.
 
 The example report for Egor Mashina is available
-[here](https://keoo888.github.io/hyjal-hunter-report/).
+[here](https://keoo888.github.io/hyjal-hunter-report/reports/j7zamwnxvdnzqcpq-egor-mashina/).
 
 <a name="credits"></a>
 ### Credits

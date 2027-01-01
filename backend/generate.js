@@ -13,6 +13,8 @@ const { enrichReport } = require("./lib/enrich");
 const { mapLimit } = require("./lib/async");
 const { renderReport } = require("./lib/report");
 
+const PINNED_EXAMPLE_SLUG = "j7zamwnxvdnzqcpq-egor-mashina";
+
 function arg(name) {
   const i = process.argv.indexOf("--" + name);
   if (i < 0) return "";
@@ -79,17 +81,25 @@ function fmtDate(iso) {
   }
 }
 
-function renderIndexHtml(reports) {
-  const rows = reports
-    .map(
-      (r) => `<a class="report-card" href="./${escHtml(r.slug)}/">
+function reportCardHtml(r, extraClass = "") {
+  return `<a class="report-card${extraClass}" href="./${escHtml(r.slug)}/">
         <div class="rc-top"><span class="rc-player">${escHtml(r.player)}</span><span class="rc-dps">${escHtml(Math.round(r.dps || 0))} DPS</span></div>
         <div class="rc-meta">${escHtml(r.report)} · ${escHtml(r.kills || 0)} боссов · ${escHtml(r.build || "-")} · ${escHtml(r.ilvl != null ? r.ilvl + " ilvl" : "-")}</div>
         <div class="rc-date">${escHtml(fmtDate(r.generatedAt))}</div>
-      </a>`
-    )
-    .join("\n");
-  const list = rows || `<div class="empty">Отчётов пока нет. Вставь ссылку WCL выше — первый появится здесь.</div>`;
+      </a>`;
+}
+
+function renderIndexHtml(reports) {
+  const pinned = reports.find((r) => r && r.slug === PINNED_EXAMPLE_SLUG);
+  const rest = reports.filter((r) => r && r.slug !== PINNED_EXAMPLE_SLUG);
+  const pinnedHtml = pinned
+    ? `<div class="pinned">
+    <div class="pinned-head"><span class="pinned-badge">Пример отчёта</span><span class="pinned-sub">${escHtml(pinned.player)} · Hyjal Summit</span></div>
+    ${reportCardHtml(pinned, " pinned-card")}
+  </div>`
+    : "";
+  const rows = rest.map((r) => reportCardHtml(r)).join("\n");
+  const list = rows || `<div class="empty">Отчётов пока нет. Вставь ссылку Warcraft Logs выше — первый появится здесь.</div>`;
   return `<!doctype html>
 <html lang="ru">
 <head>
@@ -121,6 +131,12 @@ function renderIndexHtml(reports) {
   .rc-dps { color: var(--gold); font-weight: 650; white-space: nowrap; }
   .rc-meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
   .rc-date { color: #66727f; font-size: 12px; margin-top: 4px; }
+  .pinned { margin-bottom: 22px; padding: 14px; border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line)); border-radius: 14px; background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 10%, var(--panel)), var(--panel)); }
+  .pinned-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .pinned-badge { color: var(--gold); font-weight: 650; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+  .pinned-sub { color: var(--muted); font-size: 12.5px; }
+  .pinned-card { border-color: color-mix(in srgb, var(--gold) 40%, var(--line)); }
+  .pinned-card:hover { border-color: var(--gold); }
   .empty { color: var(--muted); background: var(--panel); border: 1px dashed var(--line); border-radius: 12px; padding: 18px; text-align: center; }
   .footer { margin-top: 26px; font-size: 13px; color: var(--muted); }
   .footer a { color: var(--accent); }
@@ -129,7 +145,8 @@ function renderIndexHtml(reports) {
 <body>
 <div class="wrap">
   <h1>Hyjal Summit — отчёты охотников</h1>
-  <p class="sub">Любой охотник Hyjal Summit по ссылке Warcraft Logs: топы WCL, билд, сим wowsimcli, таймлайн, ротация и план.</p>
+  <p class="sub">Любой охотник Hyjal Summit по ссылке Warcraft Logs: итог, боссы, сравнение с лучшими, билд, подготовка и таймлайн.</p>
+  ${pinnedHtml}
   <div class="panel">
     <form id="report-form">
       <label>Ссылка на отчёт Warcraft Logs
@@ -146,7 +163,7 @@ function renderIndexHtml(reports) {
   <div class="list">
 ${list}
   </div>
-  <div class="footer">Основной статический отчёт: <a href="../">Egor Mashina · Hyjal Summit</a></div>
+  <div class="footer">Hyjal Summit — отчёты охотников · World of Warcraft Forever</div>
 </div>
 <script>
 const REPO = "Keoo888/hyjal-hunter-report";
@@ -177,6 +194,7 @@ function updateReportsIndex(reportsDir, entry) {
     list = [];
   }
   list = list.filter((x) => x && x.slug && x.slug !== entry.slug);
+  if (entry.slug === PINNED_EXAMPLE_SLUG) entry = { ...entry, example: true };
   list.push(entry);
   list.sort((a, b) => String(b.generatedAt || "").localeCompare(String(a.generatedAt || "")));
   fs.writeFileSync(indexPath, JSON.stringify(list, null, 2) + "\n");
@@ -272,4 +290,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { parseIssueBody, slugify, renderIndexHtml, updateReportsIndex };
+module.exports = { parseIssueBody, slugify, renderIndexHtml, updateReportsIndex, PINNED_EXAMPLE_SLUG };

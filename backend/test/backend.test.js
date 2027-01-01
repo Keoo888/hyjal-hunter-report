@@ -17,6 +17,7 @@ const sim = require("../lib/sim");
 const prep = require("../lib/prep");
 const { buildTemplateData } = require("../lib/template-data");
 const server = require("../server");
+const { renderIndexHtml, PINNED_EXAMPLE_SLUG } = require("../generate");
 
 after(() => {
   fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -370,6 +371,19 @@ test("local server enforces host, origin, JSON and rate-limit guards", () => {
   for (let i = 0; i < 21; i++) last = server.checkRateLimit(key);
   assert.equal(last.allowed, false);
   assert.ok(last.retryAfter >= 1);
+});
+
+test("reports index pins the example report", () => {
+  const base = { report: "ABC123", kills: 13, dur: 100, dps: 900, build: "Focused Fire", ilvl: 62, generatedAt: "2027-01-01T00:00:00.000Z" };
+  const html = renderIndexHtml([
+    { ...base, slug: "other-report", player: "Other Hunter" },
+    { ...base, slug: PINNED_EXAMPLE_SLUG, player: "Egor Mashina" },
+  ]);
+  assert.match(html, /pinned-badge">Пример отчёта/);
+  assert.match(html, /pinned-sub">Egor Mashina · Hyjal Summit/);
+  assert.equal((html.match(new RegExp('href="\./' + PINNED_EXAMPLE_SLUG + '/"', "g")) || []).length, 1);
+  assert.match(html, /Other Hunter/);
+  assert.doesNotMatch(html, /Основной статический/);
 });
 
 test("mapLimit preserves order and respects concurrency", async () => {
