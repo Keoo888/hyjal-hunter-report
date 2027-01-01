@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/WoW%20Forever-3.3.5a-ff8800?style=for-the-badge">
+  <img src="https://img.shields.io/badge/World%20of%20Warcraft-3.3.5a-ff8800?style=for-the-badge">
   <img src="https://img.shields.io/badge/Hyjal%20Summit-raid-6f42c1?style=for-the-badge">
   <img src="https://img.shields.io/badge/Warcraft%20Logs-report-3e63dd?style=for-the-badge">
   <img src="https://img.shields.io/badge/wowsimcli-v1.0.181-3dd68c?style=for-the-badge">
@@ -114,8 +114,8 @@ shows no DPS gain for the Hunter or the pet.
 4. A single self-contained HTML report is written to `reports/<slug>/` and
    published on GitHub Pages.
 
-Compatibility: built and tested on **WoW Forever** — World of Warcraft 3.3.5a
-(Interface 30300).
+Compatibility: built and tested on **World of Warcraft 3.3.5a — WoW Forever**
+(game version 3.3.5a, not 3.3.5; Interface 30300).
 
 The original static Egor Mashina report is still available at the
 [repository root](https://keoo888.github.io/hyjal-hunter-report/); new reports
@@ -278,8 +278,8 @@ Might намеренно не требуется: сим показывает о
 4. Самостоятельный HTML-отчёт складывается в `reports/<slug>/` и публикуется
    на GitHub Pages.
 
-Совместимость: собрано и протестировано на **WoW Forever** — World of
-Warcraft 3.3.5a (Interface 30300).
+Совместимость: собрано и протестировано на **World of Warcraft 3.3.5a — WoW
+Forever** (версия игры 3.3.5a, не 3.3.5; Interface 30300).
 
 Исходный статический отчёт Egor Mashina по-прежнему доступен в
 [корне репозитория](https://keoo888.github.io/hyjal-hunter-report/); новые
