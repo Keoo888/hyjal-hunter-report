@@ -353,9 +353,9 @@ Hunter's Mark: на Gharalis Egor на 43.8 с перевёл метку с бо
 
 ## 8.2. Заметки по боссам
 
-**Типы боссов — обязательно:** **Undead** (Gharalis, Kathris) — надеть **Seal of the Dawn** (+78 AP vs Undead, пассивный тринкет) до пула; **Beast** (Sylvestris) — выпить **Potion of Beast Slaying** за **120 секунд до пула** (+180 AP vs Beasts, 5 мин); **Demon** (в Hyjal Summit демонов нет) — **Potion of Demon Slaying** так же за 120 секунд до пула. У зелий общий КД 2 мин, поэтому к пулу он уже готов под Major Frenzy Potion.
+**Типы боссов — обязательно:** **Undead** (Gharalis, Kathris) — надеть **Seal of the Dawn** (+78 AP vs Undead, пассивный тринкет) до пула; **Beast** (Sylvestris) — выпить **Potion of Beast Slaying** за **120 секунд до пула** (+180 AP vs Beasts, 5 мин); **Demon** (Time-Lost Battalion — Vaelorian в Metamorphosis) — **Potion of Demon Slaying** так же за 120 секунд до пула (+180 AP vs Demons, 5 мин). У зелий общий КД 2 мин, поэтому к пулу он уже готов под Major Frenzy Potion.
 
-Vaelorian нет в 13 киллах Egor; Time-Lost есть в логе, но нет в заметках — добавлен по логу.
+13 боссов Hyjal Summit; Time-Lost Battalion добавлен по логу Egor (Vaelorian — Demon в Metamorphosis, Basaltus — Giant, Astraea — Dragonkin).
 
 | Босс | Моды / Track | Длительность (заметка / Egor) | Билд | Что делать Hunter |
 |---|---|---|---|---|
@@ -364,7 +364,6 @@ Vaelorian нет в 13 киллах Egor; Time-Lost есть в логе, но �
 | Gharalis the Abyssal | Undead / Forest & Grassland / Dinosaur · Track Undead (+ Track Beasts, если динозавр — Beast) | 1:40–2:30 / Egor 82 с | Lone Wolf (топ-1/2; гибрид #3) | Undead → Seal of the Dawn надеть до пула; если Dinosaur считается Beast — можно Potion of Beast Slaying за 120 с до пула; Sapper на пуле, Dynamite по КД; Major Frenzy Potion на пуле; Multi-Shot/Serpent по аддам; не пропускать Rapid Fire / Blood Fury / Blackhand's Breadth (в логе Egor их не было). |
 | Kathris the Haunted | Undead / Forest & Grassland · Track Undead | 1:20–2:30 / Egor 96 с | Lone Wolf (топ-3) | Undead → Seal of the Dawn надеть до пула; Sapper на пуле или в аддов, Dynamite по КД / в аддов; Major Frenzy Potion на пуле; Multi-Shot по аддам; не умирать (в логе Egor смерть на 87 с — Malady от адда). |
 | Ancient of Decay | Elemental / Forest & Grassland · Track Elementals | 1:20–2:30 / Egor 65 с | Lone Wolf / Focused Fire (ST сим +5%) | Sapper на пуле, Dynamite по КД; Major Frenzy Potion на пуле; на быстром килле 60–80 с Blackhand's Breadth особенно ценен; чистый ST — держать Aimed/Serpent. |
-| Vaelorian | Humanoid / Dragon / Giant / Forest & Grassland · Track Humanoids / Dragonkin / Giants | 4:20–5:40 / Egor: нет в логах | Focused Fire (ST) / Lone Wolf (AoE) | Нет в 13 киллах Egor (в его логе есть Time-Lost, Vaelorian отсутствует). Sapper на пуле, Dynamite по КД, Major Frenzy Potion на пуле; длинный бой 4:20–5:40 — следить за маной/рунами. Оружие Hunter: Bloodseeker / Premier High Warlord's Recurve + Blackmaw Chopper. |
 | Sylvestris Dusksong | Humanoid / Beast / Forest & Grassland / Snow / Mountains · Track Humanoids / Track Beasts | 2:30–3:40 / Egor 140 с | Любой (LW #1/#3, FF #2; разница 1.2 DPS) | Beast → Potion of Beast Slaying за 120 с до пула (мод Beast); Sapper на пуле, Dynamite по КД; Major Frenzy Potion по КД; не умирать (в логе Egor смерть на 87 с, 53 с без урона). |
 | Anara Chillwind | Humanoid / Forest & Grassland / Snow / Mountains · Track Humanoids | 1:30–2:30 / Egor 85 с | Focused Fire (топ-1/2 pet) | Sapper на пуле, Dynamite по КД, Major Frenzy Potion по КД; Multi-Shot при 2 и более целях, Serpent на 2 цели; не забывать Hawk/HHA. |
 | Elder Minderel | Humanoid / Forest & Grassland / Snow / Mountains · Track Humanoids | 1:30–2:30 / Egor 176 с | Focused Fire (топ-1) / Lone Wolf (4 и более целей) | Sapper на пуле, когда Huntresses сведены с боссом; Dynamite по КД; Major Frenzy Potion по КД; Multi-Shot и Volley при 4 и более целях; в логе Egor Hawk простой 128 с — починить. |
@@ -372,32 +371,7 @@ Vaelorian нет в 13 киллах Egor; Time-Lost есть в логе, но �
 | Council of Thorns | Humanoid / Forest & Grassland · Track Humanoids | 2:10–3:20 / Egor 123 с | Lone Wolf (4 и более целей; сим +8.5%) | 4 цели: Volley при 4 и более целях, Multi-Shot при 2 и более целях, Serpent на 3 цели; Sapper в Treants (если padding) или в боссов; Dynamite по КД; Major Frenzy Potion по КД. В логе Egor 0 Hawk — для Focused Fire починить, с Lone Wolf проще. |
 | Nythus The Dreambound | Humanoid / Forest & Grassland · Track Humanoids | 2:10–3:20 / Egor 164 с | Focused Fire (топ-1/2 pet) | Sapper во время бурст-фазы (burn phase), затем Dynamite по КД; Major Frenzy Potion во время бурст-фазы; Multi-Shot при 2 и более целях, Serpent на Crushing Bramble; не терять Hunter's Mark и Hawk. |
 | Wild King | Humanoid / Forest & Grassland · Track Humanoids | 3:40–4:40 / Egor 202 с | Focused Fire (топ-1 pet) | Sapper в Treants на корнях; Dynamite по КД; Major Frenzy Potion по КД; Multi-Shot/Serpent на Wild Spirit; в логе Egor метка упала 118→156 с — обновить; Hawk простой 61 с. |
-| Time-Lost Battalion | Нет в заметках; по логу Egor — 3–4 цели · Track Humanoids | нет в заметках / Egor 136 с | Lone Wolf (топ-3; 4 и более целей) | Добавлено по логу Egor: 4 и более целей 29 с; Volley при 4 и более целях, Multi-Shot при 2 и более целях, Serpent на 3 цели; Sapper/Dynamite по аддам; Major Frenzy Potion по КД; Hawk простой 43 с; в топ-3 WCL — Lone Wolf. |
-
-## 8.3. Апгрейд-путь по гиру (wowsimcli, 4000 итераций ST)
-
-Изолированные замены на гире и APL Egor: база **992.5 ± 31.9 DPS**. Сеты и одиночные замены не складываются линейно; отрицательные значения по одному слоту означают, что предмет хуже текущего без сета/комбинации.
-
-| Замена | DPS ST | Δ DPS | Δ % |
-|---|---:|---:|---:|
-| 5P Tier 1: Helm + Spaulders + Breastplate + Gauntlets + Greaves | 1038.3 | +45.8 | +4.6% |
-| Лук: Bloodseeker → Premier High Warlord's Recurve | 1026.9 | +34.4 | +3.5% |
-| 4P Tier 1: Helm + Spaulders + Gauntlets + Greaves | 1024.8 | +32.3 | +3.3% |
-| 2P Tier 1: Wildstalker's Spaulders + Gauntlets | 1013.9 | +21.4 | +2.2% |
-| Ноги: Devilsaur Leggings → Leggings of Borrowed Flesh | 1010.4 | +17.9 | +1.8% |
-| Оружие ближнего боя: Beastslayer's Trident → Blackmaw Chopper | 1007.0 | +14.5 | +1.5% |
-| Плечи: Bone Golem Shoulders → Wildstalker's Spaulders | 1006.3 | +13.8 | +1.4% |
-| Ступни: Windreaver Greaves → Wildstalker's Greaves | 1003.1 | +10.6 | +1.1% |
-| Кольцо 1: Don Julio's Band → Loop of Lingering Echoes | 1001.1 | +8.6 | +0.9% |
-| Шея: Mark of Fordring → Locket of Forbidden Love | 1000.2 | +7.7 | +0.8% |
-| Пояс: Ranger's Belt → Moonsplitter Cord | 1000.2 | +7.7 | +0.8% |
-| Руки: Devilsaur Gauntlets → Wildstalker's Gauntlets | 995.6 | +3.1 | +0.3% |
-| Грудь: Dawn Armor → Wildstalker's Breastplate | 994.2 | +1.7 | +0.2% |
-| Тринкет 1: Heart of Wyrmthalak → Rune of the Guard Captain | 989.7 | -2.8 | -0.3% |
-| Голова: Black Dragonscale Helm → Wildstalker's Helm | 987.1 | -5.4 | -0.5% |
-| Плащ: Phantom Commander Cloak → Omenfur Pelt | 987.0 | -5.5 | -0.6% |
-
-**Вывод:** главный одиночный апгрейд — лук (**+34.4 DPS / +3.5%**); следом ноги, оружие ближнего боя, плечи и ступни. Tier 1 даёт **2P +21.4 / 4P +32.3 / 5P +45.8 DPS**, но по одному слоту голова/плащ/Rune of the Guard Captain могут быть хуже текущих — их берут только в сете или комбинации. Полный Hunter Raid BiS — 1155.7 ST (+16.5% к твоему гиру); на 2T/4T BiS: Focused Fire 1292.0 / 1562.5, Lone Wolf 1260.6 / 1598.4 (на 4T Lone Wolf +2.3% к Focused Fire).
+| Time-Lost Battalion | Humanoid / Demon (Vaelorian в Metamorphosis) / Giant / Dragonkin · Forest & Grassland / Mountains · Track Humanoids / Giants / Dragonkin | нет в заметках / Egor 136 с | Lone Wolf (топ-3; 4 и более целей) | Demon → Potion of Demon Slaying за 120 с до пула (Vaelorian в Metamorphosis, +180 AP vs Demons, 5 мин); 4 и более целей 29 с; Volley при 4 и более целях, Multi-Shot при 2 и более целях, Serpent на 3 цели; Sapper/Dynamite по аддам; Major Frenzy Potion по КД; Hawk простой 43 с; в топ-3 WCL — Lone Wolf. |
 
 ## 9. Ограничения анализа
 
