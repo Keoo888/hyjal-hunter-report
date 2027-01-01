@@ -1088,6 +1088,35 @@ sup a {
       font-size: 11.5px;
       color: var(--muted-2);
     }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-2);
+      background: var(--button);
+      color: var(--muted-1);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast);
+    }
+    .theme-toggle:hover {
+      background: var(--button-hover);
+      color: var(--text);
+      border-color: var(--border-3);
+    }
     .hero-card {
       display: grid;
       grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
@@ -2047,6 +2076,8 @@ sup a {
     }
     @media (max-width: 700px) {
       .wrap { padding: 16px 16px 56px; }
+      .topbar { align-items: flex-start; flex-wrap: wrap; }
+      .topbar-right { justify-content: flex-start; }
       .tabs-nav { margin: 14px -16px 18px; padding: 8px 16px; }
       .hero-card { padding: 18px 16px; gap: 18px; }
       .hero-dps { font-size: 64px; }
@@ -2728,7 +2759,10 @@ sup a {
   <div class="wrap">
     <div class="topbar">
       <div class="brand"><i></i> WCL · разбор ротации</div>
-      <div id="topbar-report">Отчёт <code>-</code> · Hyjal Summit · - боссов · -</div>
+      <div class="topbar-right">
+        <div id="topbar-report">Отчёт <code>-</code> · Hyjal Summit · - боссов · -</div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить на светлую тему" title="Переключить на светлую тему" aria-pressed="false">☀ Светлая</button>
+      </div>
     </div>
 
     <section class="hero-card" id="hero">
@@ -3067,6 +3101,37 @@ sup a {
     const GENERIC = !!DATA.generic;
     const PLAYER = DATA.meta.player;
     const PLAYER_IS_LONE = !!((DATA.buildCompare && DATA.buildCompare.egor && DATA.buildCompare.egor.buildKey === "lone") || DATA.meta.build === "Lone Wolf");
+
+    const THEME_KEY = "hyjal-report-theme";
+    function currentTheme() {
+      return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    }
+    function updateThemeButton(theme) {
+      const btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      const light = theme === "light";
+      btn.textContent = light ? "☾ Тёмная" : "☀ Светлая";
+      const label = light ? "Переключить на тёмную тему" : "Переключить на светлую тему";
+      btn.title = label;
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("aria-pressed", light ? "true" : "false");
+    }
+    function setTheme(theme, persist) {
+      theme = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+      if (persist) {
+        try { localStorage.setItem(THEME_KEY, theme); } catch {}
+      }
+      updateThemeButton(theme);
+    }
+    (function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch {}
+      const initial = saved === "light" || saved === "dark" ? saved : currentTheme();
+      setTheme(initial, false);
+      const btn = document.getElementById("theme-toggle");
+      if (btn) btn.addEventListener("click", () => setTheme(currentTheme() === "light" ? "dark" : "light", true));
+    })();
 
     const ICON_NAMES = {
       auto: "Auto Shot",

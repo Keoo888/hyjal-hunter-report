@@ -4,24 +4,20 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/World%20of%20Warcraft-Forever-ff8800?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Hyjal%20Summit-raid-6f42c1?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Warcraft%20Logs-report-3e63dd?style=for-the-badge">
-  <img src="https://img.shields.io/badge/wowsimcli-v1.0.181-3dd68c?style=for-the-badge">
-  <img src="https://img.shields.io/badge/status-live-brightgreen?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Hyjal%20Summit-hunter%20reports-6f42c1?style=for-the-badge">
 </p>
 
 <h1 align="center">Hyjal Summit — отчёты охотников</h1>
 
 <p align="center">
   <b>Интерактивный разбор охотника на Hyjal Summit в World of Warcraft Forever.</b><br>
-  <i>Факты Warcraft Logs, симы wowsimcli, сравнение с топами WCL и понятный план действий.</i>
+  <i>Понятный отчёт: что получилось, что исправить и как подготовиться к рейду.</i>
 </p>
 
 <h3 align="center"><a href="https://keoo888.github.io/hyjal-hunter-report/reports/">▶ Собрать отчёт охотника</a></h3>
 
 <p align="center">
-  <a href="https://keoo888.github.io/hyjal-hunter-report/">Пример отчёта</a> ·
-  <a href="backend/README.md">Backend docs</a>
+  <a href="https://keoo888.github.io/hyjal-hunter-report/">Пример отчёта</a>
 </p>
 
 <p align="center">
@@ -42,17 +38,15 @@
 
 ### Об отчёте
 
-**Hyjal Hunter Report** превращает отчёт Warcraft Logs с Hyjal Summit в
-**World of Warcraft Forever** в самостоятельный HTML-отчёт по
-охотнику. Backend читает бои, касты, баффы,
-дебаффы и combatant info из WCL, запускает `wowsimcli` на гире и APL игрока,
-сравнивает результат с топами WCL (Hunter / Marksmanship) и объясняет, что
-исправить в первую очередь.
+**Hyjal Summit — отчёты охотников** — это понятный разбор твоей игры за охотника
+на Hyjal Summit в World of Warcraft Forever. Вставь ссылку на лог Warcraft Logs —
+отчёт покажет, что получилось хорошо, что стоит исправить и как подготовиться к
+следующему рейду.
 
-Отчёт собирается автоматически по ссылке WCL через
+Отчёт собирается автоматически через
 [страницу генератора](https://keoo888.github.io/hyjal-hunter-report/reports/)
-или GitHub issue.
-Готовый отчёт — один HTML-файл без внешних скриптов и базы данных.
+или GitHub issue. В правом верхнем углу отчёта можно переключить тёмную и
+светлую тему.
 
 <a name="возможности"></a>
 ### Возможности
@@ -61,44 +55,40 @@
 
 <img src="docs/screenshots/overview.png" alt="Итог отчёта: оценка, главные исправления, внешние факторы и подготовка" width="880" />
 
-Короткая человеческая сводка вместо стены цифр: оценка и DPS относительно
-персонального сима, главное исправление, нумерованный список действий с
-иконками способностей, внешние факторы (смерти, рейд-баффы, Wisdom) и заметки
-по подготовке. Названия боссов кликабельны и открывают таймлайн боя.
+Короткая сводка вместо стены цифр: оценка и DPS, главное исправление,
+нумерованный список действий с иконками способностей, внешние факторы (смерти,
+рейд-баффы, Wisdom) и заметки по подготовке. Названия боссов кликабельны и
+открывают таймлайн боя.
 
 #### Боссы и таймлайн
 
 <img src="docs/screenshots/bosses.png" alt="Интерактивный таймлайн боя: касты, ошибки и кулдауны" width="880" />
 
-Таблица по боссам: DPS, цели, оценка, замечания по ротации, тринкет и
-пре-пот. Клик по боссу открывает интерактивный таймлайн с кастами, фазами
-целей, кулдаунами, маркерами Feign Death, эталоном сима и призраками
-пропущенных действий.
+Таблица по боссам: DPS, цели, оценка, замечания по ротации, тринкет и пре-пот.
+Клик по боссу открывает интерактивный таймлайн с кастами, фазами целей,
+кулдаунами, маркерами Feign Death и подсказками, что можно было сделать лучше.
 
-#### Топы WCL
+#### Сравнение с лучшими
 
-<img src="docs/screenshots/top.png" alt="Сравнение с топами WCL: ты, сим и топ-1 на каждом боссе" width="880" />
+<img src="docs/screenshots/top.png" alt="Сравнение с лучшими охотниками: ты и топ-1 на каждом боссе" width="880" />
 
-Для каждого босса: твой DPS, сим на твоём гире без ошибок и топ-1 WCL в одном
-масштабе. В разборе ниже — карточки топ-3, полосы DPS, отличия в кастах и
-кулдаунах, сравнение каст/мин и топ-10 рейтинга WCL.
+Сравнение с лучшими охотниками на каждом боссе: твой DPS и результат топ-1 в
+одном масштабе, карточки топ-3, отличия в кастах и кулдаунах, касты в минуту и
+топ-10 рейтинга.
 
 #### Билд
 
-<img src="docs/screenshots/build.png" alt="Сравнение билдов Focused Fire и Lone Wolf" width="880" />
+<img src="docs/screenshots/build.png" alt="Сравнение билдов и гира" width="880" />
 
-Focused Fire против Lone Wolf на твоём гире для 1 цели, 2 целей и 4+ целей;
-топ-3 WCL и их гир по боссам; сим-проверка билда топ-1; апгрейды гира и
-Hunter Raid BiS.
+Какой билд выбрать для 1 цели, 2 целей и 4+ целей, что носят лучшие охотники и
+к каким предметам стоит стремиться.
 
 #### Подготовка
 
-<img src="docs/screenshots/prep.png" alt="Подготовка: баффы, энчанты, расходники и траты" width="880" />
+<img src="docs/screenshots/prep.png" alt="Подготовка: баффы, энчанты и расходники" width="880" />
 
 Что было на пуле, что нажато за рейд и что осталось неиспользованным: фляги,
-эликсиры, еда, баффы на оружие, энчанты, рейд-баффы, зелья и руны. Blessing of
-Might намеренно не требуется: сим показывает отсутствие прироста DPS у
-охотника и пета.
+эликсиры, еда, баффы на оружие, энчанты, рейд-баффы, зелья и руны.
 
 <a name="как-это-работает"></a>
 ### Как это работает
@@ -106,25 +96,21 @@ Might намеренно не требуется: сим показывает о
 1. Вставь ссылку на отчёт Warcraft Logs в
    [генератор](https://keoo888.github.io/hyjal-hunter-report/reports/) или
    создай GitHub issue со ссылкой на лог.
-2. Backend находит охотника, скачивает киллы Hyjal Summit и разбирает урон,
-   касты, дебаффы, баффы, смерти и combatant info.
-3. Отчёт обогащается топами WCL, билдом/гиром и симами `wowsimcli` на гире
-   игрока.
-4. Самостоятельный HTML-отчёт складывается в `reports/<slug>/` и публикуется
-   на GitHub Pages.
+2. Если в логе несколько охотников, выбери нужного.
+3. Отчёт автоматически разберёт бои Hyjal Summit и покажет итог, боссов,
+   сравнение с лучшими, билд и подготовку.
+4. Готовый отчёт откроется в браузере и появится в списке отчётов.
 
-Совместимость: собрано и протестировано на **World of Warcraft Forever**.
+Совместимость: **World of Warcraft Forever**.
 
-Исходный статический отчёт Egor Mashina по-прежнему доступен в
-[корне репозитория](https://keoo888.github.io/hyjal-hunter-report/); новые
-отчёты публикуются в `/reports/`.
+Пример отчёта Egor Mashina доступен
+[здесь](https://keoo888.github.io/hyjal-hunter-report/).
 
 <a name="благодарности"></a>
 ### Благодарности
 
-- Warcraft Logs API — данные отчётов, рейтинги и события.
-- [wowsimcli](https://github.com/wowsims/forever) — симы охотника и APL.
-- Дизайн отчёта и backend — **Keoo**.
+- Warcraft Logs — данные логов и рейтинги.
+- Дизайн отчёта — **Keoo**.
 
 ---
 
@@ -139,17 +125,15 @@ Might намеренно не требуется: сим показывает о
 
 ### About
 
-**Hyjal Hunter Report** turns a Warcraft Logs report from Hyjal Summit in
-**World of Warcraft Forever** into a self-contained HTML report
-for a Hunter. It reads the fights, casts, buffs,
-debuffs and combatant info from WCL, runs `wowsimcli` on the player's own gear
-and APL, compares the result with the top Hunter / Marksmanship rankings on
-Warcraft Logs, and explains what to improve first.
+**Hyjal Summit — Hunter Reports** is a clear breakdown of your Hunter gameplay
+on Hyjal Summit in World of Warcraft Forever. Paste a Warcraft Logs link and the
+report shows what went well, what to improve and how to prepare for the next
+raid.
 
-The report is generated automatically from a WCL link via the
+Reports are built automatically via the
 [generator page](https://keoo888.github.io/hyjal-hunter-report/reports/) or a
-GitHub issue.
-Every report is a standalone HTML file: no external scripts, no database.
+GitHub issue. Use the button in the top-right corner to switch between dark and
+light theme.
 
 <a name="features"></a>
 ### Features
@@ -158,10 +142,10 @@ Every report is a standalone HTML file: no external scripts, no database.
 
 <img src="docs/screenshots/overview.png" alt="Report overview: grade, top fixes, external factors and preparation" width="880" />
 
-A short human summary instead of a wall of numbers: grade and DPS against the
-personal simulation, the main fix to make first, a numbered action list with
-ability icons, external factors (deaths, raid buffs, Wisdom) and preparation
-notes. Boss names link straight to the fight timeline.
+A short summary instead of a wall of numbers: grade and DPS, the main fix to
+make first, a numbered action list with ability icons, external factors
+(deaths, raid buffs, Wisdom) and preparation notes. Boss names link straight to
+the fight timeline.
 
 #### Bosses and timeline
 
@@ -169,57 +153,49 @@ notes. Boss names link straight to the fight timeline.
 
 A per-boss table with DPS, targets, grade, rotation notes, trinket and pre-pot
 reminders. Clicking a boss opens the interactive timeline with casts, target
-phases, cooldowns, Feign Death markers, simulation reference and ghost markers
-for missed actions.
+phases, cooldowns, Feign Death markers and tips on what could be done better.
 
-#### Top WCL comparison
+#### Comparison with top players
 
-<img src="docs/screenshots/top.png" alt="Top WCL comparison: you, simulation and top-1 per boss" width="880" />
+<img src="docs/screenshots/top.png" alt="Comparison with top Hunters: you and top-1 on each boss" width="880" />
 
-For every boss: your DPS, the simulation on your gear without mistakes, and the
-top-1 WCL result on the same scale. The detail panel shows the top-3 cards, DPS
-bars, what differs in casts and cooldowns, cast-per-minute comparison and the
-top-10 WCL rankings.
+How you compare with the best Hunters on each boss: your DPS and the top-1
+result on the same scale, top-3 cards, differences in casts and cooldowns,
+casts per minute and the top-10 ranking.
 
 #### Build
 
-<img src="docs/screenshots/build.png" alt="Build comparison: Focused Fire vs Lone Wolf" width="880" />
+<img src="docs/screenshots/build.png" alt="Build and gear comparison" width="880" />
 
-Focused Fire vs Lone Wolf simulated on your gear for 1 target, 2 targets and
-4+ targets; top-3 WCL builds and gear per boss; simulation check of the top-1
-build; gear upgrades and Hunter Raid BiS.
+Which build to choose for 1 target, 2 targets and 4+ targets, what top Hunters
+wear and what gear to aim for.
 
 #### Preparation
 
-<img src="docs/screenshots/prep.png" alt="Preparation: buffs, enchants, consumables and spend" width="880" />
+<img src="docs/screenshots/prep.png" alt="Preparation: buffs, enchants and consumables" width="880" />
 
 What was present at the pull, what was used during the raid and what was left
 unused: flasks, elixirs, food, weapon buffs, enchants, raid buffs, potions and
-runes. Blessing of Might is intentionally not required because the simulation
-shows no DPS gain for the Hunter or the pet.
+runes.
 
 <a name="how-it-works"></a>
 ### How it works
 
 1. Paste a Warcraft Logs report link into the
-   [generator](https://keoo888.github.io/hyjal-hunter-report/reports/) (or open
-   a GitHub issue with the report link).
-2. The backend resolves the Hunter, downloads the Hyjal Summit kills and parses
-   damage, casts, debuffs, buffs, deaths and combatant info.
-3. It enriches the report with WCL top rankings, build/gear data and
-   `wowsimcli` simulations on the player's gear.
-4. A single self-contained HTML report is written to `reports/<slug>/` and
-   published on GitHub Pages.
+   [generator](https://keoo888.github.io/hyjal-hunter-report/reports/) or open a
+   GitHub issue with the report link.
+2. If the report has several Hunters, pick the one you need.
+3. The report automatically analyses the Hyjal Summit fights and shows the
+   summary, bosses, comparison with top players, build and preparation.
+4. The finished report opens in your browser and appears in the report list.
 
-Compatibility: built and tested on **World of Warcraft Forever**.
+Compatibility: **World of Warcraft Forever**.
 
-The original static Egor Mashina report is still available at the
-[repository root](https://keoo888.github.io/hyjal-hunter-report/); new reports
-are published under `/reports/`.
+The example report for Egor Mashina is available
+[here](https://keoo888.github.io/hyjal-hunter-report/).
 
 <a name="credits"></a>
 ### Credits
 
-- Warcraft Logs API — report data, rankings and events.
-- [wowsimcli](https://github.com/wowsims/forever) — Hunter simulations and APL.
-- Report design and backend — **Keoo**.
+- Warcraft Logs — logs and rankings.
+- Report design — **Keoo**.
