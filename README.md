@@ -53,7 +53,7 @@
 
 #### Итог
 
-<img src="docs/screenshots/overview.png" alt="Итог отчёта: оценка, главные исправления, внешние факторы и подготовка" width="880" />
+<img src="docs/screenshots/overview-dark.png" alt="Итог отчёта: оценка, главные исправления, внешние факторы и подготовка" width="880" />
 
 Короткая сводка вместо стены цифр: оценка и DPS, главное исправление,
 нумерованный список действий с иконками способностей, внешние факторы (смерти,
@@ -62,7 +62,7 @@
 
 #### Боссы и таймлайн
 
-<img src="docs/screenshots/bosses.png" alt="Интерактивный таймлайн боя: касты, ошибки и кулдауны" width="880" />
+<img src="docs/screenshots/bosses-dark.png" alt="Интерактивный таймлайн боя: касты, ошибки и кулдауны" width="880" />
 
 Таблица по боссам: DPS, цели, оценка, замечания по ротации, тринкет и пре-пот.
 Клик по боссу открывает интерактивный таймлайн с кастами, фазами целей,
@@ -70,7 +70,7 @@
 
 #### Сравнение с лучшими
 
-<img src="docs/screenshots/top.png" alt="Сравнение с лучшими охотниками: ты и топ-1 на каждом боссе" width="880" />
+<img src="docs/screenshots/top-dark.png" alt="Сравнение с лучшими охотниками: ты и топ-1 на каждом боссе" width="880" />
 
 Сравнение с лучшими охотниками на каждом боссе: твой DPS и результат топ-1 в
 одном масштабе, карточки топ-3, отличия в кастах и кулдаунах, касты в минуту и
@@ -78,14 +78,14 @@
 
 #### Билд
 
-<img src="docs/screenshots/build.png" alt="Сравнение билдов и гира" width="880" />
+<img src="docs/screenshots/build-dark.png" alt="Сравнение билдов и гира" width="880" />
 
 Какой билд выбрать для 1 цели, 2 целей и 4+ целей, что носят лучшие охотники и
 к каким предметам стоит стремиться.
 
 #### Подготовка
 
-<img src="docs/screenshots/prep.png" alt="Подготовка: баффы, энчанты и расходники" width="880" />
+<img src="docs/screenshots/prep-dark.png" alt="Подготовка: баффы, энчанты и расходники" width="880" />
 
 Что было на пуле, что нажато за рейд и что осталось неиспользованным: фляги,
 эликсиры, еда, баффы на оружие, энчанты, рейд-баффы, зелья и руны.
@@ -140,7 +140,7 @@ light theme.
 
 #### Summary
 
-<img src="docs/screenshots/overview.png" alt="Report overview: grade, top fixes, external factors and preparation" width="880" />
+<img src="docs/screenshots/overview-dark.png" alt="Report overview: grade, top fixes, external factors and preparation" width="880" />
 
 A short summary instead of a wall of numbers: grade and DPS, the main fix to
 make first, a numbered action list with ability icons, external factors
@@ -149,7 +149,7 @@ the fight timeline.
 
 #### Bosses and timeline
 
-<img src="docs/screenshots/bosses.png" alt="Interactive fight timeline with casts, errors and cooldowns" width="880" />
+<img src="docs/screenshots/bosses-dark.png" alt="Interactive fight timeline with casts, errors and cooldowns" width="880" />
 
 A per-boss table with DPS, targets, grade, rotation notes, trinket and pre-pot
 reminders. Clicking a boss opens the interactive timeline with casts, target
@@ -157,7 +157,7 @@ phases, cooldowns, Feign Death markers and tips on what could be done better.
 
 #### Comparison with top players
 
-<img src="docs/screenshots/top.png" alt="Comparison with top Hunters: you and top-1 on each boss" width="880" />
+<img src="docs/screenshots/top-dark.png" alt="Comparison with top Hunters: you and top-1 on each boss" width="880" />
 
 How you compare with the best Hunters on each boss: your DPS and the top-1
 result on the same scale, top-3 cards, differences in casts and cooldowns,
@@ -165,14 +165,14 @@ casts per minute and the top-10 ranking.
 
 #### Build
 
-<img src="docs/screenshots/build.png" alt="Build and gear comparison" width="880" />
+<img src="docs/screenshots/build-dark.png" alt="Build and gear comparison" width="880" />
 
 Which build to choose for 1 target, 2 targets and 4+ targets, what top Hunters
 wear and what gear to aim for.
 
 #### Preparation
 
-<img src="docs/screenshots/prep.png" alt="Preparation: buffs, enchants and consumables" width="880" />
+<img src="docs/screenshots/prep-dark.png" alt="Preparation: buffs, enchants and consumables" width="880" />
 
 What was present at the pull, what was used during the raid and what was left
 unused: flasks, elixirs, food, weapon buffs, enchants, raid buffs, potions and
