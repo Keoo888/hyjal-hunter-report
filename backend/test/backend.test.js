@@ -15,7 +15,9 @@ const { buildKey, pointsOf, extractCombatant } = require("../lib/build");
 const top = require("../lib/top");
 const sim = require("../lib/sim");
 const prep = require("../lib/prep");
-const { buildTemplateData } = require("../lib/template-data");
+const { applyTopToReport, buildWeaveAnalysis } = require("../lib/enrich");
+const { buildTemplateData, gradeFromPct, fmtDurRu } = require("../lib/template-data");
+const { fmtDurRuGen, fmtDurRuAcc } = require("../lib/dur");
 const server = require("../server");
 const { renderIndexHtml, PINNED_EXAMPLE_SLUG } = require("../generate");
 
@@ -399,4 +401,341 @@ test("mapLimit preserves order and respects concurrency", async () => {
   assert.deepEqual(out, [2, 4, 6, 8, 10]);
   assert.equal(maxActive, 2);
   assert.deepEqual(await mapLimit([], 3, async () => 1), []);
+});
+
+test("analyzeReport detects Troll racial and uses Berserking instead of Blood Fury", () => {
+  const fight = { id: 1, name: "Test Boss", kill: true, encounterID: 3337, startTime: 0, endTime: 60000, friendlyPlayers: [1] };
+  const meta = {
+    code: "RACE1",
+    title: "Test",
+    startTime: 0,
+    fights: [fight],
+    masterData: {
+      abilities: [
+        { gameID: 75, name: "Auto Shot" },
+        { gameID: 20554, name: "Berserking" },
+        { gameID: 3045, name: "Rapid Fire" },
+      ],
+      actors: [
+        { id: 1, type: "Player", subType: "Hunter", name: "TrollHunter" },
+        { id: 2, type: "NPC", subType: "Boss", name: "Boss" },
+      ],
+    },
+  };
+  const events = [
+    { type: "combatantinfo", sourceID: 1, specID: 254, auras: [{ name: "Focused Fire", source: 1 }], gear: [{ slot: 0, id: 1, itemLevel: 60 }] },
+    { type: "damage", sourceID: 1, targetID: 2, abilityGameID: 75, amount: 1000, timestamp: 1000 },
+    { type: "cast", sourceID: 1, abilityGameID: 20554, timestamp: 2000 },
+    { type: "cast", sourceID: 1, abilityGameID: 3045, timestamp: 3000 },
+  ];
+  const out = analyzeReport({ meta, fightData: [{ fight, events }], player: { id: 1, name: "TrollHunter" } });
+  assert.equal(out.meta.race, "Troll");
+  assert.equal(out.meta.racial.name, "Berserking");
+  assert.equal(out.meta.racial.offensive, true);
+  assert.ok(out.cooldowns.some((c) => c.k === "berserking" && c.actual === 1 && c.expected === 1));
+  assert.ok(!out.cooldowns.some((c) => c.k === "bf"));
+  const race = out.checklist.find((c) => c.key === "race");
+  assert.equal(race.status, "ok");
+  assert.match(race.detail, /Тролль/);
+});
+
+test("analyzeReport treats non-DPS racial as informational and unknown race as n/a", () => {
+  const fight = { id: 1, name: "Test Boss", kill: true, encounterID: 3337, startTime: 0, endTime: 60000, friendlyPlayers: [1] };
+  const baseMeta = {
+    code: "RACE2",
+    title: "Test",
+    startTime: 0,
+    fights: [fight],
+    masterData: {
+      abilities: [{ gameID: 75, name: "Auto Shot" }, { gameID: 20549, name: "War Stomp" }],
+      actors: [
+        { id: 1, type: "Player", subType: "Hunter", name: "TaurenHunter" },
+        { id: 2, type: "NPC", subType: "Boss", name: "Boss" },
+      ],
+    },
+  };
+  const events = [
+    { type: "damage", sourceID: 1, targetID: 2, abilityGameID: 75, amount: 1000, timestamp: 1000 },
+    { type: "cast", sourceID: 1, abilityGameID: 20549, timestamp: 2000 },
+  ];
+  const tauren = analyzeReport({ meta: baseMeta, fightData: [{ fight, events }], player: { id: 1, name: "TaurenHunter" } });
+  assert.equal(tauren.meta.race, "Tauren");
+  assert.equal(tauren.meta.racial.offensive, false);
+  assert.equal(tauren.meta.racial.casts, 1);
+  assert.ok(!tauren.cooldowns.some((c) => c.k === "bf" || c.k === "berserking"));
+  const taurenRace = tauren.checklist.find((c) => c.key === "race");
+  assert.equal(taurenRace.status, "ok");
+  assert.match(taurenRace.actual, /1 раз/);
+  assert.match(taurenRace.detail, /War Stomp/);
+  assert.match(taurenRace.detail, /не DPS-расиал/);
+  const unknown = analyzeReport({
+    meta: baseMeta,
+    fightData: [{ fight, events: [{ type: "damage", sourceID: 1, targetID: 2, abilityGameID: 75, amount: 1000, timestamp: 1000 }] }],
+    player: { id: 1, name: "TaurenHunter" },
+  });
+  assert.equal(unknown.meta.race, null);
+  assert.equal(unknown.checklist.find((c) => c.key === "race").status, "na");
+});
+
+test("analyzeReport checks every playable race racial", () => {
+  const races = [
+    ["Orc", "Blood Fury", 20572],
+    ["Troll", "Berserking", 20554],
+    ["Tauren", "War Stomp", 20549],
+    ["Undead", "Will of the Forsaken", 7744],
+    ["Dwarf", "Stoneform", 20594],
+    ["Night Elf", "Shadowmeld", 20580],
+    ["Gnome", "Escape Artist", 20589],
+    ["Human", "Perception", 20600],
+  ];
+  for (const [race, name, id] of races) {
+    const fight = { id: 1, name: "Test Boss", kill: true, encounterID: 3337, startTime: 0, endTime: 60000, friendlyPlayers: [1] };
+    const meta = {
+      code: "RACE_ALL",
+      title: "Test",
+      startTime: 0,
+      fights: [fight],
+      masterData: {
+        abilities: [{ gameID: 75, name: "Auto Shot" }, { gameID: id, name }],
+        actors: [
+          { id: 1, type: "Player", subType: "Hunter", name: "Tester" },
+          { id: 2, type: "NPC", subType: "Boss", name: "Boss" },
+        ],
+      },
+    };
+    const events = [
+      { type: "damage", sourceID: 1, targetID: 2, abilityGameID: 75, amount: 1000, timestamp: 1000 },
+      { type: "cast", sourceID: 1, abilityGameID: id, timestamp: 2000 },
+    ];
+    const out = analyzeReport({ meta, fightData: [{ fight, events }], player: { id: 1, name: "Tester" } });
+    assert.equal(out.meta.race, race, `${race}: race detected`);
+    assert.equal(out.meta.racial.name, name, `${race}: racial name`);
+    assert.equal(out.meta.racial.casts, 1, `${race}: casts tracked`);
+    const row = out.checklist.find((c) => c.key === "race");
+    assert.ok(row, `${race}: race checklist row exists`);
+    assert.equal(row.status, "ok", `${race}: checklist status`);
+    assert.match(row.detail, new RegExp(name), `${race}: detail mentions racial`);
+    assert.match(row.detail, /Раса:/, `${race}: detail mentions race`);
+  }
+});
+
+test("analyzeReport checks adds Serpent Sting uptime and split trap/bomb comparison", () => {
+  const fight = { id: 1, name: "Test Boss", kill: true, encounterID: 3337, startTime: 0, endTime: 60000, friendlyPlayers: [1] };
+  const meta = {
+    code: "MT1",
+    title: "Test",
+    startTime: 0,
+    fights: [fight],
+    masterData: {
+      abilities: [
+        { gameID: 75, name: "Auto Shot" },
+        { gameID: 13555, name: "Serpent Sting" },
+        { gameID: 14316, name: "Explosive Trap" },
+        { gameID: 14301, name: "Immolation Trap" },
+        { gameID: 13241, name: "Goblin Sapper Charge" },
+        { gameID: 23000, name: "Dynamite" },
+      ],
+      actors: [
+        { id: 1, type: "Player", subType: "Hunter", name: "Tester" },
+        { id: 2, type: "NPC", subType: "Boss", name: "Boss" },
+        { id: 3, type: "NPC", subType: "NPC", name: "Trash Add" },
+      ],
+    },
+  };
+  const events = [
+    { type: "combatantinfo", sourceID: 1, specID: 254, auras: [{ name: "Focused Fire", source: 1 }], gear: [{ slot: 0, id: 1, itemLevel: 60 }] },
+    ...Array.from({ length: 13 }, (_, i) => ({ type: "damage", sourceID: 1, targetID: 2, abilityGameID: 75, amount: 1000, timestamp: i * 5000 + 1000 })),
+    ...[10000, 15000, 20000, 25000, 30000].map((timestamp) => ({ type: "damage", sourceID: 1, targetID: 3, abilityGameID: 75, amount: 500, timestamp })),
+    { type: "cast", sourceID: 1, abilityGameID: 13555, timestamp: 5000 },
+    { type: "applydebuff", sourceID: 1, targetID: 2, abilityGameID: 13555, timestamp: 5000 },
+    { type: "cast", sourceID: 1, abilityGameID: 14316, timestamp: 12000 },
+    { type: "cast", sourceID: 1, abilityGameID: 14301, timestamp: 13000 },
+    { type: "cast", sourceID: 1, abilityGameID: 13241, timestamp: 14000 },
+    { type: "cast", sourceID: 1, abilityGameID: 23000, timestamp: 15000 },
+  ];
+  const out = analyzeReport({ meta, fightData: [{ fight, events }], player: { id: 1, name: "Tester" } });
+  assert.equal(out.multitarget.trashCount, 1);
+  assert.ok(out.multitarget.trashLifetime > 0);
+  assert.equal(out.multitarget.trashStingPct, 0);
+  assert.ok(out.multitarget.multiTime >= 10);
+  assert.equal(out.multitarget.multiSting2Pct, 0);
+  assert.equal(out.multitarget.trapCasts, 1);
+  assert.equal(out.multitarget.immolationCasts, 1);
+  assert.equal(out.multitarget.sapperCasts, 1);
+  assert.equal(out.multitarget.dynamiteCasts, 1);
+  assert.equal(out.multitarget.bombCasts, 2);
+  assert.equal(out.checklist.find((c) => c.key === "multitarget").status, "bad");
+  const sug = out.suggestions.find((s) => s.key === "multitarget");
+  assert.ok(sug);
+  assert.match(sug.short, /Sting на аддах 0%/);
+  assert.match(sug.title, /на аддах/);
+  out.topCompare = {
+    bosses: [{
+      ourFightId: 1,
+      top: [
+        { dur: 60, castCats: { trap: 3, immolation: 2, sapper: 1, dynamite: 2 }, cpm: { trap: 3, immolation: 2, sapper: 1, dynamite: 2 } },
+        { dur: 60, castCats: { trap: 2, immolation: 0, sapper: 1, dynamite: 0 }, cpm: { trap: 2, immolation: 0, sapper: 1, dynamite: 0 } },
+      ],
+    }],
+  };
+  applyTopToReport(out);
+  assert.equal(out.multitarget.trapCompare.egorCasts, 1);
+  assert.equal(out.multitarget.trapCompare.top3Casts, 2.5);
+  assert.equal(out.multitarget.immolationCompare.egorCasts, 1);
+  assert.equal(out.multitarget.immolationCompare.top3Casts, 1);
+  assert.equal(out.multitarget.sapperCompare.egorCasts, 1);
+  assert.equal(out.multitarget.dynamiteCompare.egorCasts, 1);
+  const sug2 = out.suggestions.find((s) => s.key === "multitarget");
+  assert.doesNotMatch(sug2.short, /Против топ-3|Трапы:/);
+  assert.doesNotMatch(sug2.text, /Explosive Trap|Immolation Trap|Sapper Charge|Dynamite/);
+  const mtCheck = out.checklist.find((x) => x.key === "multitarget");
+  assert.match(mtCheck.detail, /Трапы и бомбы — в отдельном блоке/);
+  assert.doesNotMatch(mtCheck.detail, /Не нажал, а топ-3/);
+  assert.ok(out.traps);
+  assert.equal(out.traps.bosses[0].abilities.trap.status, "under");
+  assert.equal(out.traps.bosses[0].abilities.immolation.status, "ok");
+  assert.equal(out.traps.under.length, 1);
+  assert.equal(out.traps.under[0].abilityKey, "trap");
+});
+
+test("applyTopToReport classifies missed, extra, more and under trap casts with windows", () => {
+  const fights = [
+    {
+      id: 1, name: "Boss One", encounterID: 3337, dur: 100, group: "two", avgTargets: 2, maxTargets: 2, deathEnd: null,
+      phases: [[0, 50, 1], [50, 100, 2]],
+      casts: [
+        { t: 20, key: "immolation", label: "Immolation Trap" },
+        { t: 70, key: "sapper", label: "Goblin Sapper Charge" },
+      ],
+      castCnt: { trap: 0, immolation: 1, sapper: 1, dynamite: 0 },
+      multitarget: { trashWindows: [[50, 100]], multiTime: 50, trashCount: 1 },
+    },
+  ];
+  const data = {
+    fights,
+    topCompare: {
+      bosses: [{
+        ourFightId: 1,
+        top: [
+          { dur: 100, castCats: { trap: 2, immolation: 0, sapper: 0, dynamite: 1 }, cpm: { trap: 1.2, immolation: 0, sapper: 0, dynamite: 0.6 } },
+          { dur: 100, castCats: { trap: 2, immolation: 0, sapper: 0, dynamite: 1 }, cpm: { trap: 1.2, immolation: 0, sapper: 0, dynamite: 0.6 } },
+        ],
+      }],
+    },
+  };
+  applyTopToReport(data);
+  assert.ok(data.traps);
+  const row = data.traps.bosses[0];
+  assert.equal(row.windowText, "адды 0:50–1:40");
+  assert.equal(row.abilities.trap.status, "missed");
+  assert.equal(row.abilities.dynamite.status, "missed");
+  assert.equal(row.abilities.immolation.status, "extra");
+  assert.match(row.abilities.immolation.verdict, /лишний каст на 1 цели/);
+  assert.equal(row.abilities.immolation.singleTimes, "0:20");
+  assert.equal(row.abilities.sapper.status, "more");
+  assert.match(row.abilities.sapper.castTimesText, /1:10 \(адды\)/);
+  assert.ok(data.traps.missed.some((x) => x.abilityKey === "trap"));
+  assert.ok(data.traps.missed.some((x) => x.abilityKey === "dynamite"));
+  assert.equal(data.traps.extra[0].abilityKey, "immolation");
+  assert.equal(data.traps.more[0].abilityKey, "sapper");
+});
+
+test("applyTopToReport does not mark pure single-target traps as missed", () => {
+  const fights = [
+    {
+      id: 1, name: "Boss One", encounterID: 3337, dur: 100, group: "st", avgTargets: 1, maxTargets: 1, deathEnd: null,
+      phases: [[0, 100, 1]],
+      casts: [],
+      castCnt: { trap: 0, immolation: 0, sapper: 0, dynamite: 0 },
+      multitarget: { trashWindows: [], multiTime: 0, trashCount: 0 },
+    },
+  ];
+  const data = {
+    fights,
+    topCompare: {
+      bosses: [{
+        ourFightId: 1,
+        top: [
+          { dur: 100, castCats: { trap: 0, immolation: 0.7, sapper: 0, dynamite: 0.7 }, cpm: { trap: 0, immolation: 0.4, sapper: 0, dynamite: 0.4 } },
+          { dur: 100, castCats: { trap: 0, immolation: 0.7, sapper: 0, dynamite: 0.7 }, cpm: { trap: 0, immolation: 0.4, sapper: 0, dynamite: 0.4 } },
+        ],
+      }],
+    },
+  };
+  applyTopToReport(data);
+  const row = data.traps.bosses[0];
+  assert.equal(row.windowText, "");
+  assert.equal(row.abilities.dynamite.status, "ok");
+  assert.equal(row.abilities.dynamite.situational, true);
+  assert.match(row.abilities.dynamite.verdict, /1 цель без аддов/);
+  assert.equal(row.abilities.immolation.status, "ok");
+  assert.equal(data.traps.missed.length, 0);
+});
+
+test("buildWeaveAnalysis estimates melee weave cost and gain", () => {
+  const data = {
+    meta: { playerDps: 700 },
+    groups: { st: { playerDps: 705 }, two: { playerDps: 701 }, many: { playerDps: 698 } },
+    prep: { stats: { strength: 94 } },
+    buildCompare: { egor: { agi: 506, gear: [{ slot: 15, id: 279910, itemLevel: 62, name: "Beastslayer's Trident" }] } },
+  };
+  const w = buildWeaveAnalysis(data);
+  assert.ok(w);
+  assert.equal(w.map, 700);
+  assert.equal(w.raptorGain, 244);
+  assert.equal(w.travel, 2);
+  assert.equal(w.combinedTime, 5);
+  const c1 = w.combined.find((x) => x.targets === 1);
+  assert.equal(c1.net, -1991);
+  const c4 = w.combined.find((x) => x.targets === 4);
+  assert.ok(c4.net > 0);
+  assert.ok(w.solo.immolation.net < 0);
+  assert.ok(w.solo.sapperClose[2].net > 0);
+});
+
+test("gradeFromPct and fmtDurRu use numeric grades and full Russian durations", () => {
+  assert.equal(gradeFromPct(97), "5");
+  assert.equal(gradeFromPct(95), "5");
+  assert.equal(gradeFromPct(94.9), "4");
+  assert.equal(gradeFromPct(93), "4");
+  assert.equal(gradeFromPct(85), "3");
+  assert.equal(gradeFromPct(84.9), "2");
+  assert.equal(gradeFromPct(60), "2");
+  assert.equal(gradeFromPct(59.9), "1");
+  assert.equal(gradeFromPct(null), "-");
+  assert.equal(fmtDurRu(82), "1 минута 22 секунды");
+  assert.equal(fmtDurRu(136), "2 минуты 16 секунд");
+  assert.equal(fmtDurRu(60), "1 минута");
+  assert.equal(fmtDurRu(61), "1 минута 1 секунда");
+  assert.equal(fmtDurRu(21), "21 секунда");
+  assert.equal(fmtDurRu(11), "11 секунд");
+  assert.equal(fmtDurRu(0), "0 секунд");
+  assert.equal(fmtDurRuGen(76), "1 минуты 16 секунд");
+  assert.equal(fmtDurRuGen(136), "2 минут 16 секунд");
+  assert.equal(fmtDurRuAcc(76), "1 минуту 16 секунд");
+  assert.equal(fmtDurRuAcc(180), "3 минуты");
+});
+
+test("report template explains adds, splits traps and bombs, and has no trash jargon", () => {
+  const tpl = fs.readFileSync(path.join(__dirname, "..", "templates", "report.template.html"), "utf8");
+  assert.doesNotMatch(tpl, /треш/i);
+  assert.match(tpl, /Адды — все враги кроме боссов/);
+  for (const label of ["Explosive Trap", "Immolation Trap", "Goblin Sapper Charge", "Dynamite"]) {
+    assert.match(tpl, new RegExp(label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  }
+  assert.match(tpl, /Оценка \(1–5\)/);
+  assert.match(tpl, /Трапы и бомбы<\/h3>/);
+  assert.match(tpl, /human-traps/);
+  assert.doesNotMatch(tpl, /tl-cast-count/);
+  assert.doesNotMatch(tpl, /trap-table/);
+  assert.match(tpl, /weave-box/);
+  assert.match(tpl, /packRows/);
+  assert.match(tpl, /tl-subrow-sep/);
+});
+
+test("icon library includes consumable and racial icons", () => {
+  const icons = require("../templates/icons.json");
+  for (const key of ["berserking", "food", "juju", "mana_oil", "mongoose", "flask", "beast_slaying", "demon_slaying", "sapper", "dynamite", "immolation"]) {
+    assert.match(icons[key], /^data:image\/jpeg;base64,/);
+  }
 });

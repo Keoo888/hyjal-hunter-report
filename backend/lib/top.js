@@ -30,6 +30,7 @@ const CAST_CAT = [
   ["Aspect of the Hawk", "aspect"],
   ["Rapid Fire", "rf"],
   ["Blood Fury", "bf"],
+  ["Berserking", "berserking"],
   ["Blackhand's Breadth", "bh"],
   ["Major Frenzy Potion", "frenzy"],
   ["Dark Rune", "rune"],
@@ -37,16 +38,16 @@ const CAST_CAT = [
   ["Major Mana Potion", "mana"],
   ["Restore Mana", "mana"],
   ["Explosive Trap", "trap"],
-  ["Immolation Trap", "trap"],
+  ["Immolation Trap", "immolation"],
   ["Raptor Strike", "melee"],
   ["Melee", "melee"],
-  ["Goblin Sapper Charge", "bomb"],
-  ["Ez-Thro Dynamite", "bomb"],
-  ["Dense Dynamite", "bomb"],
-  ["SAF-T Clever Dynamite", "bomb"],
+  ["Goblin Sapper Charge", "sapper"],
+  ["Ez-Thro Dynamite", "dynamite"],
+  ["Dense Dynamite", "dynamite"],
+  ["SAF-T Clever Dynamite", "dynamite"],
 ];
 
-const CPM_KEYS = ["auto", "aimed", "multi", "volley", "serpent", "arcane", "sniper", "hawk", "hm", "aspect", "rf", "bf", "bh", "frenzy", "rune", "mana", "trap", "melee", "bomb", "track"];
+const CPM_KEYS = ["auto", "aimed", "multi", "volley", "serpent", "arcane", "sniper", "hawk", "hm", "aspect", "rf", "bf", "berserking", "bh", "frenzy", "rune", "mana", "trap", "immolation", "melee", "sapper", "dynamite", "track"];
 
 function castCat(name) {
   for (const [n, k] of CAST_CAT) if (name === n) return k;
@@ -82,7 +83,6 @@ function analyzeTopFight(events, masterData, fight, playerName) {
       combatant = {
         specID: e.specID || null,
         agility: e.agility,
-        critRanged: e.critRanged,
         intellect: e.intellect,
         stamina: e.stamina,
         strength: e.strength,

@@ -49,7 +49,6 @@ function extractCombatant(events, playerId) {
     return {
       specID: e.specID || null,
       agility: e.agility,
-      critRanged: e.critRanged,
       intellect: e.intellect,
       stamina: e.stamina,
       strength: e.strength,
@@ -89,7 +88,6 @@ function buildInfoFrom(details, combatant, fallbackIlvl) {
     buildKey: buildKey(selfAuras),
     ilvl: details && details.minItemLevel != null ? details.minItemLevel : fallbackIlvl != null ? fallbackIlvl : null,
     agi: num("Agility", combatant && combatant.agility),
-    crit: num("Crit", combatant && combatant.critRanged),
     int: num("Intellect", combatant && combatant.intellect),
     sta: num("Stamina", combatant && combatant.stamina),
     setPieces: gear.filter((g) => g.setID === 2101).length,
@@ -141,7 +139,6 @@ async function buildBuildCompare({ data, meta, player, code, fightData }) {
         points: info.points,
         ilvl: info.ilvl,
         agi: info.agi,
-        crit: info.crit,
         int: info.int,
         setPieces: info.setPieces,
         petDps: +(t.petDps || 0).toFixed(1),
@@ -165,7 +162,6 @@ async function buildBuildCompare({ data, meta, player, code, fightData }) {
       n: arr.length,
       ilvl: avg(arr, (e) => e.ilvl),
       agi: avg(arr, (e) => e.agi),
-      crit: avg(arr, (e) => e.crit),
       int: avg(arr, (e) => e.int),
       rankingDps: avg(arr, (e) => e.rankingDps),
       set2plus: arr.filter((e) => e.setPieces >= 2).length,
@@ -177,7 +173,6 @@ async function buildBuildCompare({ data, meta, player, code, fightData }) {
     n: sameArr.length,
     ilvl: avg(sameArr, (e) => e.ilvl),
     agi: avg(sameArr, (e) => e.agi),
-    crit: avg(sameArr, (e) => e.crit),
     int: avg(sameArr, (e) => e.int),
     rankingDps: avg(sameArr, (e) => e.rankingDps),
     set2plus: sameArr.filter((e) => e.setPieces >= 2).length,
@@ -229,7 +224,7 @@ async function buildBuildCompare({ data, meta, player, code, fightData }) {
     .map(([name, count]) => ({ name, count, egor: ownBuffSet.has(name) }))
     .sort((a, b) => b.count - a.count)
     .slice(0, 16);
-  const cats = ["auto", "aimed", "multi", "volley", "serpent", "arcane", "sniper", "hawk", "hm", "rf", "bf", "bh", "frenzy", "rune", "trap", "bomb"];
+  const cats = ["auto", "aimed", "multi", "volley", "serpent", "arcane", "sniper", "hawk", "hm", "rf", "bf", "bh", "frenzy", "rune", "trap", "immolation", "sapper", "dynamite", "bomb"];
   const cpmAvg = { lone: {}, focused: {}, same: {}, hybrid: {}, egor: {} };
   for (const k of cats) {
     for (const bk of ["lone", "focused", "same", "hybrid"]) {

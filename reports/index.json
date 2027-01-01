@@ -1,5 +1,35 @@
 [
   {
+    "slug": "vqgdzcym9xcvqtaa-serasin-covell",
+    "player": "Serasin Covell",
+    "report": "vQGdzcYm9XCVqtaA",
+    "kills": 13,
+    "dur": 1913,
+    "dps": 691,
+    "playerDps": 493,
+    "petDps": 199,
+    "build": "Focused Fire",
+    "ilvl": 61.9,
+    "generatedAt": "2027-01-01T22:23:31.231Z",
+    "htmlBytes": 1478239,
+    "path": "reports/vqgdzcym9xcvqtaa-serasin-covell/"
+  },
+  {
+    "slug": "j7zamwnxvdnzqcpq-heiwit-xrw",
+    "player": "Heiwit Xrw",
+    "report": "J7ZAMWnXVdNzQCPq",
+    "kills": 13,
+    "dur": 1579,
+    "dps": 872,
+    "playerDps": 863,
+    "petDps": 10,
+    "build": "Lone Wolf",
+    "ilvl": 63.2,
+    "generatedAt": "2027-01-01T22:22:52.397Z",
+    "htmlBytes": 1351758,
+    "path": "reports/j7zamwnxvdnzqcpq-heiwit-xrw/"
+  },
+  {
     "slug": "j7zamwnxvdnzqcpq-egor-mashina",
     "player": "Egor Mashina",
     "report": "J7ZAMWnXVdNzQCPq",
@@ -10,8 +40,8 @@
     "petDps": 208,
     "build": "Focused Fire",
     "ilvl": 62.1,
-    "generatedAt": "2027-01-01T19:46:52.447Z",
-    "htmlBytes": 1210878,
+    "generatedAt": "2027-01-01T22:22:29.741Z",
+    "htmlBytes": 1353236,
     "path": "reports/j7zamwnxvdnzqcpq-egor-mashina/",
     "example": true
   },
@@ -89,20 +119,5 @@
     "generatedAt": "2027-01-01T16:30:03.550Z",
     "htmlBytes": 1157977,
     "path": "reports/2yhc8nthlzapkdfz-fiveozor-zorzor/"
-  },
-  {
-    "slug": "j7zamwnxvdnzqcpq-heiwit-xrw",
-    "player": "Heiwit Xrw",
-    "report": "J7ZAMWnXVdNzQCPq",
-    "kills": 13,
-    "dur": 1579,
-    "dps": 872,
-    "playerDps": 863,
-    "petDps": 10,
-    "build": "Lone Wolf",
-    "ilvl": 63.2,
-    "generatedAt": "2027-01-01T16:19:47.715Z",
-    "htmlBytes": 1124966,
-    "path": "reports/j7zamwnxvdnzqcpq-heiwit-xrw/"
   }
 ]

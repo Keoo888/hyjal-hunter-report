@@ -40,7 +40,7 @@ function shortOf(f) {
 }
 
 function groupLabel(g) {
-  return g === "st" ? "1 цель" : g === "two" ? "2 цели" : "4+ целей";
+  return g === "st" ? "1 цель" : g === "two" ? "2 цели" : "4 и более целей";
 }
 
 const SIM_KEY = {
@@ -65,7 +65,7 @@ const SIM_KEY = {
 function gradeFromPct(pct) {
   if (pct == null || Number.isNaN(Number(pct))) return "-";
   const p = Number(pct);
-  return p >= 95 ? "A" : p >= 93 ? "B" : p >= 85 ? "C" : p >= 60 ? "D" : "F";
+  return p >= 95 ? "5" : p >= 93 ? "4" : p >= 85 ? "3" : p >= 60 ? "2" : "1";
 }
 
 function simCastMap(casts) {
@@ -90,12 +90,7 @@ function fmtDateRu(iso) {
   }
 }
 
-function fmtDurRu(sec) {
-  const s = Math.round(sec || 0);
-  const m = Math.floor(s / 60);
-  const r = s % 60;
-  return m ? `${m} мин ${r} с` : `${r} с`;
-}
+const { fmtDurRu, fmtDurRuAcc, fmtClock } = require("./dur");
 
 function prepotFromPlan(plan) {
   const s = String(plan || "");
@@ -108,13 +103,17 @@ function prepotFromPlan(plan) {
 function bossNote(f, out) {
   const parts = [];
   const twoPlus = f.targetTime.two + f.targetTime.many;
-  if (twoPlus > 3 && f.msOn2plus === 0) parts.push("0 Multi-Shot при 2+ целях");
+  if (twoPlus > 3 && f.msOn2plus === 0) parts.push("0 Multi-Shot при 2 и более целях");
   if (f.hm.pctAny < 90) parts.push(`HM ${f.hm.pctAny}%`);
   if (f.wisdom.pctAny < 90 || f.wisdom.procs === 0) parts.push(`Wisdom ${f.wisdom.pctAny}% (${f.wisdom.procs} проков)`);
   if (f.serpent.early > 0) parts.push(`Serpent: ${f.serpent.early} ранних`);
+  if (f.multitarget) {
+    if (f.multitarget.trashCount > 0 && f.multitarget.trashStingPct != null && f.multitarget.trashStingPct < 50) parts.push(`Sting на аддах ${f.multitarget.trashStingPct}%`);
+    if (f.multitarget.multiTime >= 15 && f.multitarget.multiSting2Pct != null && f.multitarget.multiSting2Pct < 45) parts.push(`2 и более Sting ${f.multitarget.multiSting2Pct}%`);
+  }
   if (out.meta.build !== "Lone Wolf") {
     if (f.hawk.casts === 0 && f.dur > 45) parts.push("Hawk не призывался");
-    else if (f.hawk.inactive > f.dur * 0.3) parts.push(`Hawk не активен ${Math.round(f.hawk.inactive)} с`);
+    else if (f.hawk.inactive > f.dur * 0.3) parts.push(`Hawk не активен ${fmtDurRu(f.hawk.inactive)}`);
   }
   return parts.length ? parts.join("; ") : "без замечаний";
 }
@@ -168,8 +167,13 @@ function buildTemplateData(out) {
       serpent: {
         uptime: f.serpent.uptime,
         maxConcurrent: f.serpent.maxConcurrent,
-        targets: (f.serpent.targets || []).map((t) => ({ name: t.name, uptime: t.uptime, casts: t.casts, early: t.early })),
+        targets: (f.serpent.targets || []).map((t) => ({ name: t.name, uptime: t.uptime, casts: t.casts, early: t.early, lifetime: t.lifetime, coverage: t.coverage })),
       },
+      multitarget: f.multitarget || null,
+      trapCompare: f.trapCompare || null,
+      immolationCompare: f.immolationCompare || null,
+      sapperCompare: f.sapperCompare || null,
+      dynamiteCompare: f.dynamiteCompare || null,
       quickShots: f.quickShots,
       rapidRecup: f.rapidRecup,
       hm: f.hm,
@@ -317,7 +321,7 @@ function buildTemplateData(out) {
       name: f.name,
       mods: n.mods || "-",
       track: n.track || "-",
-      noteDur: n.noteDur || `${Math.round(f.dur)} с`,
+      noteDur: n.noteDur || fmtDurRu(f.dur),
       build: n.build || (f.build && f.build !== "не определён" ? f.build : "-"),
       plan: n.plan || "-",
       trinkets: n.trinkets || "",
@@ -333,10 +337,10 @@ function buildTemplateData(out) {
   const hmPass = out.summary.hmPass;
   const wisPass = out.summary.wisPass;
   const deathsText = deathFights.length
-    ? deathFights.map((f) => `${escHtml(f.name)} — смерть на ${f.deathTime} с`).join("; ") + " (не ошибка ротации; недолеченный урон)."
+    ? deathFights.map((f) => `${escHtml(f.name)} — смерть на ${fmtClock(f.deathTime)}`).join("; ") + " (не ошибка ротации; недолеченный урон)."
     : "Смертей нет.";
   const feignText = feignFights.length
-    ? feignFights.map((f) => `${escHtml(f.name)} — Feign Death на ${f.feigns.join(", ")} с`).join("; ") + "."
+    ? feignFights.map((f) => `${escHtml(f.name)} — Feign Death на ${f.feigns.map(fmtClock).join(", ")}`).join("; ") + "."
     : "";
   const lowWis = out.fights.filter((f) => f.wisdom.pctAny < 90 || f.wisdom.procs === 0);
   const lowHm = out.fights.filter((f) => f.hm.pctAny < 90);
@@ -347,8 +351,8 @@ function buildTemplateData(out) {
   const topCount = hasTop ? (out.topCompare.bosses || []).filter((b) => (b.top || []).length).length : 0;
   const extraNotes = {
     overviewNote: "Длина полосы — средний DPS за бой (игрок + питомцы), цвет — число целей. Клик по строке открывает таймлайн.",
-    bossesIntro: `Средний DPS ${m.dps} за ${fmtDurRu(m.dur)} боя. Клик по строке открывает таймлайн.`,
-    bossesNote: hasSim ? "Оценка — по DPS против сима на твоём гире." : "Оценка: - (сим не считается).",
+    bossesIntro: `Средний DPS ${m.dps} за ${fmtDurRuAcc(m.dur)} боя. Клик по строке открывает таймлайн.`,
+    bossesNote: hasSim ? "Оценка — по DPS против сима на твоём гире, шкала 1–5: 5 — от 95%, 4 — от 93%, 3 — от 85%, 2 — от 60%, 1 — ниже 60%." : "Оценка: - (сим не считается).",
     deathsNote: `<strong style="color:var(--gold)">Смерти и механики.</strong> ${deathsText}${feignText ? " " + feignText : ""}${out.meta.wipes ? ` Вайпов в логе: ${out.meta.wipes}.` : ""}`,
     topIntro: hasTop
       ? `${m.player} — по своему логу; сравнение с топ-3 WCL (Hunter / Marksmanship) по каждому боссу: DPS, касты и каст/мин.`
@@ -370,7 +374,7 @@ function buildTemplateData(out) {
       ? lowWis.map((f) => `${f.name}: ${f.wisdom.pctAny}% (${f.wisdom.procs} проков, ${f.wisdom.mana} маны)`).join("; ") + ". Это рейд-координация, а не ошибка ротации охотника."
       : "Во всех боях Wisdom был на цели ≥90% с проками. Это рейд-координация, а не ошибка ротации охотника.",
     burstsSummary: `Бурсты и Quick Shots: ${qsProcs} проков, аптайм ${qsPct == null ? "-" : qsPct + "%"}`,
-    burstsText: `Quick Shots: ${qsUptime.toFixed(1)} с (${qsPct == null ? "-" : qsPct + "%"} боя), ${qsProcs} проков. Кулдауны и расходники — в таблице выше; персональный сим не считается.`,
+    burstsText: `Quick Shots: ${fmtDurRu(qsUptime)} (${qsPct == null ? "-" : qsPct + "%"} боя), ${qsProcs} проков. Кулдауны и расходники — в таблице выше; персональный сим не считается.`,
     openingNote: hasSim
       ? "События WCL начинаются с пула: предкаст Sniper Shot до пула в этом окне не виден. Эталон APL — wowsimcli на твоём гире."
       : "События WCL начинаются с пула: предкаст Sniper Shot до пула в этом окне не виден. Эталон APL: -.",
@@ -381,7 +385,6 @@ function buildTemplateData(out) {
     planBossNotesCallout: `<strong>Типы боссов и тринкеты:</strong> моды и Track — по типу босса Hyjal Summit; обязательный тринкет отмечен у нежити: Seal of the Dawn (Gharalis, Kathris).`,
     planBossNotesIntro: `${m.kills} боссов Hyjal Summit; длительности — фактические киллы по WCL; моды, Track, билд, тринкеты и что можно скипнуть — в таблице.`,
     planBossNotesNote: "Длительность — фактическая по WCL; моды и Track — по типу босса; билд — рекомендация по симу и выбору топов WCL. «Можно скипнуть» — механики, которые не обязательно выносить/выходить, если это не создаёт проблем рейду; цифры урона ориентировочные.",
-    auditIntro: "Все проверки в одном месте: ротация и касты, кулдауны, цели/AoE, подготовка и химия, смерти, рейд-баффы и Wisdom. Ошибки охотника — то, что зависит от тебя; внешние факторы показаны для полной картины и не считаются ошибкой ротации. Предкаст Sniper Shot до пула WCL не показывает, поэтому опенер не оценивается.",
     prepIntro: "Что было на пуле, что нажато за рейд и что осталось неиспользованным. Без цен — только количество.",
     prepNote: "Руна обязательна только там, где кончилась мана и были мили-касты; снятые смертью баффы не считаются ошибкой. Цены не считаются.",
     limitations: `Автоматический отчёт по событиям WCL${hasSim ? " и wowsimcli" : ""}${hasTop ? `; топы WCL — по ${topCount} боссам` : "; топы WCL: -"}. ${hasSim ? "Персональный сим считается локально на гире и APL из лога." : "Персональный сим не считается."} Разбивка целей по времени приблизительная (окно ±3 с по активности урона рейда). Вайпов в логе: ${m.wipes}; в разбор ротации они не входят.`,
@@ -424,6 +427,9 @@ function buildTemplateData(out) {
       date: fmtDateRu(m.generatedAt),
       build: m.build,
       ilvl: m.ilvl,
+      race: m.race || null,
+      raceLabel: m.raceLabel || "не определена",
+      racial: m.racial || null,
       generatedAt: m.generatedAt,
       hasSim,
       hasTopCompare: hasTop,
@@ -435,6 +441,8 @@ function buildTemplateData(out) {
     checklist,
     suggestions: out.suggestions,
     cooldowns: out.cooldowns,
+    multitarget: out.multitarget || null,
+    traps: out.traps || null,
     groups,
     fights,
     apl: out.apl || { st: [], "2t": [], "4t": [] },
@@ -447,9 +455,9 @@ function buildTemplateData(out) {
     bossNotes,
     extraNotes,
     prep: out.prep || null,
-    audit: out.audit || null,
+    external: out.external || null,
     summary: out.summary,
   };
 }
 
-module.exports = { buildTemplateData, shortOf };
+module.exports = { buildTemplateData, shortOf, gradeFromPct, fmtDurRu };

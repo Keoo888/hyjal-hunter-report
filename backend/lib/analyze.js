@@ -11,6 +11,7 @@ const KEY_BY_NAME = {
   "aspect of the hawk": "aspect",
   "rapid fire": "rf",
   "blood fury": "bf",
+  "berserking": "berserking",
   "blackhand's breadth": "bh",
   "major frenzy potion": "frenzy",
   "dark rune": "rune",
@@ -22,11 +23,13 @@ const KEY_BY_NAME = {
   "track giants": "track",
   "track humanoids": "track",
   "explosive trap": "trap",
-  "immolation trap": "trap",
+  "immolation trap": "immolation",
   "raptor strike": "melee",
   "melee": "melee",
-  "goblin sapper charge": "bomb",
-  "ez-thro dynamite": "bomb",
+  "goblin sapper charge": "sapper",
+  "ez-thro dynamite": "dynamite",
+  "dense dynamite": "dynamite",
+  "saf-t clever dynamite": "dynamite",
 };
 
 const KEY_BY_ID = {
@@ -42,6 +45,7 @@ const KEY_BY_ID = {
   14325: "hm",
   3045: "rf",
   20572: "bf",
+  20554: "berserking",
   1318944: "bh",
   13965: "bh",
   1251940: "frenzy",
@@ -60,6 +64,15 @@ const KEY_BY_ID = {
   14322: "aspect",
   13444: "mana",
   14325: "hm",
+  14315: "trap",
+  14317: "trap",
+  1334709: "trap",
+  14301: "immolation",
+  14305: "immolation",
+  13241: "sapper",
+  23000: "dynamite",
+  23063: "dynamite",
+  1269282: "dynamite",
 };
 
 const LABEL_BY_KEY = {
@@ -75,30 +88,39 @@ const LABEL_BY_KEY = {
   aspect: "Aspect of the Hawk",
   rf: "Rapid Fire",
   bf: "Blood Fury",
+  berserking: "Berserking",
   bh: "Blackhand's Breadth",
   frenzy: "Major Frenzy Potion",
   rune: "Dark Rune / Demonic Rune",
   mana: "Major Mana Potion (Restore Mana)",
   track: "Track",
   trap: "Explosive Trap",
+  immolation: "Immolation Trap",
+  sapper: "Goblin Sapper Charge",
+  dynamite: "Dynamite",
   melee: "Raptor Strike / Melee",
   bomb: "Goblin Sapper / Dynamite",
 };
 
-const CAST_ROW_ORDER = ["auto", "aimed", "serpent", "sniper", "arcane", "hawk", "multi", "volley", "hm", "aspect", "rf", "bf", "bh", "frenzy", "rune", "mana", "trap", "melee", "bomb", "track"];
+const CAST_ROW_ORDER = ["auto", "aimed", "serpent", "sniper", "arcane", "hawk", "multi", "volley", "hm", "aspect", "rf", "bf", "berserking", "bh", "frenzy", "rune", "mana", "trap", "immolation", "melee", "sapper", "dynamite", "bomb", "track"];
 
-const CD_DEFS = [
-  { k: "rf", name: "Rapid Fire", icon: "rf", cd: 180 },
-  { k: "bf", name: "Blood Fury", icon: "bf", cd: 120 },
-  { k: "bh", name: "Blackhand's Breadth", icon: "bh", cd: 300 },
-  { k: "frenzy", name: "Major Frenzy Potion", icon: "frenzy", cd: 120 },
-  { k: "rune", name: "Dark Rune / Demonic Rune", icon: "rune", cd: 120, manaBased: true },
+const RACIAL_DEFS = [
+  { race: "Orc", raceRu: "Орк", key: "bf", name: "Blood Fury", icon: "bf", cd: 120, offensive: true, ids: [20572], note: "DPS-кулдаун: +AP на 15 секунд, КД 2 минуты.", when: "Жать по КД, на пуле и под бурст." },
+  { race: "Troll", raceRu: "Тролль", key: "berserking", name: "Berserking", icon: "berserking", cd: 180, offensive: true, ids: [20554], note: "DPS-кулдаун: +haste на 10 секунд, КД 3 минуты.", when: "Жать по КД, на пуле и под бурст." },
+  { race: "Tauren", raceRu: "Таурен", key: "stomp", name: "War Stomp", icon: "stomp", cd: 90, offensive: false, ids: [20549, 1323209], note: "Стан по области на 2 секунды, КД 1,5 минуты.", when: "Ситуативно: контроль/интеррапт, когда нужно остановить каст или собрать аддов." },
+  { race: "Undead", raceRu: "Нежить", key: "wotf", name: "Will of the Forsaken", icon: "wotf", cd: 120, offensive: false, ids: [7744, 20577, 20578], note: "Снимает страх, сон и очарование, КД 2 минуты.", when: "Ситуативно: снимать страх/сон/очарование по механике." },
+  { race: "Dwarf", raceRu: "Дворф", key: "stoneform", name: "Stoneform", icon: "stoneform", cd: 120, offensive: false, ids: [20594], note: "Снимает кровотечение, яд и болезнь, +броня, КД 2 минуты.", when: "Ситуативно: снимать яд/кровотечение/болезнь." },
+  { race: "Night Elf", raceRu: "Ночной эльф", key: "shadowmeld", name: "Shadowmeld", icon: "shadowmeld", cd: 0, offensive: false, ids: [20580, 1294462], note: "Скрытность, без КД.", when: "Ситуативно: скрытность/сброс агро по ситуации." },
+  { race: "Gnome", raceRu: "Гном", key: "escape", name: "Escape Artist", icon: "escape", cd: 60, offensive: false, ids: [20589], note: "Снимает обездвиживание, КД 1 минута.", when: "Ситуативно: снимать рут/обездвиживание." },
+  { race: "Human", raceRu: "Человек", key: "perception", name: "Perception", icon: "perception", cd: 180, offensive: false, ids: [20600], note: "Обнаружение скрытности, КД 3 минуты.", when: "Ситуативно: обнаружить скрытность в PvP/механике." },
 ];
 
 const HM_ID = 14325;
 const JOW_ID = 20355;
 const JOW_GAIN = 20353;
 const BOW_IDS = [25894, 19854, 19852];
+
+const { pluralRu, fmtDurRu, fmtDurRuGen } = require("./dur");
 
 function makeNameResolver(masterData) {
   const ab = {};
@@ -133,6 +155,22 @@ function mergeIntervals(intervals) {
 
 function sumIntervals(intervals) {
   return mergeIntervals(intervals).reduce((s, [a, b]) => s + (b - a), 0);
+}
+
+function overlapSeconds(a, b) {
+  let total = 0;
+  for (const [a1, a2] of a) {
+    for (const [b1, b2] of b) {
+      const l = Math.max(a1, b1);
+      const r = Math.min(a2, b2);
+      if (r > l) total += r - l;
+    }
+  }
+  return total;
+}
+
+function pointInIntervals(intervals, t) {
+  return intervals.some(([a, b]) => t >= a && t <= b);
 }
 
 function gapsOf(intervals, dur, minGap = 1) {
@@ -187,7 +225,7 @@ function parseDebuff(events, t0, dur, abilityID, actors) {
   return result;
 }
 
-function activeAtFactory(events, t0, actors, playerId, petIds) {
+function activeAtFactory(events, t0, actors, playerId, petIds, dur) {
   const isFriendly = (id) => {
     if (id === playerId || petIds.has(id)) return true;
     const a = actors[id];
@@ -205,27 +243,35 @@ function activeAtFactory(events, t0, actors, playerId, petIds) {
     if (!isFriendly(e.sourceID) || !isEnemy(e.targetID)) continue;
     (targetTimes[e.targetID] = targetTimes[e.targetID] || []).push((e.timestamp - t0) / 1000);
   }
-  const targets = Object.entries(targetTimes).map(([id, times]) => ({ id, times: times.sort((a, b) => a - b) }));
-  return function activeAt(t) {
+  const targets = Object.entries(targetTimes).map(([id, times]) => {
+    times.sort((a, b) => a - b);
+    const ivs = [];
+    for (const t of times) {
+      const a = Math.max(0, t - 3);
+      const b = Math.min(dur, t + 3);
+      if (b <= a) continue;
+      const last = ivs[ivs.length - 1];
+      if (!last || a > last[1] + 0.001) ivs.push([a, b]);
+      else if (b > last[1]) last[1] = b;
+    }
+    const lifetime = ivs.reduce((s, [a, b]) => s + (b - a), 0);
+    const a = actors[id];
+    return {
+      id: Number(id),
+      name: a ? a.name : String(id),
+      isBoss: !!(a && a.subType === "Boss"),
+      ivs,
+      lifetime,
+    };
+  });
+  function activeAt(t) {
     let n = 0;
     for (const tg of targets) {
-      const ts = tg.times;
-      let lo = 0;
-      let hi = ts.length - 1;
-      let found = false;
-      while (lo <= hi) {
-        const mid = (lo + hi) >> 1;
-        if (ts[mid] < t - 3) lo = mid + 1;
-        else if (ts[mid] > t + 3) hi = mid - 1;
-        else {
-          found = true;
-          break;
-        }
-      }
-      if (found) n++;
+      if (tg.ivs.some(([a, b]) => t >= a && t <= b)) n++;
     }
     return n;
-  };
+  }
+  return { activeAt, targets };
 }
 
 function analyzeFight({ fight, events }, ctx) {
@@ -233,7 +279,7 @@ function analyzeFight({ fight, events }, ctx) {
   const t0 = fight.startTime;
   const dur = (fight.endTime - fight.startTime) / 1000;
   const T = (ts) => (ts - t0) / 1000;
-  const activeAt = activeAtFactory(events, t0, actors, playerId, petIds);
+  const { activeAt, targets } = activeAtFactory(events, t0, actors, playerId, petIds, dur);
 
   const targetTime = { one: 0, two: 0, many: 0 };
   let targetSum = 0;
@@ -279,6 +325,8 @@ function analyzeFight({ fight, events }, ctx) {
   let bowMana = 0;
   const manaCasts = {};
   const serpentEvents = [];
+  const racialSeen = {};
+  const racialCastTimes = {};
   const hawkSummons = [];
   let combatant = null;
 
@@ -346,9 +394,14 @@ function analyzeFight({ fight, events }, ctx) {
       continue;
     }
     if (e.type === "cast" && e.sourceID === playerId) {
+      const t = +T(e.timestamp).toFixed(2);
+      for (const rd of RACIAL_DEFS) {
+        if (!rd.ids.includes(e.abilityGameID)) continue;
+        racialSeen[rd.race] = (racialSeen[rd.race] || 0) + 1;
+        (racialCastTimes[rd.race] = racialCastTimes[rd.race] || []).push(t);
+      }
       const key = names.keyOf(e.abilityGameID);
       const label = names.labelOf(e.abilityGameID);
-      const t = +T(e.timestamp).toFixed(2);
       if (key !== "auto") nonAutoCastEvents++;
       if (key) {
         casts.push({ t, key, label });
@@ -380,6 +433,9 @@ function analyzeFight({ fight, events }, ctx) {
       continue;
     }
     if (e.targetID === playerId && ["applybuff", "refreshbuff", "applybuffstack", "removebuffstack", "removebuff"].includes(e.type)) {
+      if (e.type === "applybuff" || e.type === "refreshbuff") {
+        for (const rd of RACIAL_DEFS) if (rd.ids.includes(e.abilityGameID)) racialSeen[rd.race] = (racialSeen[rd.race] || 0) + 1;
+      }
       touchBuff(names.rawNameOf(e.abilityGameID), e.type, T(e.timestamp), e.stackCount);
       continue;
     }
@@ -466,6 +522,7 @@ function analyzeFight({ fight, events }, ctx) {
     serpentEarly += early;
     serpentUptimeTotal += uptime;
     serpentTargets.push({
+      id: Number(tid),
       name: actors[tid] ? actors[tid].name : String(tid),
       casts: castsOnTarget,
       early,
@@ -492,6 +549,78 @@ function analyzeFight({ fight, events }, ctx) {
     }
     if (n > serpMaxConcurrent) serpMaxConcurrent = n;
   }
+
+  const serpIntervalsByTarget = {};
+  for (const [tid, list] of Object.entries(serpByTarget)) {
+    let active = false;
+    let start = 0;
+    const ivs = [];
+    for (const s of list) {
+      if (s.type === "removedebuff") {
+        if (active) { ivs.push([start, s.t]); active = false; }
+      } else if (!active) {
+        active = true;
+        start = s.t;
+      }
+    }
+    if (active) ivs.push([start, dur]);
+    serpIntervalsByTarget[tid] = mergeIntervals(ivs);
+  }
+  if (targets.length && !targets.some((tg) => tg.isBoss)) {
+    const main = targets.reduce((a, b) => (b.lifetime > a.lifetime ? b : a));
+    if (main) main.isBoss = true;
+  }
+  const targetMetrics = targets.map((tg) => {
+    const ivs = serpIntervalsByTarget[String(tg.id)] || [];
+    const stingUptime = overlapSeconds(tg.ivs, ivs);
+    return {
+      id: tg.id,
+      name: tg.name,
+      isBoss: !!tg.isBoss,
+      lifetime: +tg.lifetime.toFixed(1),
+      stingUptime: +stingUptime.toFixed(1),
+      coverage: tg.lifetime > 0 ? Math.round((stingUptime / tg.lifetime) * 100) : null,
+      windows: tg.ivs.map(([a, b]) => [+a.toFixed(1), +b.toFixed(1)]),
+    };
+  });
+  for (const st of serpentTargets) {
+    const tm = targetMetrics.find((x) => x.id === st.id);
+    if (tm) {
+      st.lifetime = tm.lifetime;
+      st.coverage = tm.coverage;
+    }
+  }
+  const trashMetrics = targetMetrics.filter((x) => !x.isBoss);
+  const trashLifetime = trashMetrics.reduce((sum, x) => sum + x.lifetime, 0);
+  const trashStingUptime = trashMetrics.reduce((sum, x) => sum + x.stingUptime, 0);
+  let multiSting2Time = 0;
+  let multiTargetSec = 0;
+  let multiStingTargetSec = 0;
+  for (let t = 0; t < dur; t += 0.5) {
+    const at = t + 0.25;
+    const activeTargets = targets.filter((tg) => pointInIntervals(tg.ivs, at));
+    if (activeTargets.length < 2) continue;
+    const stings = activeTargets.filter((tg) => pointInIntervals(serpIntervalsByTarget[String(tg.id)] || [], at)).length;
+    multiTargetSec += activeTargets.length * 0.5;
+    multiStingTargetSec += stings * 0.5;
+    if (stings >= 2) multiSting2Time += 0.5;
+  }
+  const multiTime = +(targetTime.two + targetTime.many).toFixed(1);
+  const trashWindows = mergeIntervals(trashMetrics.flatMap((x) => x.windows)).map(([a, b]) => [+a.toFixed(1), +b.toFixed(1)]);
+  const multitarget = {
+    multiTime,
+    multiSting2Time: +multiSting2Time.toFixed(1),
+    multiSting2Pct: multiTime > 0 ? Math.round((multiSting2Time / multiTime) * 100) : null,
+    multiStingCoveragePct: multiTargetSec > 0 ? Math.round((multiStingTargetSec / multiTargetSec) * 100) : null,
+    trashCount: trashMetrics.length,
+    trashLifetime: +trashLifetime.toFixed(1),
+    trashStingUptime: +trashStingUptime.toFixed(1),
+    trashStingPct: trashLifetime > 0 ? Math.round((trashStingUptime / trashLifetime) * 100) : null,
+    trash: trashMetrics.slice().sort((a, b) => b.lifetime - a.lifetime).slice(0, 6),
+    trashWindows,
+    trapCasts: castCnt.trap || 0,
+    trapCpm: dur ? +(((castCnt.trap || 0) / dur) * 60).toFixed(2) : 0,
+  };
 
   const hawks = [];
   let hawk2 = 0;
@@ -629,6 +758,9 @@ function analyzeFight({ fight, events }, ctx) {
     dmgByAbility,
     petDmgByAbility,
     buffs: Object.fromEntries(Object.entries(buffs).map(([k, v]) => [k, { uptime: +v.uptime.toFixed(1), procs: v.procs }])),
+    racialSeen,
+    racialCastTimes,
+    multitarget,
   };
 }
 
@@ -671,7 +803,7 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
   const ilvl = ilvls.length ? +(ilvls.reduce((s, x) => s + x, 0) / ilvls.length).toFixed(1) : null;
 
   const groups = {};
-  for (const [key, label] of [["st", "Одна цель"], ["two", "2–3 цели"], ["many", "4+ целей"]]) {
+  for (const [key, label] of [["st", "Одна цель"], ["two", "2–3 цели"], ["many", "4 и более целей"]]) {
     const fs_ = fights.filter((f) => f.group === key);
     if (!fs_.length) continue;
     const dur = fs_.reduce((s, f) => s + f.dur, 0);
@@ -690,8 +822,19 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
     };
   }
 
+  const raceCounts = {};
+  for (const f of fights) for (const [race, n] of Object.entries(f.racialSeen || {})) raceCounts[race] = (raceCounts[race] || 0) + n;
+  const detectedRace = Object.entries(raceCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+  const racialDef = detectedRace ? RACIAL_DEFS.find((d) => d.race === detectedRace) : null;
+  const cdDefs = [
+    { k: "rf", name: "Rapid Fire", icon: "rf", cd: 180 },
+    ...(racialDef && racialDef.offensive ? [{ k: racialDef.key, name: racialDef.name, icon: racialDef.icon, cd: racialDef.cd, racial: true }] : []),
+    { k: "bh", name: "Blackhand's Breadth", icon: "bh", cd: 300 },
+    { k: "frenzy", name: "Major Frenzy Potion", icon: "frenzy", cd: 120 },
+    { k: "rune", name: "Dark Rune / Demonic Rune", icon: "rune", cd: 120, manaBased: true },
+  ];
   const cooldowns = [];
-  for (const def of CD_DEFS) {
+  for (const def of cdDefs) {
     let expected = 0;
     let actual = 0;
     const missed = [];
@@ -725,6 +868,50 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
   const cdActual = cooldowns.filter((c) => !c.manaBased).reduce((s, c) => s + c.actual, 0);
   const cdExpected = cooldowns.filter((c) => !c.manaBased).reduce((s, c) => s + c.expected, 0);
   const cdPct = cdExpected ? Math.round((cdActual / cdExpected) * 100) : 0;
+  const racialCd = racialDef && racialDef.offensive ? cooldowns.find((c) => c.k === racialDef.key) : null;
+  const racialPerFight = racialDef
+    ? fights.map((f) => {
+        const times = (f.racialCastTimes && f.racialCastTimes[racialDef.race]) || [];
+        if (racialDef.offensive) {
+          const alive = f.deathEnd != null ? f.deathEnd : f.dur;
+          const expected = alive >= 5 ? 1 + Math.floor((alive - 5) / racialDef.cd) : 0;
+          const casts = (f.castCnt && f.castCnt[racialDef.key]) || 0;
+          return { id: f.id, short: f.short, name: f.name, dur: f.dur, casts, expected, times: times.map((t) => +t.toFixed(1)), status: casts < expected ? "missed" : casts > 0 ? "used" : "none" };
+        }
+        return { id: f.id, short: f.short, name: f.name, dur: f.dur, casts: times.length, expected: 0, times: times.map((t) => +t.toFixed(1)), status: times.length ? "used" : "none" };
+      }).filter((x) => (racialDef.offensive ? (x.casts > 0 || x.expected > 0) : x.casts > 0))
+    : [];
+  const racialCastsTotal = racialDef
+    ? fights.reduce((sum, f) => sum + (racialDef.offensive ? ((f.castCnt && f.castCnt[racialDef.key]) || 0) : ((f.racialCastTimes && f.racialCastTimes[racialDef.race]) || []).length), 0)
+    : 0;
+  const racialOut = racialDef ? {
+    race: racialDef.race,
+    raceLabel: racialDef.raceRu,
+    key: racialDef.key,
+    name: racialDef.name,
+    icon: racialDef.icon,
+    cd: racialDef.cd,
+    offensive: !!racialDef.offensive,
+    detected: true,
+    note: racialDef.note,
+    when: racialDef.when,
+    casts: racialCastsTotal,
+    perFight: racialPerFight,
+    ...(racialCd ? { expected: racialCd.expected, actual: racialCd.actual, pct: racialCd.pct, missed: racialCd.missed } : { expected: null, actual: null, pct: null, missed: [] }),
+  } : {
+    race: null,
+    raceLabel: "не определена",
+    key: null,
+    name: null,
+    icon: "other",
+    cd: null,
+    offensive: false,
+    detected: false,
+    note: "",
+    when: "",
+    casts: 0,
+    perFight: [],
+  };
 
   const twoPlusFights = fights.filter((f) => f.targetTime.two + f.targetTime.many > 3);
   const twoPlusTime = twoPlusFights.reduce((s, f) => s + f.targetTime.two + f.targetTime.many, 0);
@@ -760,7 +947,8 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
   const firstRange = (key) => {
     const vals = firstVals(key);
     if (!vals.length) return "нет";
-    return `${Math.min(...vals).toFixed(1)}–${Math.max(...vals).toFixed(1)} с`;
+    const fmt1 = (v) => Number(v).toLocaleString("ru-RU", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return `${fmt1(Math.min(...vals))}–${fmt1(Math.max(...vals))} с`;
   };
 
   const deaths = fights.filter((f) => f.deaths > 0);
@@ -803,6 +991,60 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
   const serpSecondPct = twoFights.length ? Math.round((serpDotted.length / twoFights.length) * 100) : null;
   const serpCheckStatus = statusByPct(serpSecondPct, 80);
 
+  const mtFights = fights.filter((f) => f.multitarget && (f.multitarget.multiTime > 0 || f.multitarget.trashCount > 0));
+  const mtMultiTime = +mtFights.reduce((s, f) => s + f.multitarget.multiTime, 0).toFixed(1);
+  const mtMultiSting2Time = +mtFights.reduce((s, f) => s + f.multitarget.multiSting2Time, 0).toFixed(1);
+  const mtTrashCount = mtFights.reduce((s, f) => s + f.multitarget.trashCount, 0);
+  const mtTrashLifetime = +mtFights.reduce((s, f) => s + f.multitarget.trashLifetime, 0).toFixed(1);
+  const mtTrashStingUptime = +mtFights.reduce((s, f) => s + f.multitarget.trashStingUptime, 0).toFixed(1);
+  const mtTrapCasts = mtFights.reduce((s, f) => s + (f.castCnt.trap || 0), 0);
+  const mtImmolationCasts = mtFights.reduce((s, f) => s + (f.castCnt.immolation || 0), 0);
+  const mtSapperCasts = mtFights.reduce((s, f) => s + (f.castCnt.sapper || 0), 0);
+  const mtDynamiteCasts = mtFights.reduce((s, f) => s + (f.castCnt.dynamite || 0), 0);
+  const mtBombCasts = mtSapperCasts + mtDynamiteCasts;
+  const mtMultiSting2Pct = mtMultiTime > 0 ? Math.round((mtMultiSting2Time / mtMultiTime) * 100) : null;
+  const mtTrashStingPct = mtTrashLifetime > 0 ? Math.round((mtTrashStingUptime / mtTrashLifetime) * 100) : null;
+  const multitarget = {
+    fights: mtFights.length,
+    multiTime: mtMultiTime,
+    multiSting2Time: mtMultiSting2Time,
+    multiSting2Pct: mtMultiSting2Pct,
+    trashCount: mtTrashCount,
+    trashLifetime: mtTrashLifetime,
+    trashStingUptime: mtTrashStingUptime,
+    trashStingPct: mtTrashStingPct,
+    trapCasts: mtTrapCasts,
+    trapCpm: totalDur ? +(mtTrapCasts / (totalDur / 60)).toFixed(2) : 0,
+    immolationCasts: mtImmolationCasts,
+    immolationCpm: totalDur ? +(mtImmolationCasts / (totalDur / 60)).toFixed(2) : 0,
+    sapperCasts: mtSapperCasts,
+    sapperCpm: totalDur ? +(mtSapperCasts / (totalDur / 60)).toFixed(2) : 0,
+    dynamiteCasts: mtDynamiteCasts,
+    dynamiteCpm: totalDur ? +(mtDynamiteCasts / (totalDur / 60)).toFixed(2) : 0,
+    bombCasts: mtBombCasts,
+    bombCpm: totalDur ? +(mtBombCasts / (totalDur / 60)).toFixed(2) : 0,
+    trapCompare: null,
+    immolationCompare: null,
+    sapperCompare: null,
+    dynamiteCompare: null,
+    bombCompare: null,
+  };
+  const mtChecks = [];
+  if (mtTrashCount > 0 && mtTrashLifetime >= 10) mtChecks.push({ key: "trash", pct: mtTrashStingPct, ok: 75, warn: 50 });
+  if (mtMultiTime >= 10 && mtMultiSting2Pct != null) mtChecks.push({ key: "multi", pct: mtMultiSting2Pct, ok: 70, warn: 45 });
+  const mtStatus = !mtChecks.length ? "na" : mtChecks.some((c) => c.pct < c.warn) ? "bad" : mtChecks.some((c) => c.pct < c.ok) ? "warn" : "ok";
+  const mtActual = !mtChecks.length ? "н/д" : `адды ${mtTrashStingPct != null ? mtTrashStingPct + "%" : "-"} · 2 и более ${mtMultiSting2Pct != null ? mtMultiSting2Pct + "%" : "-"}`;
+  const mtDetailParts = [];
+  if (mtTrashCount > 0) mtDetailParts.push(`Адды — все враги кроме боссов (например, Treant, Foglurker, Crushing Bramble): Sting ${mtTrashStingPct}% времени жизни (${fmtDurRu(mtTrashStingUptime)} из ${fmtDurRuGen(mtTrashLifetime)}, ${mtTrashCount} целей).`);
+  else mtDetailParts.push("Аддов (целей кроме боссов) в логах нет.");
+  if (mtMultiTime > 0) mtDetailParts.push(`2 и более целей: два и больше Sting одновременно ${mtMultiSting2Pct}% времени (${fmtDurRu(mtMultiSting2Time)} из ${fmtDurRuGen(mtMultiTime)}).`);
+  mtDetailParts.push(`Explosive Trap (AoE-трапа): ${mtTrapCasts} каст. (${multitarget.trapCpm}/мин).`);
+  mtDetailParts.push(`Immolation Trap (DoT-трапа): ${mtImmolationCasts} каст. (${multitarget.immolationCpm}/мин).`);
+  mtDetailParts.push(`Goblin Sapper Charge (бомба): ${mtSapperCasts} каст. (${multitarget.sapperCpm}/мин).`);
+  mtDetailParts.push(`Dynamite — Ez-Thro / Dense / SAF-T (бомбы): ${mtDynamiteCasts} каст. (${multitarget.dynamiteCpm}/мин).`);
+  mtDetailParts.push("Аптайм — по активности урона (±3 с); адды — цели кроме боссов (subType != Boss).");
+  const mtDetail = mtDetailParts.join(" ");
+
   const openCheckStatus = "na";
 
   const hmPct = Math.round((hmPass / Math.max(1, fights.length)) * 100);
@@ -813,11 +1055,12 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
 
   const cdMissedNames = [...new Set(cooldowns.filter((c) => !c.manaBased).flatMap((c) => c.missed.map((m) => m.replace(/\s+\d+\/\d+$/, ""))))];
   const joinRu = (arr) => (arr.length <= 1 ? arr.join("") : `${arr.slice(0, -1).join(", ")} и ${arr[arr.length - 1]}`);
-  const cdDetail = `Rapid Fire / Blood Fury / Blackhand / Frenzy; ${cdMissedNames.length ? `пропуски на ${joinRu(cdMissedNames)}.` : "пропусков нет."}`;
-  const msDetail = `${twoFights.length} боссов с двумя целями (${Math.round(twoDur)} с) — ${noMsTwo ? (noMsTwo === twoFights.length ? "ни одного Multi-Shot" : `${noMsTwo} без Multi-Shot`) : "Multi-Shot на КД"}; в симе - каста/мин.`;
+  const cdNames = cooldowns.filter((c) => !c.manaBased).map((c) => c.name);
+  const cdDetail = `${cdNames.join(" / ")}; ${cdMissedNames.length ? `пропуски на ${joinRu(cdMissedNames)}.` : "пропусков нет."}`;
+  const msDetail = `${twoFights.length} боссов с двумя целями (${fmtDurRu(twoDur)}) — ${noMsTwo ? (noMsTwo === twoFights.length ? "ни одного Multi-Shot" : `${noMsTwo} без Multi-Shot`) : "Multi-Shot на КД"}; в симе - каста/мин.`;
   const dotParts = [];
   if (serpOnlyBoss.length) dotParts.push(`${joinRu(serpOnlyBoss.map((f) => f.name))} — только босс`);
-  for (const p of serpPartial) dotParts.push(`${p.f.name}: ${p.second.name} ${p.second.uptime} с`);
+  for (const p of serpPartial) dotParts.push(`${p.f.name}: ${p.second.name} ${fmtDurRu(p.second.uptime)}`);
   if (serpDotted.length) dotParts.push(`второй таргет дотнут: ${serpDotted.map((f) => f.name).join(", ")}`);
   const dotDetail = dotParts.length ? `${dotParts.join("; ")}.` : "На двухцелевых боях второго таргета нет.";
   const sniperFirst = firstRange("sniper");
@@ -857,6 +1100,20 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
       detail: cdDetail,
     },
     {
+      key: "race",
+      icon: racialOut.icon,
+      title: "Раса и расовая способность",
+      status: !racialOut.detected ? "na" : racialOut.offensive ? statusByPct(racialOut.pct, 95) : racialOut.casts > 0 ? "ok" : "na",
+      pct: racialOut.offensive ? racialOut.pct : racialOut.casts > 0 ? 100 : 0,
+      actual: !racialOut.detected ? "н/д" : racialOut.offensive ? `${racialOut.actual} из ${racialOut.expected}` : `${racialOut.casts} ${pluralRu(racialOut.casts, "раз", "раза", "раз")}`,
+      target: racialOut.offensive ? "≥95%" : "ситуативно",
+      detail: !racialOut.detected
+        ? "Раса не определена по логу: расовых способностей в кастах нет — расовые не проверяются."
+        : racialOut.offensive
+          ? `Раса: ${racialOut.raceLabel} (${racialOut.race}). ${racialOut.name}: ${racialOut.actual} из ${racialOut.expected} (${racialOut.pct}%)${racialOut.missed && racialOut.missed.length ? `; пропуски: ${racialOut.missed.join(", ")}` : "; пропусков нет"}. ${racialOut.note} ${racialOut.when}`
+          : `Раса: ${racialOut.raceLabel} (${racialOut.race}). ${racialOut.name} — не DPS-расиал; проверяется использование: ${racialOut.casts} ${pluralRu(racialOut.casts, "раз", "раза", "раз")}${racialOut.perFight && racialOut.perFight.length ? ` (${racialOut.perFight.map((x) => `${x.name}${x.casts > 1 ? ` ×${x.casts}` : ""}`).join(", ")})` : ""}. ${racialOut.note} ${racialOut.when}`,
+    },
+    {
       key: "ms",
       icon: "multi",
       title: "Multi-Shot уже на 2 целях",
@@ -875,6 +1132,16 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
       actual: `${serpDotted.length} из ${twoFights.length}`,
       target: "≥80%",
       detail: dotDetail,
+    },
+    {
+      key: "multitarget",
+      icon: "serpent",
+      title: "Мультитаргет: Sting на аддах и 2 и более целях",
+      status: mtStatus,
+      pct: mtStatus === "na" ? 0 : mtTrashStingPct != null ? mtTrashStingPct : mtMultiSting2Pct != null ? mtMultiSting2Pct : 0,
+      actual: mtActual,
+      target: "≥75% / ≥70%",
+      detail: mtDetail,
     },
     {
       key: "open",
@@ -916,9 +1183,9 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
       severity: msCheckStatus === "bad" ? "major" : "minor",
       key: "ms",
       icon: "multi",
-      title: "Multi-Shot при 2 целях",
-      short: `${msOnTwoCasts} Multi-Shot ${msTwoFights.length === 0 ? `на ${twoFights.length} боссах с двумя целями` : msTwoFights.length === twoFights.length ? `на всех ${twoFights.length} боссах с двумя целями` : `на ${msTwoFights.length} из ${twoFights.length} боссов с двумя целями`} (${Math.round(twoDur)} с боя). В симе: -.`,
-      text: `${msOnTwoCasts} кастов на ${msTwoFights.length === 0 ? "всех двухцелевых боссах: " + twoFights.map((f) => f.name).join(", ") : `${msTwoFights.length} из ${twoFights.length} двухцелевых боёв`}. Это ${Math.round(twoDur)} с боёв с двумя целями без главного AoE-выстрела. Нажимай на КД уже при 2 целях и не заменяй Volley; в симе: -.`,
+      title: "Multi-Shot при 2 и более целях",
+      short: `${msOnTwoCasts} Multi-Shot ${msTwoFights.length === 0 ? `на ${twoFights.length} боссах с двумя целями` : msTwoFights.length === twoFights.length ? `на всех ${twoFights.length} боссах с двумя целями` : `на ${msTwoFights.length} из ${twoFights.length} боссов с двумя целями`} (${fmtDurRu(twoDur)} боя). В симе: -.`,
+      text: `${msOnTwoCasts} кастов на ${msTwoFights.length === 0 ? "всех двухцелевых боссах: " + twoFights.map((f) => f.name).join(", ") : `${msTwoFights.length} из ${twoFights.length} двухцелевых боёв`}. Это ${fmtDurRu(twoDur)} боёв с двумя целями без главного AoE-выстрела. Нажимай на КД уже при 2 целях и не заменяй Volley; в симе: -.`,
       evidence: [`${msTwoFights.length} из ${twoFights.length} боссов`, "сим: -"],
     });
   }
@@ -929,8 +1196,32 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
       icon: "serpent",
       title: "Домультидотить Serpent Sting на 2–3 цели",
       short: `Второй таргет дотнут в ${serpDotted.length} из ${twoFights.length} боёв; только босс — ${serpOnlyBoss.length} ${serpOnlyBoss.length === 1 ? "бой" : serpOnlyBoss.length >= 2 && serpOnlyBoss.length <= 4 ? "боя" : "боёв"}. В симе: -.`,
-      text: `${dotDetail} Держи Serpent Sting на 2–3 целях и обновляй после спада/последнего тика (15 с), а не за 1–4 с до конца; ранних обновлений сейчас ${serpEarly}.`,
+      text: `${dotDetail} Держи Serpent Sting на 2–3 целях и обновляй после спада/последнего тика (15 секунд), а не за 1–4 секунды до конца; ранних обновлений сейчас ${serpEarly}.`,
       evidence: [`${serpDotted.length} из ${twoFights.length} боёв`, `макс. одновременно: ${serpMaxConc}`, "сим: -"],
+    });
+  }
+  if (mtStatus === "warn" || mtStatus === "bad") {
+    const worstMt = mtFights
+      .map((f) => {
+        const m = f.multitarget;
+        const pct = m.trashCount > 0 && m.trashStingPct != null ? m.trashStingPct : m.multiSting2Pct;
+        return { f, m, pct };
+      })
+      .filter((x) => x.pct != null)
+      .sort((a, b) => a.pct - b.pct)
+      .slice(0, 4);
+    const worstText = worstMt.map((x) => `${x.f.name} — ${x.m.trashCount > 0 ? `адды Sting ${x.m.trashStingPct}% (${fmtDurRu(x.m.trashStingUptime)} из ${fmtDurRuGen(x.m.trashLifetime)})` : `2 и более Sting ${x.m.multiSting2Pct}%`}`).join("; ");
+    addSug({
+      severity: mtStatus === "bad" ? "major" : "minor",
+      key: "multitarget",
+      icon: "serpent",
+      title: "Serpent Sting на аддах и мультитаргете",
+      short: `Sting на аддах ${mtTrashStingPct != null ? mtTrashStingPct + "%" : "-"} времени жизни; на 2 и более целях — ${mtMultiSting2Pct != null ? mtMultiSting2Pct + "%" : "-"} с двумя Sting.`,
+      text: `Адды — это все враги кроме боссов (Treant, Foglurker, Crushing Bramble и т.п.). Держи Serpent Sting на аддах и на 2 и более целях, обновляй после спада/последнего тика (15 секунд), а не за 1–4 секунды до конца. Адды: ${mtTrashStingPct != null ? `Sting ${mtTrashStingPct}% времени жизни (${fmtDurRu(mtTrashStingUptime)} из ${fmtDurRuGen(mtTrashLifetime)}, ${mtTrashCount} целей)` : "нет"}. 2 и более целей: два и больше Sting одновременно ${mtMultiSting2Pct != null ? `${mtMultiSting2Pct}% времени (${fmtDurRu(mtMultiSting2Time)} из ${fmtDurRuGen(mtMultiTime)})` : "нет"}. Худшие бои: ${worstText || "-"}.`,
+      evidence: [
+        `адды Sting ${mtTrashStingPct != null ? mtTrashStingPct + "%" : "-"}`,
+        `2 и более Sting ${mtMultiSting2Pct != null ? mtMultiSting2Pct + "%" : "-"}`,
+      ],
     });
   }
   if (cdPct < 95) {
@@ -942,7 +1233,7 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
       icon: "rf",
       title: "Кулдауны и расходники",
       short: `${cdActual} из ${cdExpected} (${cdPct}%) — пропуски на ${missedFightCount} ${missedFightCount === 1 ? "бою" : "боях"}.`,
-      text: `Выноси Rapid Fire, Blood Fury, Blackhand's Breadth и Major Frenzy Potion на пул/первые 5 с и не пропускай по КД. ${missedAll.map((c) => `${c.name}: ${c.missed.join(", ")}`).join("; ")}. Dark Rune — мана-расходник, его жмут по мане, а не на пуле.`,
+      text: `Выноси ${cooldowns.filter((c) => !c.manaBased).map((c) => c.name).join(", ")} на пул/первые 5 секунд и не пропускай по КД. ${missedAll.map((c) => `${c.name}: ${c.missed.join(", ")}`).join("; ")}. Dark Rune — мана-расходник, его жмут по мане, а не на пуле.`,
       evidence: [`${cdActual} / ${cdExpected} (${cdPct}%)`, ...missedAll.slice(0, 3).map((c) => `${c.name}: ${c.missed.length} пропусков`)],
     });
   }
@@ -990,9 +1281,9 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
       key: "hawk",
       icon: "hawk",
       title: "Hawk и общий слот с Arcane",
-      short: `Hawk не активен ${Math.round(hawkInactive)} с (аптайм ${hawkUptimePct}%).`,
-      text: `Summon Hawk и Arcane Shot делят 6-секундное КД: связка Hawk → Hawk → Arcane идёт с шагом 6 с.${zeroHawk.length ? ` Без Hawk: ${zeroHawk.map((f) => f.name).join(", ")}.` : ""} Длинные простои Hawk — потеря слота.`,
-      evidence: [`Hawk не активен ${Math.round(hawkInactive)} с`, `аптайм ${hawkUptimePct}%`, ...zeroHawk.slice(0, 2).map((f) => `${f.name}: 0 кастов`)],
+      short: `Hawk не активен ${fmtDurRu(hawkInactive)} (аптайм ${hawkUptimePct}%).`,
+      text: `Summon Hawk и Arcane Shot делят 6-секундное КД: связка Hawk → Hawk → Arcane идёт с шагом 6 секунд.${zeroHawk.length ? ` Без Hawk: ${zeroHawk.map((f) => f.name).join(", ")}.` : ""} Длинные простои Hawk — потеря слота.`,
+      evidence: [`Hawk не активен ${fmtDurRu(hawkInactive)}`, `аптайм ${hawkUptimePct}%`, ...zeroHawk.slice(0, 2).map((f) => `${f.name}: 0 кастов`)],
     });
   }
   const sevRank = { major: 0, minor: 1 };
@@ -1011,7 +1302,7 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
       fightsWith,
     });
   }
-  const buffNames = ["Quick Shots", "Rapid Recuperation", "Rapid Killing", "Sniper Shot", "Rapid Fire", "Blood Fury", "Major Frenzy Potion"];
+  const buffNames = ["Quick Shots", "Rapid Recuperation", "Rapid Killing", "Sniper Shot", "Rapid Fire", ...(racialDef ? [racialDef.name] : []), "Major Frenzy Potion"];
   const buffRows = [];
   for (const name of buffNames) {
     let uptime = 0;
@@ -1042,6 +1333,9 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
     petDps: Math.round(avgPetDps),
     build: buildLabel,
     ilvl,
+    race: racialOut.race,
+    raceLabel: racialOut.raceLabel,
+    racial: racialOut,
     version: "backend 1.1",
     generatedAt: new Date().toISOString(),
     sourceUrl: sourceUrl || `https://www.warcraftlogs.com/reports/${meta.code}`,
@@ -1060,6 +1354,8 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
     checklist,
     suggestions,
     cooldowns,
+    racial: racialOut,
+    multitarget,
     castRows,
     buffRows,
     groups,

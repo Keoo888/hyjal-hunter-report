@@ -1,3 +1,5 @@
+const { fmtDurRu, fmtClock } = require("./dur");
+
 const ELIXIR_GROUPS = {
   str: "Strength",
   agi: "Agility",
@@ -374,7 +376,6 @@ function buildPrep({ data, meta, fightData, player }) {
         stamina: ci.stamina,
         spirit: ci.spirit,
         strength: ci.strength,
-        crit: ci.critRanged,
         armor: ci.armor,
       };
     }
@@ -404,12 +405,12 @@ function buildPrep({ data, meta, fightData, player }) {
       if (!removes.length) return { status: "kept", detail: atPull ? "был на пуле, держался до конца" : "выпито в бою" };
       const rem = removes[0];
       if (deaths.some((d) => d >= rem.t - 1 && d <= rem.t + 20)) {
-        return { status: "death", detail: `снят смертью на ${Math.round(rem.t)} с` };
+        return { status: "death", detail: `снят смертью на ${fmtClock(rem.t)}` };
       }
       const back = applies.find((a) => a.t > rem.t);
-      if (back) return { status: "fell", detail: `спал на ${Math.round(rem.t)} с, обновлён на ${Math.round(back.t)} с` };
+      if (back) return { status: "fell", detail: `спал на ${fmtClock(rem.t)}, обновлён на ${fmtClock(back.t)}` };
       const beforeEnd = Math.max(0, dur - rem.t);
-      return { status: "fell", detail: `спал на ${Math.round(rem.t)} с (за ${Math.round(beforeEnd)} с до конца)` };
+      return { status: "fell", detail: `спал на ${fmtClock(rem.t)} (за ${fmtDurRu(beforeEnd)} до конца)` };
     };
 
     const owned = [];
@@ -463,7 +464,7 @@ function buildPrep({ data, meta, fightData, player }) {
       const firstApply = list.find((x) => x.type === "applybuff" || x.type === "refreshbuff");
       if (!firstApply) continue;
       const fate = fateOf(ability, false);
-      const entry = { key: item.key, name: item.name, column: item.column, groups: item.groups || [], strength: item.strength || null, wellFed: !!item.wellFed, status: fate.status, detail: `появился на ${Math.round(firstApply.t)} с; ${fate.detail}` };
+      const entry = { key: item.key, name: item.name, column: item.column, groups: item.groups || [], strength: item.strength || null, wellFed: !!item.wellFed, status: fate.status, detail: `появился на ${fmtClock(firstApply.t)}; ${fate.detail}` };
       mid.push(entry);
       owned.push({ item, entry, ability });
     }

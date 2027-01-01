@@ -419,11 +419,21 @@ async function runGearUpgrades({ own, playerBuild, base, progress }) {
     upgrades.push({ key, label, dps: res.dps, stdev: res.stdev, delta, pct });
   };
   for (const [slotName, item] of Object.entries(BIS_ITEMS)) {
+    if (slotName === "trinket1" || slotName === "trinket2") continue;
     const idx = SLOT_INDEX[slotName];
     const cur = curBySlot[idx];
     if (cur && cur.id === item.id) continue;
     const curName = cur && cur.name ? cur.name : "-";
     await runVariant(slotName, `${item.ru}: ${curName} → ${item.name}`, [[slotName, item]]);
+  }
+  const bisTrinkets = ["trinket1", "trinket2"].map((s) => BIS_ITEMS[s]).filter(Boolean);
+  const curTrinkets = ["trinket1", "trinket2"].map((s) => ({ slotName: s, item: curBySlot[SLOT_INDEX[s]] })).filter((x) => x.item);
+  const missingTrinkets = bisTrinkets.filter((b) => !curTrinkets.some((x) => x.item.id === b.id));
+  if (missingTrinkets.length) {
+    const replace = curTrinkets.find((x) => !bisTrinkets.some((b) => b.id === x.item.id)) || curTrinkets[0] || { slotName: "trinket1", item: null };
+    for (const item of missingTrinkets) {
+      await runVariant(replace.slotName, `Тринкет: ${replace.item && replace.item.name ? replace.item.name : "-"} → ${item.name}`, [[replace.slotName, item]]);
+    }
   }
   await runVariant("t1_2p", "2P Tier 1: Wildstalker's Spaulders + Gauntlets", [["shoulder", BIS_ITEMS.shoulder], ["hands", BIS_ITEMS.hands]]);
   await runVariant("t1_4p", "4P Tier 1: Helm + Spaulders + Gauntlets + Greaves", [["head", BIS_ITEMS.head], ["shoulder", BIS_ITEMS.shoulder], ["hands", BIS_ITEMS.hands], ["feet", BIS_ITEMS.feet]]);
