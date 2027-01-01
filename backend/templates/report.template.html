@@ -2733,7 +2733,9 @@ sup a {
     .weave-head span { color: var(--muted-2); font-size: 12px; }
     .weave-math { color: var(--muted-1); margin-bottom: 7px; }
     .weave-math b { color: var(--text); }
-    .weave-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+    .weave-result-label { font-size: 12.5px; color: var(--muted-2); margin: 8px 0 5px; }
+    .weave-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
+    .weave-legend { font-size: 12.5px; color: var(--muted-2); margin-bottom: 7px; }
     .weave-chip { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border-1); font-size: 12.5px; font-weight: 650; font-variant-numeric: tabular-nums; }
     .weave-chip.good { color: var(--ok-text); background: var(--ok-bg); border-color: var(--ok-border); }
     .weave-chip.bad { color: var(--bad-text); background: var(--bad-bg); border-color: var(--bad-border); }
@@ -3386,14 +3388,16 @@ sup a {
       const listBox = (cls, title, items, kind) => `<div class="trap-list ${cls}"><b>${title}:</b> ${items.length ? esc(groupItems(items, kind)) : "нет"}.</div>`;
       const guides = tr.abilities.map((a) => `<div class="trap-guide-card"><div class="trap-guide-head">${ic(a.icon)}<b>${esc(a.name)}</b><span>${esc(a.note)}</span></div><div class="when">${esc(a.when)}</div></div>`).join("");
       const wv = tr.weave;
-      const fmtNet = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${fmt(Math.abs(v) / 1000, 1)} тыс.`;
+      const fmtNet = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${fmt(Math.abs(v))} урона`;
       const fmtCount = (v) => Number(v).toLocaleString("ru-RU", { maximumFractionDigits: 2 });
       const chipCls = (v) => v > 250 ? "good" : v < -250 ? "bad" : "even";
       const weaveHtml = wv ? `<div class="weave-box">
         <div class="weave-head"><b>Заход в мили: выгодно ли</b><span>трапа + саперка + Raptor Strike за один заход</span></div>
         <div class="weave-math">Заход 12→5 ярдов и обратно — <b>${fmt(wv.travel, 1)} с</b>; GCD трапы + саперки — <b>3,0 с</b>; всего <b>${fmt(wv.combinedTime, 1)} с</b>. Raptor Strike без GCD, бьёт следующим свингом (${fmt(wv.weapon.speed, 2)} с) — считаю без ожидания свинга. Урон: Immolation 690, Explosive 559×целей, Sapper 600×целей, Raptor ≈${wv.raptorGain} после брони (MAP ${wv.map}, ${esc(wv.weapon.name)}). Цена секунды — твой DPS без пета: 1 цель ${wv.dps[1]}, 2 цели ${wv.dps[2]}, 3–5 целей ${wv.dps.many}.</div>
-        <div class="weave-chips">${wv.combined.map((x) => `<span class="weave-chip ${chipCls(x.net)}">${x.targets} цел.: ${fmtNet(x.net)}</span>`).join("")}</div>
-        <div class="weave-note">Пакетом: на 1–2 целях заход в мили теряет больше, чем даёт; на 3 целях около нуля; на 4 и более целях выгодно, если все стоят в 10 м и проживут 15–20 с. Отдельно: Immolation на 1 цели ${fmtNet(wv.solo.immolation.net)}; Raptor ${fmtNet(wv.solo.raptor.net)}; Sapper с 12 ярдов на 1 цели ${fmtNet(wv.solo.sapper[0].net)}, на 4 целях ${fmtNet(wv.solo.sapper[2].net)}; если босс уже в 10 м — Sapper на 2 целях ${fmtNet(wv.solo.sapperClose[1].net)}, на 4 целях ${fmtNet(wv.solo.sapperClose[2].net)}; Dynamite бросается с места — в мили заходить не нужно.</div>
+        <div class="weave-result-label">Чистый урон одного захода: урон пакета минус твой урон, не нанесённый за ${fmt(wv.combinedTime, 1)} с в мили.</div>
+        <div class="weave-chips">${wv.combined.map((x) => `<span class="weave-chip ${chipCls(x.net)}">${x.targets} ${pluralRu(x.targets, "цель", "цели", "целей")}: ${fmtNet(x.net)}</span>`).join("")}</div>
+        <div class="weave-legend">Красный — теряешь больше 250 урона; жёлтый — почти без разницы (±250); зелёный — выигрываешь больше 250.</div>
+        <div class="weave-note">Если заходить в мили за пакетом (трапа + саперка + Raptor Strike): на 1–2 целях теряешь больше, чем получаешь; на 3 целях почти без разницы; на 4 и более целях выгодно, если все стоят в 10 м и проживут 15–20 с. Отдельно: Immolation на 1 цели ${fmtNet(wv.solo.immolation.net)}; Raptor ${fmtNet(wv.solo.raptor.net)}; Sapper с 12 ярдов на 1 цели ${fmtNet(wv.solo.sapper[0].net)}, на 4 целях ${fmtNet(wv.solo.sapper[2].net)}; если босс уже в 10 м — Sapper на 2 целях ${fmtNet(wv.solo.sapperClose[1].net)}, на 4 целях ${fmtNet(wv.solo.sapperClose[2].net)}; Dynamite бросается с места — в мили заходить не нужно.</div>
       </div>` : "";
       const lists = [
         listBox("missed", "Не нажал, а топ-3 жмут", tr.missed || [], "missed"),
