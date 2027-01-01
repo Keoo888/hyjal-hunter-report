@@ -13,7 +13,7 @@
 <h1 align="center">Hyjal Hunter Report</h1>
 
 <p align="center">
-  <b>Interactive Hunter performance report for Hyjal Summit in World of Warcraft 3.3.5a — WoW Forever.</b><br>
+  <b>Interactive Hunter performance report for Hyjal Summit in World of Warcraft Forever.</b><br>
   <i>Warcraft Logs facts, wowsimcli simulations, WCL top comparisons and a human-readable action plan.</i>
 </p>
 
