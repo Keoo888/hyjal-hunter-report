@@ -13,6 +13,7 @@ const {
 const { analyzeReport } = require("./analyze");
 const { renderReport } = require("./report");
 const { enrichReport } = require("./enrich");
+const { mapLimit } = require("./async");
 
 const JOBS_DIR = path.join(DATA_DIR, "jobs");
 const MAX_CONCURRENT = Math.max(1, Number(process.env.REPORT_CONCURRENCY || 1));
@@ -104,15 +105,14 @@ async function runJob(job) {
     job.playerName = resolved.player.name;
     const { kills, wipes } = listHyjalFights(meta, resolved.player.id);
     if (!kills.length) throw new Error("В отчёте нет киллов Hyjal Summit для этого охотника");
-    const fightData = [];
-    for (let i = 0; i < kills.length; i++) {
-      const f = kills[i];
+    const fetchConcurrency = Math.max(1, Number(process.env.WCL_FETCH_CONCURRENCY || 3));
+    const fightData = await mapLimit(kills, fetchConcurrency, async (f, i) => {
       updateJob(job, {
         progress: `Загружаю бой ${i + 1} из ${kills.length}: ${f.name}`,
         progressPct: 10 + Math.round((i / kills.length) * 65),
       });
-      fightData.push(await fetchFightEvents(job.reportCode, f));
-    }
+      return fetchFightEvents(job.reportCode, f);
+    });
     updateJob(job, { progress: "Считаю метрики и собираю отчёт", progressPct: 78 });
     const data = analyzeReport({
       meta,
@@ -187,6 +187,27 @@ function listJobs(limit = 30) {
   out.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
   return out.slice(0, limit);
 }
+
+function recoverInterruptedJobs() {
+  try {
+    if (!fs.existsSync(JOBS_DIR)) return;
+    for (const name of fs.readdirSync(JOBS_DIR)) {
+      if (!/^[a-f0-9-]{36}$/.test(name)) continue;
+      const file = path.join(jobDir(name), "job.json");
+      const job = readJson(file);
+      if (!job || (job.status !== "queued" && job.status !== "running")) continue;
+      writeJsonAtomic(file, {
+        ...job,
+        status: "error",
+        error: "Сервер был перезапущен до завершения задачи — запусти сборку заново.",
+        progress: "Прервано",
+        updatedAt: new Date().toISOString(),
+      });
+    }
+  } catch {}
+}
+
+recoverInterruptedJobs();
 
 function reportPath(id, file) {
   id = safeJobId(id);

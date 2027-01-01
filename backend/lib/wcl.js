@@ -1,4 +1,5 @@
 const fs = require("fs");
+const crypto = require("crypto");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..", "..");
@@ -9,7 +10,8 @@ const CLIENT_API_URL =
   process.env.WCL_CLIENT_API_URL ||
   (API_URL.endsWith("/user") ? API_URL.slice(0, -5) + "/client" : "https://www.warcraftlogs.com/api/v2/client");
 const OAUTH_URL = process.env.WCL_OAUTH_URL || "https://www.warcraftlogs.com/oauth/token";
-const REQUEST_GAP_MS = Number(process.env.WCL_REQUEST_GAP_MS || 300);
+const REQUEST_GAP_MS = Math.max(0, Number(process.env.WCL_REQUEST_GAP_MS || 300));
+const REQUEST_CONCURRENCY = Math.max(1, Math.min(8, Number(process.env.WCL_REQUEST_CONCURRENCY || 3)));
 const HYJAL_ENCOUNTER_MIN = 3337;
 const HYJAL_ENCOUNTER_MAX = 3349;
 
@@ -93,18 +95,39 @@ function parseReportInput(input) {
   };
 }
 
-let queue = Promise.resolve();
+const pacedQueue = [];
+let pacedActive = 0;
 let lastRequestAt = 0;
+let paceTimer = null;
+
+function drainPaced() {
+  if (paceTimer || !pacedQueue.length || pacedActive >= REQUEST_CONCURRENCY) return;
+  const wait = REQUEST_GAP_MS - (Date.now() - lastRequestAt);
+  if (wait > 0) {
+    paceTimer = setTimeout(() => {
+      paceTimer = null;
+      drainPaced();
+    }, wait);
+    return;
+  }
+  const item = pacedQueue.shift();
+  pacedActive++;
+  lastRequestAt = Date.now();
+  Promise.resolve()
+    .then(item.task)
+    .then(item.resolve, item.reject)
+    .finally(() => {
+      pacedActive--;
+      drainPaced();
+    });
+  if (pacedQueue.length) drainPaced();
+}
 
 function paced(task) {
-  const run = queue.then(async () => {
-    const wait = REQUEST_GAP_MS - (Date.now() - lastRequestAt);
-    if (wait > 0) await sleep(wait);
-    lastRequestAt = Date.now();
-    return task();
+  return new Promise((resolve, reject) => {
+    pacedQueue.push({ task, resolve, reject });
+    drainPaced();
   });
-  queue = run.catch(() => {});
-  return run;
 }
 
 const credState = new Map();
@@ -177,22 +200,28 @@ async function getRateLimitInfo() {
   if (rateLimitInfoCache && Date.now() - rateLimitInfoCache.at < 30000) return rateLimitInfoCache.info;
   const query =
     "{rateLimitData{limitPerHour pointsSpentThisHour pointsResetIn databaseLimitPerHour databasePointsSpentThisHour userHasRemainingPoints userPointsResetIn}}";
-  for (const cred of getCredentials().slice(0, 2)) {
+  const now = Date.now();
+  const creds = getCredentials()
+    .filter((c) => (credState.get(c.key)?.blockedUntil || 0) <= now)
+    .slice(0, 2);
+  for (const cred of creds) {
     try {
       const token = await accessTokenFor(cred);
       const state = stateFor(cred);
       const endpoint = state.endpoint || cred.endpoint;
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          authorization: "Bearer " + token,
-          "content-type": "application/json",
-          accept: "application/json",
-          "user-agent": "hyjal-hunter-report/1.0",
-        },
-        body: JSON.stringify({ query }),
-        signal: AbortSignal.timeout(10000),
-      });
+      const res = await paced(() =>
+        fetch(endpoint, {
+          method: "POST",
+          headers: {
+            authorization: "Bearer " + token,
+            "content-type": "application/json",
+            accept: "application/json",
+            "user-agent": "hyjal-hunter-report/1.0",
+          },
+          body: JSON.stringify({ query }),
+          signal: AbortSignal.timeout(10000),
+        })
+      );
       if (!res.ok) continue;
       const json = await res.json();
       const info = json && json.data && json.data.rateLimitData;
@@ -347,7 +376,7 @@ function readJson(file) {
 
 function writeJsonAtomic(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  const tmp = `${file}.${process.pid}.${Date.now()}.tmp`;
+  const tmp = `${file}.${process.pid}.${Date.now()}.${crypto.randomBytes(4).toString("hex")}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(value));
   fs.renameSync(tmp, file);
 }
@@ -367,27 +396,38 @@ const META_QUERY = `query($code: String) {
   }
 }`;
 
+const metaInflight = new Map();
 async function fetchReportMeta(code, opts = {}) {
   code = safeCode(code);
   const file = path.join(cacheDir(code), "meta.json");
   if (!opts.fresh) {
     const cached = readJson(file);
     if (cached && cached.code === code && cached.fights && cached.masterData) return cached;
+    if (metaInflight.has(code)) return metaInflight.get(code);
   }
-  const data = await gql(META_QUERY, { code });
-  const report = data && data.reportData && data.reportData.report;
-  if (!report) throw new Error("WCL-отчёт не найден или закрыт");
-  const meta = {
-    code,
-    title: report.title || null,
-    startTime: report.startTime,
-    endTime: report.endTime,
-    fights: report.fights || [],
-    masterData: report.masterData || { abilities: [], actors: [] },
-    fetchedAt: new Date().toISOString(),
-  };
-  writeJsonAtomic(file, meta);
-  return meta;
+  const task = (async () => {
+    const data = await gql(META_QUERY, { code });
+    const report = data && data.reportData && data.reportData.report;
+    if (!report) throw new Error("WCL-отчёт не найден или закрыт");
+    const meta = {
+      code,
+      title: report.title || null,
+      startTime: report.startTime,
+      endTime: report.endTime,
+      fights: report.fights || [],
+      masterData: report.masterData || { abilities: [], actors: [] },
+      fetchedAt: new Date().toISOString(),
+    };
+    writeJsonAtomic(file, meta);
+    return meta;
+  })();
+  if (opts.fresh) return task;
+  metaInflight.set(code, task);
+  try {
+    return await task;
+  } finally {
+    metaInflight.delete(code);
+  }
 }
 
 const EVENTS_QUERY = `query($code: String, $fightIDs: [Int], $start: Float, $end: Float) {
@@ -401,6 +441,7 @@ const EVENTS_QUERY = `query($code: String, $fightIDs: [Int], $start: Float, $end
   }
 }`;
 
+const eventsInflight = new Map();
 async function fetchFightEvents(code, fight, opts = {}) {
   code = safeCode(code);
   const file = path.join(cacheDir(code), `f${fight.id}.json`);
@@ -408,27 +449,37 @@ async function fetchFightEvents(code, fight, opts = {}) {
     const cached = readJson(file);
     if (cached && cached.fight && Array.isArray(cached.events)) return cached;
   }
-  let all = [];
-  let next = null;
-  let pages = 0;
-  do {
-    const data = await gql(EVENTS_QUERY, {
-      code,
-      fightIDs: [fight.id],
-      start: next || fight.startTime,
-      end: fight.endTime,
-    });
-    const report = data && data.reportData && data.reportData.report;
-    if (!report || !report.events) throw new Error("WCL не вернул события боя " + fight.id);
-    const ev = report.events;
-    all = all.concat(ev.data || []);
-    next = ev.nextPageTimestamp;
-    pages++;
-    if (next) await sleep(250);
-  } while (next);
-  const out = { fight, events: all, pages, fetchedAt: new Date().toISOString() };
-  writeJsonAtomic(file, out);
-  return out;
+  const flightKey = `${code}:${fight.id}`;
+  if (!opts.fresh && eventsInflight.has(flightKey)) return eventsInflight.get(flightKey);
+  const task = (async () => {
+    let all = [];
+    let next = null;
+    let pages = 0;
+    do {
+      const data = await gql(EVENTS_QUERY, {
+        code,
+        fightIDs: [fight.id],
+        start: next || fight.startTime,
+        end: fight.endTime,
+      });
+      const report = data && data.reportData && data.reportData.report;
+      if (!report || !report.events) throw new Error("WCL не вернул события боя " + fight.id);
+      const ev = report.events;
+      all = all.concat(ev.data || []);
+      next = ev.nextPageTimestamp;
+      pages++;
+    } while (next);
+    const out = { fight, events: all, pages, fetchedAt: new Date().toISOString() };
+    writeJsonAtomic(file, out);
+    return out;
+  })();
+  if (opts.fresh) return task;
+  eventsInflight.set(flightKey, task);
+  try {
+    return await task;
+  } finally {
+    eventsInflight.delete(flightKey);
+  }
 }
 
 function isHyjalEncounter(encounterID) {

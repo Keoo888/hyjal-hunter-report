@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Hyjal Hunter Report">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#182233"/>
+      <stop offset="1" stop-color="#0b0f16"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd66b"/>
+      <stop offset="1" stop-color="#d59a24"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7aa2ff"/>
+      <stop offset="1" stop-color="#3e63dd"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="2" y="2" width="124" height="124" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.1"/>
+  <circle cx="64" cy="64" r="45" fill="none" stroke="url(#gold)" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M36 92 C36 54 54 36 92 36" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M36 92 L92 36" fill="none" stroke="#e8edf3" stroke-opacity="0.35" stroke-width="1.6"/>
+  <path d="M29 99 L98 30" fill="none" stroke="url(#blue)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M98 30 L86 33.5 L94.5 42 Z" fill="url(#blue)"/>
+  <path d="M36 92 L42.5 82.5 L45.5 90.5 Z" fill="url(#gold)"/>
+  <circle cx="64" cy="64" r="4" fill="url(#gold)"/>
+</svg>

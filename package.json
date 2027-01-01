@@ -4,7 +4,8 @@
   "private": true,
   "description": "Hyjal Summit hunter report backend for Warcraft Logs",
   "scripts": {
-    "start": "node backend/bootstrap-sim.js && node backend/server.js"
+    "start": "node backend/bootstrap-sim.js && node backend/server.js",
+    "test": "node --test backend/test/backend.test.js"
   },
   "engines": {
     "node": ">=20"

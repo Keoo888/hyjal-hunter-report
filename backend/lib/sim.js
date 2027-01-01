@@ -211,7 +211,7 @@ function makeSiml({ template, gear, buildKey, targets = 1, duration = 180, varia
     s = withSim(s, iterations);
   }
   if (gear) s = s.replace(/gear:\n[\s\S]*?\nitem_swap:/, gearBlock(gear) + "\nitem_swap:");
-  const wantLone = variant === "lone_wolf" || variant === "lone" || ((variant === "base" || variant === "no_pet" || variant === "no_hawk" || variant === "no_pet_no_hawk") && buildKey === "lone");
+  const wantLone = variant === "lone_wolf" || variant === "lone" || (buildKey === "lone" && variant !== "ff");
   if (wantLone) s = loneWolf(s);
   if (variant === "no_pet" || variant === "no_pet_no_hawk") s = noPet(s);
   if (variant === "no_hawk" || variant === "no_pet_no_hawk") s = noHawk(s);

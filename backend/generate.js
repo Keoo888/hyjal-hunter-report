@@ -10,6 +10,7 @@ const {
 } = require("./lib/wcl");
 const { analyzeReport } = require("./lib/analyze");
 const { enrichReport } = require("./lib/enrich");
+const { mapLimit } = require("./lib/async");
 const { renderReport } = require("./lib/report");
 
 function arg(name) {
@@ -203,12 +204,11 @@ async function main() {
   const hunter = resolved.player;
   const { kills, wipes } = listHyjalFights(meta, hunter.id);
   if (!kills.length) throw new Error(`В отчёте ${input.code} нет киллов Hyjal Summit с участием ${hunter.name}. Нужен лог, где этот охотник был на киллах Hyjal Summit`);
-  const fightData = [];
-  for (let i = 0; i < kills.length; i++) {
-    const f = kills[i];
+  const fetchConcurrency = Math.max(1, Number(process.env.WCL_FETCH_CONCURRENCY || 3));
+  const fightData = await mapLimit(kills, fetchConcurrency, async (f, i) => {
     console.error(`[${i + 1}/${kills.length}] ${f.name}`);
-    fightData.push(await fetchFightEvents(input.code, f));
-  }
+    return fetchFightEvents(input.code, f);
+  });
   const data = analyzeReport({
     meta,
     fightData,

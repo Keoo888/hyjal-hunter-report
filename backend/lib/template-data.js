@@ -93,10 +93,16 @@ function fmtDurRu(sec) {
   return m ? `${m} мин ${r} с` : `${r} с`;
 }
 
+function prepotFromPlan(plan) {
+  const s = String(plan || "");
+  const slay = s.match(/Potion of (?:Demon|Beast) Slaying[^;.]*/);
+  if (slay) return slay[0].trim();
+  const frenzy = s.match(/Major Frenzy Potion[^;.]*/);
+  return frenzy ? frenzy[0].trim() : "";
+}
+
 function bossNote(f, out) {
   const parts = [];
-  if (f.deaths) parts.push(`смерть ${f.deathTime} с (не ошибка ротации)`);
-  if (f.feigns && f.feigns.length) parts.push(`Feign Death ${f.feigns.join(", ")} с`);
   const twoPlus = f.targetTime.two + f.targetTime.many;
   if (twoPlus > 3 && f.msOn2plus === 0) parts.push("0 Multi-Shot при 2+ целях");
   if (f.hm.pctAny < 90) parts.push(`HM ${f.hm.pctAny}%`);
@@ -106,7 +112,7 @@ function bossNote(f, out) {
     if (f.hawk.casts === 0 && f.dur > 45) parts.push("Hawk не призывался");
     else if (f.hawk.inactive > f.dur * 0.3) parts.push(`Hawk не активен ${Math.round(f.hawk.inactive)} с`);
   }
-  return parts.length ? parts.join("; ") : "-";
+  return parts.length ? parts.join("; ") : "без замечаний";
 }
 
 function buildTemplateData(out) {
@@ -123,6 +129,7 @@ function buildTemplateData(out) {
     const simRef = f.group === "st" ? "st" : f.group === "two" ? "2t" : "4t";
     const fSim = simBase[f.group];
     const fPct = fSim ? simPct(f.group, f.dps) : null;
+    const bn = BOSS_NOTES[short] || {};
     return {
       id: f.id,
       short,
@@ -139,6 +146,8 @@ function buildTemplateData(out) {
       pct: fPct,
       grade: gradeFromPct(fPct),
       note: bossNote(f, out),
+      prepot: prepotFromPlan(bn.plan || ""),
+      trinkets: bn.trinkets || "",
       deathEnd: f.deathEnd,
       phases: f.phases || [[0, f.dur, 1]],
       markers: f.markers || [],
@@ -274,7 +283,7 @@ function buildTemplateData(out) {
     st: { grade: gradeFromPct(groups.st.pct), dps: groups.st.dps, pct: groups.st.pct, label: "Одна цель" },
     two: { grade: gradeFromPct(groups.two.pct), dps: groups.two.dps, pct: groups.two.pct, label: "Две цели" },
     many: { grade: gradeFromPct(groups.many.pct), dps: groups.many.dps, pct: groups.many.pct, label: "3–5 целей" },
-    cd: { grade: gradeFromPct(out.summary.cdPct), pct: out.summary.cdPct, label: "Кулдауны и опенер" },
+    cd: { grade: gradeFromPct(out.summary.cdPct), pct: out.summary.cdPct, label: "Кулдауны" },
   };
   const overallPct = simBase.st && m.dps ? +((m.dps / simBase.st.dps) * 100).toFixed(1) : null;
   const topSug = out.suggestions[0];
@@ -308,6 +317,7 @@ function buildTemplateData(out) {
       build: n.build || (f.build && f.build !== "не определён" ? f.build : "-"),
       plan: n.plan || "-",
       trinkets: n.trinkets || "",
+      skip: (out.prep && out.prep.skipByShort && out.prep.skipByShort[f.short]) || "",
     };
   });
 
@@ -332,26 +342,22 @@ function buildTemplateData(out) {
   const simIter = out.simMeta && out.simMeta.iterations ? out.simMeta.iterations : null;
   const topCount = hasTop ? (out.topCompare.bosses || []).filter((b) => (b.top || []).length).length : 0;
   const extraNotes = {
-    overviewNote: hasSim
-      ? `Сим wowsimcli${simIter ? ` (${simIter} итераций)` : ""} на твоём гире и APL; факты WCL — касты, урон, дебаффы и смерти. Где сима нет — «-».`
-      : "Сим не считается: в отчёте только факты WCL. DPS по боссам и группы целей — по событиям лога; на месте сима и оценок стоит «-».",
-    bossesIntro: `Средний DPS ${m.dps} за ${fmtDurRu(m.dur)} боя. ${deathsText}${feignText ? " " + feignText : ""}`,
-    bossesNote: hasSim
-      ? `DPS — средний за бой (игрок + питомцы) по WCL. Оценка — по DPS против сима wowsimcli${simIter ? ` (${simIter} итераций)` : ""} на твоём гире. Смерти не считаются ошибкой ротации — это недолеченный урон (ошибка хила). Клик по строке открывает таймлайн.`
-      : "DPS — средний за бой (игрок + питомцы) по WCL. Оценка: - (персональный сим не считается). Смерти не считаются ошибкой ротации — это недолеченный урон (ошибка хила). Клик по строке открывает таймлайн.",
+    overviewNote: "Длина полосы — средний DPS за бой (игрок + питомцы), цвет — число целей. Клик по строке открывает таймлайн.",
+    bossesIntro: `Средний DPS ${m.dps} за ${fmtDurRu(m.dur)} боя. Клик по строке открывает таймлайн.`,
+    bossesNote: hasSim ? "Оценка — по DPS против сима на твоём гире." : "Оценка: - (сим не считается).",
     deathsNote: `<strong style="color:var(--gold)">Смерти и механики.</strong> ${deathsText}${feignText ? " " + feignText : ""}${out.meta.wipes ? ` Вайпов в логе: ${out.meta.wipes}.` : ""}`,
     topIntro: hasTop
-      ? `${m.player} — по своему логу; сравнение с топ-3 WCL (Hunter / Marksmanship) по каждому боссу: DPS, касты и CPM.`
+      ? `${m.player} — по своему логу; сравнение с топ-3 WCL (Hunter / Marksmanship) по каждому боссу: DPS, касты и каст/мин.`
       : `${m.player} — по своему логу; сравнение с топами WCL: - (данных пока нет).`,
     topCaveat: hasTop
-      ? (out.topCompare.method && out.topCompare.method.dpsNote) || "DPS топов — рейтинг WCL; касты и CPM — по событиям."
+      ? (out.topCompare.method && out.topCompare.method.dpsNote) || "DPS топов — рейтинг WCL; касты и каст/мин — по событиям."
       : "Сравнение с топами WCL: -.",
     timelineNote1: hasSim
-      ? "Таймлайн показывает твои касты, фазы целей, смерти и Feign Death, ошибки и призраки APL — по эталону wowsimcli на твоём гире. Клик по пустому месту ставит курсор, кнопка «Играть» двигает его по бою, масштаб 1×/1.5×/2× приближает таймлайн."
-      : "Ошибки и призраки APL: - (персональный сим не считается). Таймлайн показывает твои касты, фазы целей, смерти и Feign Death; клик по пустому месту ставит курсор, кнопка «Играть» двигает его по бою, масштаб 1×/1.5×/2× приближает таймлайн.",
+      ? "Касты, фазы целей, смерти и ошибки — по логу; «Играть» двигает курсор, масштаб 1×/1.5×/2× приближает."
+      : "Касты, фазы целей, смерти и Feign Death — по логу; «Играть» двигает курсор, масштаб приближает.",
     timelineNote2: hasSim
-      ? "Дорожка «Сим APL» — эталон wowsimcli на твоём гире и APL; ошибки — где факт расходится с эталоном; точка Auto Shot — тонкая вертикальная черта; кулдауны и фазы целей — по факту WCL."
-      : "Дорожка «Сим APL»: - (нужен персональный сим). Точка Auto Shot — тонкая вертикальная черта; кулдауны и фазы целей — по факту WCL.",
+      ? "Дорожка сима — эталон APL на твоём гире; призраки — как надо было."
+      : "Дорожка сима: - (нужен персональный сим).",
     effNote: hasSim
       ? "Ожидаемое число кастов, CPM и статус — сим wowsimcli на твоём гире; факт — касты WCL. «Нажал больше, чем надо» — кастов больше 110% от сима."
       : "Ожидаемое число кастов, сим и статус: - (персональный сим не считается). Касты и CPM — факт WCL. Статус «нажал больше, чем надо» и сравнение с симом появятся, когда будет слой сима.",
@@ -367,10 +373,13 @@ function buildTemplateData(out) {
     planIntro: out.suggestions.filter((s) => s.severity === "major").length
       ? `${out.suggestions.filter((s) => s.severity === "major").length} главных действий; остальное — в раскрывающихся блоках ниже.`
       : "Явных провалов по чеклисту нет; детали — в раскрывающихся блоках ниже.",
-    planBossNotesSummary: `Заметки по боссам: моды, Track, билд и обязательные тринкеты (${m.kills})`,
+    planBossNotesSummary: `Заметки по боссам: моды, Track, билд, обязательные тринкеты и что можно скипнуть (${m.kills})`,
     planBossNotesCallout: `<strong>Типы боссов и тринкеты:</strong> моды и Track — по типу босса Hyjal Summit; обязательный тринкет отмечен у нежити: Seal of the Dawn (Gharalis, Kathris).`,
-    planBossNotesIntro: `${m.kills} боссов Hyjal Summit; длительности — фактические киллы по WCL; моды, Track, билд и тринкеты — в таблице.`,
-    planBossNotesNote: "Длительность — фактическая по WCL; моды и Track — по типу босса; билд — рекомендация по симу и выбору топов WCL.",
+    planBossNotesIntro: `${m.kills} боссов Hyjal Summit; длительности — фактические киллы по WCL; моды, Track, билд, тринкеты и что можно скипнуть — в таблице.`,
+    planBossNotesNote: "Длительность — фактическая по WCL; моды и Track — по типу босса; билд — рекомендация по симу и выбору топов WCL. «Можно скипнуть» — механики, которые не обязательно выносить/выходить, если это не создаёт проблем рейду; цифры урона ориентировочные.",
+    auditIntro: "Все проверки в одном месте: ротация и касты, кулдауны, цели/AoE, подготовка и химия, смерти, рейд-баффы и Wisdom. Ошибки охотника — то, что зависит от тебя; внешние факторы показаны для полной картины и не считаются ошибкой ротации. Предкаст Sniper Shot до пула WCL не показывает, поэтому опенер не оценивается.",
+    prepIntro: "Что было на пуле, что нажато за рейд и что осталось неиспользованным. Без цен — только количество.",
+    prepNote: "Руна обязательна только там, где кончилась мана и были мили-касты; снятые смертью баффы не считаются ошибкой. Цены не считаются.",
     limitations: `Автоматический отчёт по событиям WCL${hasSim ? " и wowsimcli" : ""}${hasTop ? `; топы WCL — по ${topCount} боссам` : "; топы WCL: -"}. ${hasSim ? "Персональный сим считается локально на гире и APL из лога." : "Персональный сим не считается."} Разбивка целей по времени приблизительная (окно ±3 с по активности урона рейда). Вайпов в логе: ${m.wipes}; в разбор ротации они не входят.`,
     files: "-",
     footer: `${m.player} · Hyjal Summit · WCL ${m.report} · backend ${m.version}${hasSim ? " + wowsimcli" : ""} · отчёт от ${fmtDateRu(m.generatedAt)}.`,
@@ -433,6 +442,8 @@ function buildTemplateData(out) {
     buildTopSims: out.buildTopSims || null,
     bossNotes,
     extraNotes,
+    prep: out.prep || null,
+    audit: out.audit || null,
     summary: out.summary,
   };
 }

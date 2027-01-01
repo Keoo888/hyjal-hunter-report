@@ -113,7 +113,7 @@
   <div class="wrap">
     <div class="brand"><i></i> Hyjal Hunter Report · backend</div>
     <h1>Разбор ротации охотника по ссылке WCL</h1>
-    <p class="lead">Вставь ссылку на отчёт Warcraft Logs с Hyjal Summit. Backend найдёт охотника, скачает бои, посчитает DPS, касты, кулдауны, Hunter's Mark, Seal of Wisdom и соберёт отчёт в том же формате, что и основной; где данных пока нет (сим, топы WCL, билд) — «-».</p>
+    <p class="lead">Вставь ссылку на отчёт Warcraft Logs с Hyjal Summit. Backend найдёт охотника, скачает бои, посчитает DPS, касты, кулдауны, Hunter's Mark, Seal of Wisdom, подготовку и аудит, соберёт сравнение с топами WCL, билд и сим wowsimcli — и отдаст готовый интерактивный отчёт.</p>
 
     <div class="card">
       <form id="form">
@@ -126,7 +126,7 @@
           </div>
           <button class="primary" type="submit" id="submit">Собрать отчёт</button>
         </div>
-        <div class="hint">Нужен только отчёт Hyjal Summit с киллами. Если в отчёте несколько охотников, backend попросит выбрать.</div>
+        <div class="hint">Нужен только отчёт Hyjal Summit с киллами. Если в отчёте несколько охотников, backend попросит выбрать. Уже скачанные бои, топы и симы кэшируются, поэтому повторные отчёты собираются быстрее.</div>
       </form>
       <div id="error" class="error" style="display:none"></div>
 

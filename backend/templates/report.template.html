@@ -12,52 +12,65 @@
 :root {
   color-scheme: light dark;
 
-  --bg: var(--capy-bg, light-dark(#ffffff, #09090a));
-  --panel: var(--capy-panel, light-dark(#f6f6f8, #121213));
-  --card: var(--capy-card, light-dark(#ffffff, #18181a));
-  --card-hover: var(--capy-card-hover, light-dark(#f4f4f6, #1f1f20));
-  --popover: var(--capy-popover, light-dark(#ffffff, #222223));
-  --secondary: var(--capy-secondary, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08)));
-  --section: var(--capy-section, light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.04)));
-  --popover-hover: light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.065));
+  /* Radix Slate/Indigo dark palette: surfaces, text and statuses with WCAG-safe contrast */
+  --bg: var(--capy-bg, light-dark(#f6f8fb, #0f1117));
+  --panel: var(--capy-panel, light-dark(#eef2f7, #141821));
+  --card: var(--capy-card, light-dark(#ffffff, #181c27));
+  --card-hover: var(--capy-card-hover, light-dark(#f1f4f9, #202635));
+  --popover: var(--capy-popover, light-dark(#ffffff, #1f2430));
+  --secondary: var(--capy-secondary, light-dark(#e9eef5, #242a38));
+  --section: var(--capy-section, light-dark(#f1f4f9, #1d2230));
+  --popover-hover: light-dark(#edf1f7, #262d3d);
   --input: var(--capy-input, var(--card));
-  --button: var(--capy-button, light-dark(#ffffff, rgba(255, 255, 255, 0.07)));
-  --button-hover: var(--capy-button-hover, light-dark(#f4f4f6, rgba(255, 255, 255, 0.1)));
-  --fill-strong: light-dark(#e1e1e3, #353537);
-  --overlay: light-dark(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65));
+  --button: var(--capy-button, light-dark(#ffffff, #242a38));
+  --button-hover: var(--capy-button-hover, light-dark(#eef2f7, #2d3547));
+  --fill-strong: light-dark(#d7dee8, #3a4255);
+  --overlay: light-dark(rgba(15, 23, 42, 0.45), rgba(2, 6, 16, 0.72));
 
-  --text: var(--capy-text, light-dark(#18181b, #ebebec));
-  --muted-1: var(--capy-muted-foreground-1, light-dark(#626268, #a3a3a6));
-  --muted-2: var(--capy-muted-foreground-2, light-dark(#76767c, #8e8e93));
-  --muted-3: var(--capy-muted-foreground-3, light-dark(#a4a4a8, #5d5d60));
-  --icon-muted: var(--capy-icon-muted, light-dark(#8d8d91, #5f5f62));
+  --text: var(--capy-text, light-dark(#10141c, #f1f4f9));
+  --muted-1: var(--capy-muted-foreground-1, light-dark(#465064, #c2c9d6));
+  --muted-2: var(--capy-muted-foreground-2, light-dark(#5f6b80, #9aa4b5));
+  --muted-3: var(--capy-muted-foreground-3, light-dark(#8c97aa, #7c8799));
+  --icon-muted: var(--capy-icon-muted, light-dark(#6b768a, #8b96a8));
 
-  --border-1: var(--capy-border-1, light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.09)));
-  --border-2: var(--capy-border-2, light-dark(rgba(0, 0, 0, 0.13), rgba(255, 255, 255, 0.14)));
-  --border-3: var(--capy-border-3, light-dark(rgba(0, 0, 0, 0.19), rgba(255, 255, 255, 0.2)));
+  --border-1: var(--capy-border-1, light-dark(#dbe2ec, #2a3142));
+  --border-2: var(--capy-border-2, light-dark(#c5cfdd, #3b455a));
+  --border-3: var(--capy-border-3, light-dark(#aab7c9, #4e5a72));
 
-  --primary: var(--capy-primary, light-dark(#3b5de8, #456af6));
-  --primary-ink: var(--capy-primary-ink, light-dark(#3550d6, #7699fb));
+  --primary: var(--capy-primary, light-dark(#4f46e5, #3e63dd));
+  --primary-ink: var(--capy-primary-ink, light-dark(#4338ca, #9eb1ff));
   --primary-text: var(--capy-primary-text, #ffffff);
-  --primary-soft: color-mix(in srgb, var(--primary) 10%, transparent);
+  --primary-soft: color-mix(in srgb, var(--primary) 16%, transparent);
   --ring: var(--primary);
-  --destructive: var(--capy-destructive, light-dark(#c7332f, #e5534b));
-  --success: var(--capy-success, light-dark(#1f9d3a, #3fb950));
-  --warning: var(--capy-warning-fg, light-dark(#946900, #e8c547));
+  --destructive: var(--capy-destructive, light-dark(#c81e1e, #ff9592));
+  --success: var(--capy-success, light-dark(#15803d, #3dd68c));
+  --warning: var(--capy-warning-fg, light-dark(#a16207, #ffca16));
   --warning-fg: var(--warning);
   --destructive-soft: color-mix(in srgb, var(--destructive) 18%, transparent);
-  --info: var(--capy-info, light-dark(#0b7fe0, #4aa3f5));
+  --info: var(--capy-info, light-dark(#1d4ed8, #7cb7ff));
+
+  --ok-bg: light-dark(#dcfce7, #12281f);
+  --ok-border: light-dark(#86efac, #28684a);
+  --ok-text: light-dark(#166534, #6ee7a8);
+  --warn-bg: light-dark(#fef3c7, #2d1f08);
+  --warn-border: light-dark(#fcd34d, #714f19);
+  --warn-text: light-dark(#92400e, #ffd24a);
+  --bad-bg: light-dark(#fee2e2, #35131a);
+  --bad-border: light-dark(#fca5a5, #8c333a);
+  --bad-text: light-dark(#991b1b, #ffa198);
+  --neutral-bg: light-dark(#eef2f7, #1e2330);
+  --neutral-border: light-dark(#cfd6e2, #3a4254);
 
   --chart-1: var(--capy-chart-1, var(--primary));
-  --chart-2: var(--capy-chart-2, light-dark(#c9c9cf, #5a5a64));
+  --chart-2: var(--capy-chart-2, light-dark(#9aa4b5, #6f7c92));
   --chart-grid: var(--border-1);
 
-  --sh-plate: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3));
+  --sh-plate: 0 1px 2px light-dark(rgba(15, 23, 42, 0.06), rgba(0, 0, 0, 0.35));
   --sh-card:
-    0 0 0 0.5px light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.07)),
-    0 1px 2px light-dark(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.3));
+    0 0 0 0.5px light-dark(rgba(15, 23, 42, 0.08), rgba(255, 255, 255, 0.06)),
+    0 1px 3px light-dark(rgba(15, 23, 42, 0.06), rgba(0, 0, 0, 0.35));
   --sh-overlay:
-    0 0 0 0.5px var(--border-2), 0 8px 24px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.5));
+    0 0 0 0.5px var(--border-2), 0 8px 24px light-dark(rgba(15, 23, 42, 0.12), rgba(0, 0, 0, 0.55));
 
   --radius-sm: 4px;
   --radius: 6px;
@@ -1044,6 +1057,7 @@ sup a {
       max-width: 1240px;
       margin: 0 auto;
       padding: 22px 32px 72px;
+      zoom: 1.1;
     }
     .topbar {
       display: flex;
@@ -1361,12 +1375,12 @@ sup a {
     }
     .panel-head h2, .panel-head h3 {
       margin: 0;
-      font-size: 18px;
+      font-size: 20px;
       letter-spacing: -0.015em;
       line-height: 1.25;
     }
     .panel-head .sub {
-      font-size: 12.5px;
+      font-size: 14px;
       color: var(--muted-2);
     }
     .sec-intro {
@@ -1755,13 +1769,40 @@ sup a {
     .sw-un { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--destructive) 60%, transparent) 0 2px, transparent 2px 5px); border: 1px solid color-mix(in srgb, var(--destructive) 45%, transparent); }
     .sw-ref { background: color-mix(in srgb, var(--primary) 12%, transparent); border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent); }
     .tl-note {
-      font-size: 12px;
-      color: var(--muted-2);
+      font-size: 14px;
+      color: var(--muted-1);
       line-height: 1.5;
       margin-top: 8px;
     }
+    #overview-chart-note { font-size: 15px; color: var(--muted-1); }
     .chart-box {
       overflow-x: auto;
+    }
+    .ov-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 6px 0 10px; font-size: 15px; color: var(--text); }
+    .ov-legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .ov-legend-hint { margin-left: auto; font-size: 13.5px; color: var(--muted-1); }
+    .ov-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+    .ov-dot.st, .ov-fill.st { background: #3dd68c; }
+    .ov-dot.two, .ov-fill.two { background: #ffca16; }
+    .ov-dot.many, .ov-fill.many { background: #7aa2ff; }
+    .ov-list { display: flex; flex-direction: column; }
+    .ov-row { display: grid; grid-template-columns: 32px minmax(180px, 260px) minmax(100px, 1fr) 96px; align-items: center; gap: 12px; padding: 9px 10px; border: 0; border-top: 1px solid var(--border-1); background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; border-radius: 8px; }
+    .ov-row:first-child { border-top: 0; }
+    .ov-row:hover { background: var(--card-hover); }
+    .ov-row .boss-ic { width: 28px; height: 28px; margin-top: 0; }
+    .ov-row .boss-ic .icon { width: 100%; height: 100%; border-radius: 5px; margin-top: 0; }
+    .ov-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .ov-name { font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+    .ov-sub { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--muted-1); }
+    .ov-sub .ov-dot { width: 8px; height: 8px; }
+    .ov-track { height: 16px; border-radius: 999px; background: var(--secondary); border: 1px solid var(--border-1); overflow: hidden; }
+    .ov-fill { display: block; height: 100%; border-radius: 999px; }
+    .ov-val { text-align: right; font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .ov-val small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted-1); letter-spacing: .03em; }
+    @media (max-width: 760px) {
+      .ov-row { grid-template-columns: 30px minmax(0, 1fr) 86px; gap: 8px 10px; }
+      .ov-track { grid-column: 2 / -1; grid-row: 2; }
+      .ov-legend-hint { margin-left: 0; }
     }
     .seq-grid {
       display: grid;
@@ -2232,11 +2273,49 @@ sup a {
       margin: 10px 0 14px;
     }
     .top-summary .sim-card .v { font-size: 22px; }
-    .top-boss-table tr.active {
-      background: color-mix(in srgb, var(--primary) 12%, transparent);
+    .top-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 100%;
+      padding: 7px 12px;
+      border: 0;
+      border-top: 1px solid var(--border-1);
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 8px;
     }
-    .top-boss-table tr.active td:first-child {
-      box-shadow: inset 2px 0 0 var(--primary);
+    .top-row:first-child { border-top: 0; }
+    .top-row:hover { background: var(--card-hover); }
+    .top-row.active { background: color-mix(in srgb, var(--primary) 12%, transparent); box-shadow: inset 2px 0 0 var(--primary); }
+    .top-row-head { display: flex; align-items: center; gap: 12px; }
+    .top-row-head .boss-ic { width: 34px; height: 34px; margin-top: 0; }
+    .top-row-head .boss-ic .icon { width: 100%; height: 100%; border-radius: 6px; margin-top: 0; }
+    .top-row-title { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+    .top-row-title .ov-name { font-size: 15px; font-weight: 600; line-height: 1.25; }
+    .top-row-title .ov-sub { font-size: 12.5px; line-height: 1.25; color: var(--muted-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-row-head .top-pct { font-size: 14px; white-space: nowrap; }
+    .top-bars { display: flex; flex-direction: column; gap: 3px; padding-left: 46px; }
+    .top-bar-line { display: grid; grid-template-columns: 46px minmax(0, 1fr) 118px; align-items: center; gap: 10px; line-height: 1; }
+    .top-bar-label { font-size: 12px; line-height: 1.1; color: var(--muted-1); font-weight: 550; }
+    .top-bar-line.you .top-bar-label { color: var(--primary); }
+    .top-bar-val { text-align: right; font-size: 13px; line-height: 1.15; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .top-bar-val small { font-size: 11px; font-weight: 500; color: var(--muted-1); }
+    .top-bar-line .ov-track { height: 8px; }
+    .top-bar-line .ov-fill.you { background: var(--primary); }
+    .top-bar-line .ov-fill.top { background: var(--gold); }
+    .top-bar-line .ov-fill.sim { background: color-mix(in srgb, var(--success) 55%, transparent); }
+    .top-bar-line.sim .top-bar-label { color: var(--success); }
+    .ov-dot.you { background: var(--primary); }
+    .ov-dot.top { background: var(--gold); }
+    .ov-dot.sim { background: color-mix(in srgb, var(--success) 55%, transparent); }
+    @media (max-width: 760px) {
+      .top-bars { padding-left: 0; }
+      .top-bar-line { grid-template-columns: 42px minmax(0, 1fr) 104px; gap: 8px; }
+      .top-bar-val { font-size: 12.5px; }
     }
     .top-name { font-weight: 600; white-space: nowrap; }
     .top-name small {
@@ -2519,6 +2598,8 @@ sup a {
     .build-gear-table .egor-item small { color: var(--muted-2); font-weight: 400; }
     .build-boss-table td { font-size: 12.5px; }
     .build-boss-table .rec { color: var(--muted-1); font-size: 12px; line-height: 1.45; }
+    .build-boss-table .boss-ic, .build-top-table .boss-ic, #top-detail .panel-head h2 .boss-ic { width: 34px; height: 34px; }
+    .build-boss-table .boss-ic .icon, .build-top-table .boss-ic .icon, #top-detail .panel-head h2 .boss-ic .icon { width: 100%; height: 100%; border-radius: 6px; }
     .build-details {
       margin-top: 12px;
       border: 1px solid var(--border-1);
@@ -2551,15 +2632,96 @@ sup a {
     #panel-plan .sec-intro { font-size: 15px; line-height: 1.55; }
     #panel-plan .build-callout { font-size: 15px; line-height: 1.6; }
     #panel-plan .build-note { font-size: 13.5px; }
+    .prep-legend { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 4px; }
+    .prep-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0 16px; }
+    .prep-card { border: 1px solid var(--border-1); border-radius: 12px; background: var(--section); padding: 14px 16px; }
+    .prep-card .k { font-size: 12.5px; color: var(--muted-1); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+    .prep-card .v { font-size: 21px; font-weight: 650; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .prep-card .d { font-size: 14.5px; color: var(--text); margin-top: 4px; line-height: 1.5; }
+    .prep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .prep-box { border: 1px solid var(--border-1); border-radius: 12px; background: var(--section); padding: 14px 16px; }
+    .prep-box h3 { margin: 0 0 9px; font-size: 16px; }
+    .prep-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .prep-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--neutral-border); background: var(--neutral-bg); color: var(--text); font-size: 13.5px; line-height: 1.4; }
+    .prep-chip.ok { color: var(--ok-text); background: var(--ok-bg); border-color: var(--ok-border); }
+    .prep-chip.warn { color: var(--warn-text); background: var(--warn-bg); border-color: var(--warn-border); }
+    .prep-chip.bad { color: var(--bad-text); background: var(--bad-bg); border-color: var(--bad-border); }
+    .prep-chip.muted { color: var(--text); background: var(--neutral-bg); border-color: var(--neutral-border); }
+    .prep-stats { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+    .prep-table td { font-size: 14.5px; vertical-align: top; }
+    .prep-table td .prep-chips { gap: 5px; }
+    .prep-table .prep-none { color: var(--muted-2); font-size: 13px; }
+    .prep-unused { color: var(--warn-text); font-size: 13.5px; line-height: 1.5; }
+    #panel-prep .sec-intro, #panel-prep .tl-note { color: var(--text); }
+    .prep-skip-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .prep-skip { border: 1px solid var(--border-1); border-radius: 10px; background: var(--section); padding: 12px 14px; }
+    .prep-skip .boss { font-weight: 650; font-size: 15px; margin-bottom: 4px; }
+    .prep-skip .note { font-size: 14.5px; color: var(--text); line-height: 1.55; }
+    .boss-skip-note { margin-top: 5px; color: var(--warn-text); font-size: 12.5px; line-height: 1.5; }
+    #boss-notes-table td.skip-col { font-size: 14.5px; line-height: 1.5; color: var(--text); }
+    .tab-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 5px; border-radius: 999px; border: 1px solid var(--bad-border); background: var(--bad-bg); color: var(--bad-text); font-size: 11.5px; font-weight: 700; line-height: 1; vertical-align: middle; }
+    .tab-badge:empty { display: none; }
+    .audit-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 14px 0 4px; }
+    .audit-card { border: 1px solid var(--border-1); border-radius: 12px; background: var(--section); padding: 14px 16px; }
+    .audit-card .k { font-size: 12.5px; color: var(--muted-1); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+    .audit-card .v { font-size: 24px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .audit-card .d { font-size: 14px; color: var(--text); margin-top: 3px; line-height: 1.45; }
+    .audit-cat { border: 1px solid var(--border-1); border-radius: 12px; background: var(--card); padding: 18px 20px; margin-top: 16px; }
+    .audit-cat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .audit-cat-head h2 { margin: 0; font-size: 20px; }
+    .audit-cat-head .sub { font-size: 14px; color: var(--muted-1); }
+    .audit-items { display: flex; flex-direction: column; gap: 10px; }
+    .audit-item { border: 1px solid var(--border-1); border-left: 4px solid var(--border-2); border-radius: 10px; background: var(--section); padding: 12px 14px; }
+    .audit-item.bad { border-left-color: var(--bad-text); }
+    .audit-item.warn { border-left-color: var(--warn-text); }
+    .audit-item.external { border-left-color: var(--info); }
+    .audit-item.info { border-left-color: var(--primary-ink); }
+    .audit-item.ok { border-left-color: var(--ok-text); }
+    .audit-item.na { border-left-color: var(--border-2); }
+    .audit-item-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
+    .audit-pill { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 650; border: 1px solid var(--neutral-border); background: var(--neutral-bg); color: var(--text); }
+    .audit-pill.bad { color: var(--bad-text); background: var(--bad-bg); border-color: var(--bad-border); }
+    .audit-pill.warn { color: var(--warn-text); background: var(--warn-bg); border-color: var(--warn-border); }
+    .audit-pill.ok { color: var(--ok-text); background: var(--ok-bg); border-color: var(--ok-border); }
+    .audit-pill.external { color: var(--info); background: color-mix(in srgb, var(--info) 16%, transparent); border-color: color-mix(in srgb, var(--info) 40%, transparent); }
+    .audit-pill.info { color: var(--primary-ink); background: var(--primary-soft); border-color: color-mix(in srgb, var(--primary) 45%, transparent); }
+    .audit-pill.na { color: var(--muted-1); }
+    .audit-title { font-size: 16.5px; font-weight: 650; }
+    .audit-kind { font-size: 12px; color: var(--muted-1); margin-left: auto; }
+    .audit-text { font-size: 15px; line-height: 1.5; color: var(--text); }
+    .audit-detail { font-size: 14px; line-height: 1.5; color: var(--muted-1); margin-top: 4px; }
+    .audit-bosses, .audit-evidence { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .audit-action { margin-top: 10px; }
 
     @media (max-width: 1020px) {
       .build-cards { grid-template-columns: minmax(0, 1fr); }
       .build-two { grid-template-columns: minmax(0, 1fr); }
+      .prep-summary, .audit-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .prep-grid, .prep-skip-list { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 700px) {
       .build-cards .sim-card .v { font-size: 18px; }
       .build-box { padding: 10px 12px; }
     }
+    .human-summary p { font-size: 15.5px; line-height: 1.6; margin: 0 0 8px; color: var(--text); }
+    .human-summary p:last-child { margin-bottom: 0; }
+    .human-lead { font-size: 17px !important; font-weight: 600; }
+    .human-h { margin: 18px 0 8px; font-size: 16px; }
+    .human-list { margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; }
+    .human-item { display: grid; grid-template-columns: 22px 28px minmax(0, 1fr); gap: 10px; align-items: start; }
+    .human-num { font-weight: 700; color: var(--muted-1); font-variant-numeric: tabular-nums; line-height: 28px; }
+    .human-ico { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; }
+    .human-ico .icon { width: 28px; height: 28px; border-radius: 5px; }
+    .human-text b { color: var(--text); }
+    .boss-prep-note { margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: var(--muted-1); }
+    .boss-prep-note b { color: var(--text); }
+    .boss-link { color: var(--primary-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; cursor: pointer; }
+    .boss-link:hover { text-decoration: none; }
+    .human-note { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-1); font-size: 14.5px; line-height: 1.55; color: var(--muted-1); }
+    .human-note b { color: var(--text); }
+    .human-note .btn { margin-left: 6px; vertical-align: middle; }
+    #timeline-panel { scroll-margin-top: 12px; }
+    #hero[hidden], #grade-grid[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -2587,54 +2749,30 @@ sup a {
 
     <div class="grade-grid" id="grade-grid"></div>
 
-    <details class="glossary" id="glossary">
-      <summary>Как читать отчёт: факты, сим, оценка и термины</summary>
-      <div class="glossary-body">
-        <div class="glossary-grid">
-          <div><span class="src-tag fact">Факт WCL</span><p>Касты, кулдауны, смерти, DPS и тайминги — из событий WCL. Это можно проверить в логе.</p></div>
-          <div><span class="src-tag sim">Сим</span><p>В автоматическом отчёте персональный сим не считается: на месте симовых значений стоит «-». Факты WCL — касты, урон, дебаффы и смерти — считаются по событиям лога.</p></div>
-          <div><span class="src-tag opinion">Оценка</span><p>Буквенные оценки и сим: -. Статусы чеклиста и порядок плана — пороговые правила backend, а не расчёт.</p></div>
-        </div>
-        <div class="glossary-terms">
-          <span><b>ST / 2T / 4T</b> — 1 / 2 / 4+ целей</span>
-          <span><b>FF+Hawk</b> — Focused Fire 16/32/3 + пет + Summon Hawk</span>
-          <span><b>LW</b> — Lone Wolf 5/43/3 без пета и Hawk</span>
-          <span><b>HHA</b> — Hawk → Hawk → Arcane с шагом 6 с (общее КД Hawk и Arcane)</span>
-          <span><b>Hawk не активен N с</b> — время боя без активного ястреба (живёт 18 с, максимум 2)</span>
-          <span><b>CPM</b> — касты в минуту</span>
-          <span><b>APL</b> — эталонная ротация сима</span>
-          <span><b>GCD</b> — глобальное КД 1.5 с</span>
-          <span><b>HM</b> — Hunter's Mark; её может держать любой охотник в рейде</span>
-          <span><b>Seal of Wisdom</b> — Judgement of Wisdom: возвращает ману при ударах; без него ротация упирается в ману</span>
-          <span><b>Cast Efficiency</b> — 90–110% ок, &gt;110% «нажал больше, чем надо», 75–90% «можно улучшить», &lt;75% «провал»</span>
-        </div>
-      </div>
-    </details>
-
     <nav class="tabs-nav" role="tablist" aria-label="Разделы отчёта">
-      <button type="button" role="tab" aria-selected="true" data-tab="overview">Обзор</button>
+      <button type="button" role="tab" aria-selected="true" data-tab="overview">Итог</button>
       <button type="button" role="tab" aria-selected="false" data-tab="bosses">Боссы</button>
       <button type="button" role="tab" aria-selected="false" data-tab="top">Топы WCL</button>
       <button type="button" role="tab" aria-selected="false" data-tab="build">Билд</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="timeline">Таймлайн</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="rotation">Ротация</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="plan">План</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="prep">Подготовка</button>
     </nav>
 
     <section class="tab-panel" id="panel-overview" data-panel="overview">
       <div class="panel">
         <div class="panel-head">
-          <h2>Чеклист правил</h2>
-          <span class="sub"><span class="src-tag fact">факт WCL</span> + порог</span>
+          <h2>Коротко</h2>
+          <span class="sub">главное по рейду</span>
         </div>
-        <p class="sec-intro" id="checklist-intro">Правила, которые определяют качество ротации в этих логах. Полоса — выполнение относительно порога, справа — что именно происходит.</p>
-        <div id="checklist"></div>
+        <div id="human-summary" class="human-summary"></div>
+        <div id="human-fixes" class="human-fixes"></div>
+        <div id="human-external" class="human-external"></div>
+        <div id="human-prep" class="human-prep"></div>
       </div>
 
       <div class="panel">
         <div class="panel-head">
-          <h2>DPS по боссам против одноцелевого сима</h2>
-          <span class="sub" id="overview-chart-sub">твой DPS по WCL против одноцелевого сима (- DPS)</span>
+          <h2 id="overview-chart-title">DPS по боссам</h2>
+          <span class="sub" id="overview-chart-sub">-</span>
         </div>
         <div id="overview-chart" class="chart-box"></div>
         <p class="tl-note" id="overview-chart-note">-</p>
@@ -2663,7 +2801,6 @@ sup a {
                 <th>Цели ср / макс</th>
                 <th class="num">DPS</th>
                 <th>Оценка</th>
-                <th>MS / Volley</th>
                 <th>Заметка</th>
                 <th></th>
               </tr>
@@ -2672,185 +2809,8 @@ sup a {
           </table>
         </div>
         <p class="tl-note" id="bosses-note">-</p>
-        <aside class="tl-note" id="bosses-deaths-note" style="margin-top:14px;border-left:2px solid var(--gold);padding-left:12px;color:var(--muted-1)">-</aside>
       </div>
-    </section>
-
-    <section class="tab-panel" id="panel-top" data-panel="top" hidden>
-      <div class="panel">
-        <div class="panel-head">
-          <h2>Топы WCL: Marksmanship на каждом боссе</h2>
-          <span class="sub"><span class="src-tag fact">факт WCL</span> · сравнение: -</span>
-        </div>
-        <p class="sec-intro" id="top-intro">-</p>
-        <div class="top-summary" id="top-summary"></div>
-        <div id="top-lead" class="sec-intro" style="margin-top:-4px"></div>
-        <p class="tl-note" id="top-caveat">-</p>
-        <p class="tl-note top-hawk-note" id="top-hawk-note"></p>
-        <div class="table-scroll">
-          <table class="data top-boss-table" id="top-boss-table">
-            <thead>
-              <tr>
-                <th>Босс</th>
-                <th class="num" id="top-th-player">Твой DPS</th>
-                <th>Топ-1 WCL</th>
-                <th class="num">Топ-3 avg</th>
-                <th class="num">% от топ-1</th>
-                <th class="num">% от топ-3</th>
-                <th class="num">Длит. / топ-1</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-      <div class="panel" id="top-detail">
-        <div class="panel-head">
-          <h2 id="top-detail-title">Разбор босса</h2>
-          <span class="sub" id="top-detail-sub"></span>
-        </div>
-        <div class="top-cards" id="top-cards"></div>
-        <details class="top-details" id="top-compare-details">
-          <summary id="top-compare-summary">DPS и что отличается: ты против топов</summary>
-          <div class="top-cmp-grid">
-            <div>
-              <h3 class="top-h3">DPS: ты против топов WCL</h3>
-              <div id="top-dps-bars"></div>
-            </div>
-            <div>
-              <h3 class="top-h3">Что отличается</h3>
-              <div id="top-diff-list"></div>
-            </div>
-          </div>
-        </details>
-        <details class="top-details" id="top-cpm-details">
-          <summary id="top-cpm-summary">CPM и касты по способностям: ты против топ-1/топ-3</summary>
-          <div class="table-scroll">
-            <table class="data top-cpm-table" id="top-cpm-table">
-              <thead>
-                <tr>
-                  <th>Способность</th>
-                  <th class="num">Твой CPM</th>
-                  <th class="num">Топ-1 CPM</th>
-                  <th class="num">Топ-3 CPM</th>
-                  <th class="num">Δ к топ-3</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <p class="tl-note">В ячейках — CPM и число кастов за бой. Данные топ-1/топ-3 и Δ: - (backend пока не считает сравнение с топами WCL).</p>
-        </details>
-        <details class="top-rankings">
-          <summary>Топ-10 WCL на этом боссе</summary>
-          <div class="table-scroll">
-            <table class="data" id="top-rank-table">
-              <thead>
-                <tr><th>#</th><th>Игрок</th><th>Гильдия / сервер</th><th class="num">DPS</th><th class="num">Длит., с</th><th>Лог</th></tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section class="tab-panel" id="panel-build" data-panel="build" hidden>
-      <div class="panel">
-        <div class="panel-head">
-          <h2>Билд: два спека</h2>
-          <span class="sub"><span class="src-tag sim">сим: -</span> + <span class="src-tag fact">факт WCL</span></span>
-        </div>
-        <p class="sec-intro" id="build-intro">Какой билд брать на каждом боссе. Персональный сим, топы WCL, гир и BiS: - (backend пока не считает); факты WCL — ниже.</p>
-        <div class="build-cards" id="build-cards"></div>
-        <div class="build-callout" id="build-callout"></div>
-        <h3 class="top-h3">Какой билд на каком боссе</h3>
-        <p class="build-note" id="build-boss-intro"><strong>Как читать:</strong> <strong>FF+Hawk</strong> — Focused Fire 16/32/3 + пет + Summon Hawk; <strong>LW</strong> — Lone Wolf 5/43/3 без пета и Hawk. В заголовках групп — сравнение сима, в строках — топ-3, рекомендация и что учесть.</p>
-        <div class="table-scroll">
-          <table class="data build-boss-table" id="build-boss-table">
-            <thead>
-              <tr><th>Босс</th><th>Топ-3 WCL</th><th>Рекомендация</th><th>Почему / что учесть</th></tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="build-note" id="build-boss-note"></p>
-      </div>
-
-      <details class="build-details" id="build-top-details">
-        <summary id="build-top-summary">Топ-1 WCL: факт против сима (- боссов)</summary>
-        <div class="build-details-body">
-          <p class="build-note" style="margin-top:0">Сим на гире и билде топ-1: - (backend пока не считает).</p>
-          <div class="build-callout" id="build-top-verdict"></div>
-          <h3 class="top-h3">Топ-1 на каждом боссе: факт против сима</h3>
-          <div class="table-scroll">
-            <table class="data build-top-table" id="build-top-boss-table">
-              <thead>
-                <tr><th>Босс</th><th>Топ-1 WCL</th><th class="num">Факт DPS</th><th class="num">Сим DPS</th><th class="num">Δ факт−сим</th><th class="num">AoE/бомбы</th><th>Что это значит</th></tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <p class="build-note" id="build-top-note"></p>
-        </div>
-      </details>
-
-      <details class="build-details" id="build-sim-details">
-        <summary>Сим-проверка: билды, топ-гир и HHA</summary>
-        <div class="build-details-body">
-          <p class="build-note" style="margin-top:0">wowsimcli: - (персональный сим не считается).</p>
-          <div class="table-scroll">
-            <table class="data" id="build-sim-table">
-              <thead>
-                <tr><th>Вариант</th><th class="num">ST</th><th class="num">2 цели</th><th class="num">4 цели</th><th>Вывод</th></tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <div class="build-two">
-            <div class="build-box good">
-              <h4>Focused Fire · 16/32/3 · пет + Hawk</h4>
-              <ul id="build-egor-list"></ul>
-            </div>
-            <div class="build-box warn">
-              <h4>Lone Wolf · 5/43/3 · без пета и Hawk</h4>
-              <ul id="build-meta-list"></ul>
-            </div>
-          </div>
-          <p class="build-note" id="build-hha-note"></p>
-          <p class="build-note" id="build-gear-note"></p>
-        </div>
-      </details>
-
-      <details class="build-details" id="build-gear-details">
-        <summary>Гир: апгрейд-путь и Hunter Raid BiS (16 слотов)</summary>
-        <div class="build-details-body">
-          <p class="build-note" style="margin-top:0">wowsimcli: - (персональный сим не считается).</p>
-          <div class="table-scroll">
-            <table class="data build-upgrade-table" id="build-upgrade-table">
-              <thead>
-                <tr><th>Апгрейд</th><th class="num">DPS ST</th><th class="num">Δ DPS</th><th class="num">Δ %</th><th>Комментарий</th></tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <p class="build-note" id="build-upgrade-note"></p>
-          <h3 class="top-h3" style="margin-top:16px">Hunter Raid BiS · 16 слотов</h3>
-          <div class="table-scroll">
-            <table class="data build-gear-table" id="build-bis-table">
-              <thead>
-                <tr><th>Слот</th><th>Hunter Raid BiS</th><th>У тебя сейчас</th></tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <p class="build-note" id="build-bis-note"></p>
-        </div>
-      </details>
-    </section>
-
-    <section class="tab-panel" id="panel-timeline" data-panel="timeline" hidden>
-      <div class="panel">
+      <div class="panel" id="timeline-panel">
         <div class="panel-head">
           <h2 id="timeline-title">Таймлайн боя: против эталона APL</h2>
           <span class="sub" id="timeline-sub"><span class="src-tag fact">факт WCL</span> + <span class="src-tag sim">эталон APL: -</span> · интерактивный</span>
@@ -2903,118 +2863,198 @@ sup a {
       </div>
     </section>
 
-    <section class="tab-panel" id="panel-rotation" data-panel="rotation" hidden>
+    <section class="tab-panel" id="panel-top" data-panel="top" hidden>
       <div class="panel">
         <div class="panel-head">
-          <h2>Cast Efficiency: касты факт против сима</h2>
-          <span class="sub" id="eff-sub"><span class="src-tag fact">факт WCL</span> + <span class="src-tag sim">сим: -</span> · CPM</span>
+          <h2>Топы WCL: сравнение с лучшими охотниками</h2>
+          <span class="sub"><span class="src-tag fact">факт WCL</span> · Hunter / Marksmanship · DPS</span>
         </div>
-        <div class="subtabs" id="eff-group-tabs">
-          <button type="button" class="active" data-group="st">Одна цель</button>
-          <button type="button" data-group="two">Две цели</button>
-          <button type="button" data-group="many">3–5 целей</button>
-        </div>
-        <div id="eff-summary" class="sec-intro"></div>
-        <div class="table-scroll">
-          <table class="data" id="eff-table">
-            <thead>
-              <tr>
-                <th>Способность</th>
-                <th class="num">Факт / мин</th>
-                <th class="num">Сим / мин</th>
-                <th class="num">Касты факт / ожидалось</th>
-                <th>Полоса</th>
-                <th>Статус</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="tl-note" id="eff-note">-</p>
-        <details class="top-details" id="rot-wisdom-details">
-          <summary id="wisdom-summary">Seal of Wisdom и мана</summary>
-          <p class="tl-note" id="wisdom-text">-</p>
-        </details>
+        <p class="sec-intro" id="top-intro">-</p>
+        <div class="top-summary" id="top-summary"></div>
+        <div id="top-lead" class="sec-intro" style="margin-top:-4px"></div>
+        <p class="tl-note" id="top-caveat">-</p>
+        <p class="tl-note top-hawk-note" id="top-hawk-note"></p>
+        <div id="top-boss-chart" class="chart-box"></div>
+        <p class="tl-note" id="top-chart-note">Все полосы в одном масштабе по всем боссам: синяя — твой DPS, зелёная полупрозрачная — сим на твоём гире без ошибок, золотая — топ-1 WCL. Рядом с боссом — процент твоего DPS от топ-1. Клик по строке открывает разбор.</p>
       </div>
-
-      <div class="panel">
+      <div class="panel" id="top-detail">
         <div class="panel-head">
-          <h2>Cooldown Efficiency и расходники</h2>
-          <span class="sub">сколько раз кулдаун был доступен и сколько раз нажат</span>
+          <h2 id="top-detail-title">Разбор босса</h2>
+          <span class="sub" id="top-detail-sub"></span>
         </div>
-        <div class="table-scroll">
-          <table class="data" id="cd-table">
-            <thead>
-              <tr>
-                <th>Способность</th>
-                <th class="num">КД</th>
-                <th class="num">Факт / ожидалось</th>
-                <th>Полоса</th>
-                <th>Пропуски</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="tl-note">Major Frenzy Potion — 1 ожидаемое использование на бой (вторая банка делит 2-минутный КД с мана-потом). Dark Rune / Demonic Rune — мана-расходник: в симе 2 на 180 с, но жать по мане, а не на пуле; пропуски не считаются ошибкой. Blackhand's Breadth — 5 минут, поэтому 1 на бой.</p>
-        <details class="top-details" id="rot-bursts-details">
-          <summary id="bursts-summary">Бурсты и Quick Shots</summary>
-          <p class="tl-note" id="bursts-text">-</p>
+        <div class="top-cards" id="top-cards"></div>
+        <details class="top-details" id="top-compare-details">
+          <summary id="top-compare-summary">DPS и что отличается: ты против топов</summary>
+          <div class="top-cmp-grid">
+            <div>
+              <h3 class="top-h3">DPS: ты против топов WCL</h3>
+              <div id="top-dps-bars"></div>
+            </div>
+            <div>
+              <h3 class="top-h3">Что отличается</h3>
+              <div id="top-diff-list"></div>
+            </div>
+          </div>
         </details>
-      </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <h2>Opening Sequence: первые 12 кастов</h2>
-          <span class="sub" id="opening-sub">-</span>
-        </div>
-        <div class="preset-pills" id="opening-presets"></div>
-        <div class="seq-grid" id="opening-grid"></div>
-        <p class="tl-note" id="opening-note">-</p>
+        <details class="top-details" id="top-cpm-details">
+          <summary id="top-cpm-summary">Касты в минуту и число кастов: ты против топ-1/топ-3</summary>
+          <div class="table-scroll">
+            <table class="data top-cpm-table" id="top-cpm-table">
+              <thead>
+                <tr>
+                  <th>Способность</th>
+                  <th class="num">Твой каст/мин</th>
+                  <th class="num">Топ-1 каст/мин</th>
+                  <th class="num">Топ-3 каст/мин</th>
+                  <th class="num">Разница с топ-3</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="tl-note">Каст/мин — число кастов за бой, делённое на длительность и умноженное на 60. Разница — твой каст/мин минус средний топ-3.</p>
+        </details>
+        <details class="top-rankings">
+          <summary>Топ-10 WCL на этом боссе</summary>
+          <div class="table-scroll">
+            <table class="data" id="top-rank-table">
+              <thead>
+                <tr><th>#</th><th>Игрок</th><th>Гильдия / сервер</th><th class="num">DPS</th><th class="num">Длит., с</th><th>Лог</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section class="tab-panel" id="panel-plan" data-panel="plan" hidden>
+
+    <section class="tab-panel" id="panel-build" data-panel="build" hidden>
       <div class="panel">
         <div class="panel-head">
-          <h2>План исправлений</h2>
-          <span class="sub"><span class="src-tag opinion">приоритет</span> · по ожидаемому эффекту на DPS</span>
+          <h2>Билд: два спека</h2>
+          <span class="sub"><span class="src-tag sim">сим: -</span> + <span class="src-tag fact">факт WCL</span></span>
         </div>
-        <p class="sec-intro" id="plan-intro">-</p>
-        <div class="plan-list" id="plan-list"></div>
-        <details class="plan-details" id="plan-minor-details">
-          <summary>Остальные улучшения (Minor)</summary>
-          <div class="plan-list plan-minor" id="plan-minor-list"></div>
-        </details>
+        <p class="sec-intro" id="build-intro">Какой билд брать на каждом боссе. Персональный сим, топы WCL, гир и BiS: - (backend пока не считает); факты WCL — ниже.</p>
+        <div class="build-cards" id="build-cards"></div>
+        <div class="build-callout" id="build-callout"></div>
+        <h3 class="top-h3">Какой билд на каком боссе</h3>
+        <p class="build-note" id="build-boss-intro"><strong>Как читать:</strong> <strong>Focused Fire</strong> — билд с петом и Hawk (16/32/3); <strong>Lone Wolf</strong> — без пета и Hawk (5/43/3). В строках — топ-3 WCL, рекомендация и сравнение с симом.</p>
+        <div class="table-scroll">
+          <table class="data build-boss-table" id="build-boss-table">
+            <thead>
+              <tr><th>Босс</th><th>Топ-3 WCL</th><th>Рекомендация</th><th>Почему / что учесть</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="build-note" id="build-boss-note"></p>
       </div>
 
-      <div class="panel">
-        <details class="plan-details" id="boss-notes-details">
-          <summary id="boss-notes-summary">Заметки по боссам: моды, Track, билд и обязательные тринкеты (-)</summary>
-          <div class="plan-details-body">
-            <div class="build-callout" id="boss-notes-callout" style="border-left-color:var(--destructive)">-</div>
-            <p class="sec-intro" id="boss-notes-intro">-</p>
-            <div class="table-scroll">
-              <table class="data boss-notes-table" id="boss-notes-table">
-                <thead>
-                  <tr><th>Босс</th><th>Моды / Track</th><th>Длительность</th><th>Билд</th><th>Что делать Hunter и тринкеты</th></tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
-            <p class="build-note" id="boss-notes-note">-</p>
+      <details class="build-details" id="build-top-details">
+        <summary id="build-top-summary">Топ-1 WCL: факт против сима (- боссов)</summary>
+        <div class="build-details-body">
+          <p class="build-note" style="margin-top:0">Сим на гире и билде топ-1: - (backend пока не считает).</p>
+          <div class="build-callout" id="build-top-verdict"></div>
+          <h3 class="top-h3">Топ-1 на каждом боссе: факт против сима</h3>
+          <div class="table-scroll">
+            <table class="data build-top-table" id="build-top-boss-table">
+              <thead>
+                <tr><th>Босс</th><th>Топ-1 WCL</th><th class="num">Факт DPS</th><th class="num">Сим DPS</th><th class="num">Δ факт−сим</th><th class="num">AoE/бомбы</th><th>Что это значит</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
           </div>
-        </details>
-        <div class="details-block">
-          <details>
-            <summary>Ограничения анализа</summary>
-            <div class="details-body" id="limitations-text">-</div>
-          </details>
-          <details>
-            <summary>Файлы и перезапуск</summary>
-            <div class="details-body" id="files-text">-</div>
-          </details>
+          <p class="build-note" id="build-top-note"></p>
         </div>
+      </details>
+
+      <details class="build-details" id="build-sim-details">
+        <summary>Сим-проверка: билды, топ-гир и связка Hawk + Arcane</summary>
+        <div class="build-details-body">
+          <p class="build-note" style="margin-top:0">wowsimcli: - (персональный сим не считается).</p>
+          <div class="table-scroll">
+            <table class="data" id="build-sim-table">
+              <thead>
+                <tr><th>Вариант</th><th class="num">1 цель</th><th class="num">2 цели</th><th class="num">4+ цели</th><th>Вывод</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="build-two">
+            <div class="build-box good">
+              <h4>Focused Fire · 16/32/3 · пет + Hawk</h4>
+              <ul id="build-egor-list"></ul>
+            </div>
+            <div class="build-box warn">
+              <h4>Lone Wolf · 5/43/3 · без пета и Hawk</h4>
+              <ul id="build-meta-list"></ul>
+            </div>
+          </div>
+          <p class="build-note" id="build-hha-note"></p>
+          <p class="build-note" id="build-gear-note"></p>
+        </div>
+      </details>
+
+      <details class="build-details" id="build-gear-details">
+        <summary>Гир: апгрейд-путь и Hunter Raid BiS (16 слотов)</summary>
+        <div class="build-details-body">
+          <p class="build-note" style="margin-top:0">wowsimcli: - (персональный сим не считается).</p>
+          <div class="table-scroll">
+            <table class="data build-upgrade-table" id="build-upgrade-table">
+              <thead>
+                <tr><th>Апгрейд</th><th class="num">DPS (1 цель)</th><th class="num">Δ DPS</th><th class="num">Δ %</th><th>Комментарий</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="build-note" id="build-upgrade-note"></p>
+          <h3 class="top-h3" style="margin-top:16px">Hunter Raid BiS · 16 слотов</h3>
+          <div class="table-scroll">
+            <table class="data build-gear-table" id="build-bis-table">
+              <thead>
+                <tr><th>Слот</th><th>Hunter Raid BiS</th><th>У тебя сейчас</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="build-note" id="build-bis-note"></p>
+        </div>
+      </details>
+    </section>
+
+
+    <section class="tab-panel" id="panel-prep" data-panel="prep" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Подготовка и расходники</h2>
+          <span class="sub"><span class="src-tag fact">факт WCL</span> · без цен, только количество</span>
+        </div>
+        <p class="sec-intro" id="prep-intro">-</p>
+        <div class="prep-legend">
+          <span class="prep-chip ok">зелёный — есть / использовано</span>
+          <span class="prep-chip warn">жёлтый — спало / не было</span>
+          <span class="prep-chip bad">красный — проблема</span>
+          <span class="prep-chip muted">серый — нейтрально / необязательно</span>
+        </div>
+        <div class="prep-summary" id="prep-summary"></div>
+        <div class="prep-grid" id="prep-details"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Траты за рейд и не нажатая химия</h2>
+          <span class="sub"><span class="src-tag fact">факт WCL</span> · по боям</span>
+        </div>
+        <div id="prep-spend"></div>
+        <div class="table-scroll">
+          <table class="data prep-table" id="prep-table">
+            <thead>
+              <tr><th>Босс</th><th>На пуле</th><th>Потрачено</th><th>Не нажато / спало</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="tl-note" id="prep-note">-</p>
       </div>
     </section>
 
@@ -3138,18 +3178,17 @@ sup a {
       const gr = document.getElementById("hero-grade");
       gr.textContent = h.grade;
       gr.className = "grade-ring " + gradeClass(h.grade);
-      document.getElementById("hero-caption").innerHTML = DATA.meta.hasSim
-        ? `Оценка <strong>${esc(h.grade)}</strong> — средний DPS против сима wowsimcli${DATA.meta.simIterations ? ` (${DATA.meta.simIterations} итераций)` : ""} на твоём гире; разбивка по целям — в карточках ниже.`
-        : `Оценка <strong>${esc(h.grade)}</strong> — персональный сим не считается; ниже факты WCL и чеклист.`;
+      document.getElementById("hero-caption").innerHTML = DATA.meta.hasSim && h.pct != null
+        ? `Оценка <strong>${esc(h.grade)}</strong> — ${esc(h.pct)}% от сима wowsimcli на твоём гире.`
+        : `Оценка <strong>${esc(h.grade)}</strong> — сим не считается; ниже факты WCL.`;
       const f = h.fix;
       const tlFight = DATA.fights.find((x) => x.group === "two") || DATA.fights[0];
       document.getElementById("fix-card").innerHTML = `
         <div class="fix-kicker">${ic(f.icon)} Главное исправить</div>
         <h2 class="fix-title">${esc(f.title)}</h2>
         <p class="fix-text">${esc(f.text)}</p>
-        <div class="chips">${(f.evidence || []).map((e, i) => `<span class="chip ${i === 0 ? "bad" : ""}">${esc(e)}</span>`).join("")}</div>
         <div class="fix-actions">
-          <button type="button" class="btn primary" data-action="open-plan">Открыть план</button>
+          <button type="button" class="btn primary" data-action="scroll-fixes">Что сделать</button>
           ${tlFight ? `<button type="button" class="btn" data-action="open-timeline" data-boss="${tlFight.id}">Таймлайн: ${esc(bossFull(tlFight.short, tlFight.name))}</button>` : ""}
         </div>`;
       const gd = document.getElementById("grade-grid");
@@ -3158,17 +3197,18 @@ sup a {
         { key: "st", tab: "bosses", filter: "st", g: h.grades.st, sub: sub(h.grades.st) },
         { key: "two", tab: "bosses", filter: "two", g: h.grades.two, sub: sub(h.grades.two) },
         { key: "many", tab: "bosses", filter: "many", g: h.grades.many, sub: sub(h.grades.many) },
-        { key: "cd", tab: "rotation", filter: null, g: h.grades.cd, sub: `${DATA.meta.cdActual} из ${DATA.meta.cdExpected} кулдаунов` },
+        { key: "cd", tab: null, filter: null, g: h.grades.cd, sub: `${DATA.meta.cdActual} из ${DATA.meta.cdExpected} кулдаунов` },
       ];
-      gd.innerHTML = items.map((it) => `
-        <button type="button" class="grade-card" data-goto-tab="${it.tab}" ${it.filter ? `data-goto-filter="${it.filter}"` : ""}>
-          <span class="letter ${gradeClass(it.g.grade)}">${esc(it.g.grade)}</span>
+      gd.innerHTML = items.map((it) => {
+        const inner = `<span class="letter ${gradeClass(it.g.grade)}">${esc(it.g.grade)}</span>
           <span>
             <div class="label">${esc(it.g.label)}</div>
             <div class="val">${esc(it.sub)}</div>
-          </span>
-        </button>`).join("");
-      gd.querySelectorAll(".grade-card").forEach((btn) => {
+          </span>`;
+        if (!it.tab) return `<div class="grade-card">${inner}</div>`;
+        return `<button type="button" class="grade-card" data-goto-tab="${it.tab}"${it.filter ? ` data-goto-filter="${it.filter}"` : ""}>${inner}</button>`;
+      }).join("");
+      gd.querySelectorAll("button.grade-card").forEach((btn) => {
         btn.addEventListener("click", () => {
           const tab = btn.getAttribute("data-goto-tab");
           const filter = btn.getAttribute("data-goto-filter");
@@ -3176,28 +3216,187 @@ sup a {
           switchTab(tab);
         });
       });
-      document.querySelectorAll("[data-action]").forEach((btn) => {
+      document.querySelectorAll("#hero [data-action]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const act = btn.getAttribute("data-action");
-          if (act === "open-plan") switchTab("plan");
+          if (act === "scroll-fixes") {
+            const el = document.getElementById("human-fixes");
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
           if (act === "open-timeline") {
             selectedBoss = Number(btn.getAttribute("data-boss")) || (DATA.fights[0] ? DATA.fights[0].id : 0);
-            switchTab("timeline");
+            switchTab("bosses");
             renderTimeline(selectedBoss);
+            const tl = document.getElementById("timeline-panel");
+            if (tl) setTimeout(() => tl.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
           }
         });
       });
     }
 
+    function renderHumanSummary() {
+      const m = DATA.meta;
+      const h = DATA.hero || {};
+      const sumEl = document.getElementById("human-summary");
+      const fixesEl = document.getElementById("human-fixes");
+      const extEl = document.getElementById("human-external");
+      const prepEl = document.getElementById("human-prep");
+      const plural = (n, one, few, many) => {
+        const a = Math.abs(n) % 100, b = a % 10;
+        if (a > 10 && a < 20) return many;
+        if (b > 1 && b < 5) return few;
+        if (b === 1) return one;
+        return many;
+      };
+      if (sumEl) {
+        const parts = [];
+        const lead = m.hasSim && h.pct != null
+          ? `${m.player}: ${m.kills} ${plural(m.kills, "босс", "босса", "боссов")}, ${fmt(h.dps)} DPS — оценка ${h.grade} (${h.pct}% от сима).`
+          : `${m.player}: ${m.kills} ${plural(m.kills, "босс", "босса", "боссов")}, ${fmt(h.dps)} DPS.`;
+        parts.push(`<p class="human-lead">${esc(lead)}</p>`);
+        const g = h.grades || {};
+        if (m.hasSim && g.st && g.two && g.many) {
+          const weak = [];
+          if (g.st.pct < 90) weak.push("одна цель");
+          if (g.two.pct < 90) weak.push("2–3 цели");
+          if (g.many.pct < 90) weak.push("3–5 целей");
+          const tail = weak.length ? ` Просадка — ${weak.join(", ")}.` : " По всем группам целей ровно.";
+          parts.push(`<p>Одноцелевые бои — ${g.st.pct}% сима, две цели — ${g.two.pct}%, 3–5 целей — ${g.many.pct}%.${esc(tail)}</p>`);
+        }
+        const sim = DATA.buildSim || {};
+        const cur = sim.st_base && !sim.st_base.error ? sim.st_base : null;
+        const baseKeys = ["st_base", "2t_base", "4t_base"];
+        const altKeys = m.build === "Lone Wolf" ? ["st_ff", "2t_ff", "4t_ff"] : ["st_lone_wolf", "2t_lone_wolf", "4t_lone_wolf"];
+        const altName = m.build === "Lone Wolf" ? "Focused Fire" : "Lone Wolf";
+        if (cur && m.hasSim) {
+          const diffs = [];
+          ["ST", "2T", "4T"].forEach((label, i) => {
+            const a = sim[altKeys[i]], b = sim[baseKeys[i]];
+            if (a && !a.error && b && !b.error && b.dps > 0 && a.dps > 0) {
+              const d = (a.dps / b.dps - 1) * 100;
+              diffs.push(`${label} ${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(1)}%`);
+            }
+          });
+          if (diffs.length) parts.push(`<p>Твой билд — <b>${esc(m.build || "-")}</b>. Если взять ${esc(altName)}, сим даёт ${esc(diffs.join(", "))}.</p>`);
+        }
+        sumEl.innerHTML = parts.join("");
+      }
+      if (fixesEl) {
+        const all = (DATA.suggestions || []).slice();
+        const fixTitle = DATA.hero && DATA.hero.fix ? DATA.hero.fix.title : null;
+        const playerSugs = all.filter((x) => x.key !== "wisdom" && x.title !== fixTitle);
+        const major = playerSugs.filter((x) => x.severity === "major");
+        const minor = playerSugs.filter((x) => x.severity !== "major");
+        const shown = [...major, ...minor].slice(0, 5);
+        if (shown.length) {
+          const clean = (t) => String(t || "").replace(/\s*В симе: -\.?/g, "").replace(/\s+/g, " ").trim();
+          const shortText = (x) => {
+            let t = clean(x.short);
+            if (t.startsWith(x.title + ":")) t = t.slice(x.title.length + 1).trim();
+            return t;
+          };
+          fixesEl.innerHTML = `<h3 class="human-h">Что сделать</h3><div class="human-list">${shown.map((x, i) => `<div class="human-item">
+            <div class="human-num">${i + 1}</div>
+            <div class="human-ico">${ic(x.icon)}</div>
+            <div class="human-text"><b>${esc(x.title)}.</b> ${esc(shortText(x))}</div>
+          </div>`).join("")}</div>`;
+        }
+      }
+      if (extEl) {
+        const ext = DATA.audit && DATA.audit.categories ? DATA.audit.categories.find((c) => c.key === "external") : null;
+        const items = ext ? ext.items || [] : [];
+        const lines = [];
+        const byId = (id) => items.find((x) => x.id === id);
+        const bossLink = (name) => {
+          const f = DATA.fights.find((x) => x.name === name || x.short === name || bossFull(x.short, x.name) === name);
+          if (!f) return esc(name);
+          return `<a href="#" class="boss-link" data-boss-link="${f.id}">${esc(name)}</a>`;
+        };
+        const deaths = byId("deaths");
+        if (deaths) {
+          if (deaths.status === "ok") lines.push("Смертей нет.");
+          else {
+            const list = (deaths.bosses || []).map((b) => `${bossLink(b.name)} (${esc(String(b.detail || "").replace(" — ", ", "))})`).join("; ");
+            lines.push(`Смерти: ${list}. Это не ошибка ротации.`);
+          }
+        }
+        const rb = byId("raidbuffs");
+        if (rb && rb.status !== "ok") {
+          const groups = new Map();
+          for (const b of rb.bosses || []) {
+            const label = b.detail || "бафф";
+            if (!groups.has(label)) groups.set(label, []);
+            groups.get(label).push(b.name);
+          }
+          if (groups.size) {
+            const parts = [...groups.entries()].map(([label, names]) => `${esc(label)}: нет на ${names.length} ${plural(names.length, "бою", "боях", "боях")} — ${names.map(bossLink).join(", ")}`);
+            lines.push(`Рейд-баффы: ${parts.join("; ")}.`);
+          } else {
+            lines.push(`Рейд-баффы: ${esc(rb.summary)}.`);
+          }
+        }
+        const wis = byId("wisdom");
+        if (wis) {
+          if (wis.status === "ok") lines.push("Seal of Wisdom был на цели во всех боях.");
+          else {
+            const list = (wis.bosses || []).map((b) => `${bossLink(b.name)} (${esc(b.detail)})`).join("; ");
+            lines.push(`Seal of Wisdom: ${list}. Это рейд-координация — попроси паладина держать Wisdom на текущей цели.`);
+          }
+        }
+        if (lines.length) {
+          extEl.innerHTML = `<div class="human-note"><b>Внешние факторы.</b> ${lines.join(" ")}</div>`;
+          extEl.querySelectorAll("[data-boss-link]").forEach((a) => {
+            a.addEventListener("click", (ev) => {
+              ev.preventDefault();
+              selectedBoss = Number(a.getAttribute("data-boss-link"));
+              switchTab("bosses");
+              renderTimeline(selectedBoss);
+              const tl = document.getElementById("timeline-panel");
+              if (tl) setTimeout(() => tl.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+            });
+          });
+        }
+      }
+      if (prepEl) {
+        const p = DATA.prep;
+        if (p && p.summary) {
+          const fights = p.fights || [];
+          const missFights = fights.filter((f) => (f.missing || []).length);
+          const labels = [...new Set(missFights.flatMap((f) => f.missing.map((x) => x.label)))];
+          const ps = p.summary;
+          const parts = [];
+          if (missFights.length) parts.push(`на пуле не хватало баффов на ${missFights.length} ${plural(missFights.length, "бою", "боях", "боях")} (${labels.join(", ")})`);
+          else parts.push("все нужные баффы были на пуле");
+          const unused = [];
+          if ((ps.noPotionFights || []).length) unused.push(`без зелья — ${ps.noPotionFights.join(", ")}`);
+          if ((ps.noRuneFights || []).length) unused.push(`без руны — ${ps.noRuneFights.join(", ")}`);
+          if (unused.length) parts.push(`есть замечания по химии: ${unused.join("; ")}`);
+          else parts.push("химия нажата");
+          parts.push(`потрачено ${ps.spendTotal || 0} ${plural(ps.spendTotal || 0, "предмет", "предмета", "предметов")}`);
+          const prepText = parts.join("; ");
+          prepEl.innerHTML = `<div class="human-note"><b>Подготовка.</b> ${esc(prepText.charAt(0).toUpperCase() + prepText.slice(1))}. <button type="button" class="btn small" data-goto-tab="prep">Подробнее →</button></div>`;
+          const btn = prepEl.querySelector("[data-goto-tab]");
+          if (btn) btn.addEventListener("click", () => switchTab("prep"));
+        }
+      }
+    }
+
     // ---------- Tabs ----------
     function switchTab(name) {
+      if (name === "timeline") name = "bosses";
+      if (!document.querySelector(`.tabs-nav button[data-tab="${name}"]`)) name = "overview";
       document.querySelectorAll(".tabs-nav button").forEach((b) => {
         b.setAttribute("aria-selected", b.getAttribute("data-tab") === name ? "true" : "false");
       });
       document.querySelectorAll(".tab-panel").forEach((p) => {
         p.hidden = p.getAttribute("data-panel") !== name;
       });
-      if (name === "timeline") renderTimeline(selectedBoss);
+      const showHero = name === "overview";
+      const heroEl = document.getElementById("hero");
+      const gradeEl = document.getElementById("grade-grid");
+      if (heroEl) heroEl.hidden = !showHero;
+      if (gradeEl) gradeEl.hidden = !showHero;
+      if (name === "bosses") renderTimeline(selectedBoss);
       else stopTimelinePlayback();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -3219,62 +3418,52 @@ sup a {
             <div class="check-bar-meta"><span>${esc(c.actual)}</span><span>${esc(c.target)}</span></div>
             <div class="bar-track"><span class="bar-fill ${c.status}" style="width:${Math.min(100, c.pct)}%"></span></div>
           </div>
-          ${statusPill(c.status === "na" ? "extra" : c.status, c.status === "ok" ? "ок" : c.status === "warn" ? "улучшить" : c.status === "bad" ? "провал" : "-")}
+          ${statusPill(c.status === "na" ? "extra" : c.status, c.status === "ok" ? "ок" : c.status === "warn" ? "улучшить" : c.status === "bad" ? "провал" : c.status === "na" ? "н/д" : "-")}
         </div>`).join("");
     }
     // ---------- Overview chart (inline SVG bars) ----------
     function renderOverviewChart() {
+      const el = document.getElementById("overview-chart");
       const fights = DATA.fights.slice().sort((a, b) => a.id - b.id);
       if (!fights.length) {
-        document.getElementById("overview-chart").innerHTML = "-";
+        el.innerHTML = "-";
         return;
       }
-      const maxVal = Math.max(1400, ...fights.map((f) => Number(f.dps) || 0));
-      const max = Math.ceil(maxVal / 400) * 400;
-      const W = 1240, H = 360, left = 46, right = 12, top = 44, bottom = 124;
-      const plotW = W - left - right, plotH = H - top - bottom;
-      const y = (v) => top + (1 - v / max) * plotH;
-      const wrapBoss = (name) => {
-        const words = name.split(" ");
-        const lines = [];
-        let cur = "";
-        for (const w of words) {
-          const next = cur ? cur + " " + w : w;
-          if (next.length > 17 && cur) { lines.push(cur); cur = w; } else cur = next;
-        }
-        if (cur) lines.push(cur);
-        return lines;
-      };
-      let s = `<svg viewBox="0 0 ${W} ${H}" class="ov-chart" role="img" aria-label="DPS по боссам" style="width:100%;height:auto;display:block">`;
-      for (let v = 0; v <= max; v += 400) {
-        s += `<line x1="${left}" x2="${W - right}" y1="${y(v)}" y2="${y(v)}" stroke="var(--border-1)" stroke-width="1"/>`;
-        s += `<text x="${left - 8}" y="${y(v) + 4}" text-anchor="end" fill="var(--muted-2)" font-size="10.5">${v}</text>`;
-      }
-      const bw = plotW / fights.length;
-      fights.forEach((f, i) => {
-        const cx = left + bw * (i + 0.5);
-        const barW = Math.min(30, bw * 0.46);
-        const h = Math.max(2, y(0) - y(f.dps));
-        const color = f.group === "st" ? "var(--success)" : f.group === "two" ? "var(--warning)" : "var(--primary)";
+      const maxDps = Math.max(1, ...fights.map((f) => Number(f.dps) || 0));
+      const plural = (n, one, few, many) => { const m = n % 10, h = n % 100; if (m === 1 && h !== 11) return one; if (m >= 2 && m <= 4 && (h < 12 || h > 14)) return few; return many; };
+      const groupLabel = (g) => (g === "st" ? "1 цель" : g === "two" ? "2 цели" : "3–5 целей");
+      const counts = { st: 0, two: 0, many: 0 };
+      for (const f of fights) counts[f.group] = (counts[f.group] || 0) + 1;
+      const legend = `<div class="ov-legend">
+        <span class="ov-legend-item"><i class="ov-dot st"></i>1 цель — ${counts.st} ${plural(counts.st, "бой", "боя", "боёв")}</span>
+        <span class="ov-legend-item"><i class="ov-dot two"></i>2 цели — ${counts.two} ${plural(counts.two, "бой", "боя", "боёв")}</span>
+        <span class="ov-legend-item"><i class="ov-dot many"></i>3–5 целей — ${counts.many} ${plural(counts.many, "бой", "боя", "боёв")}</span>
+        <span class="ov-legend-hint">клик по строке → таймлайн</span>
+      </div>`;
+      const rows = fights.map((f) => {
+        const pct = Math.max(3, Math.round(((Number(f.dps) || 0) / maxDps) * 100));
         const full = bossFull(f.short, f.name);
-        s += `<g><title>${esc(full)}: ${fmt(f.dps)} DPS · ${fmt(f.avgTargets, 1)} целей</title><use href="#sym-${bossIconKey(f.short)}" x="${cx - 11}" y="11" width="22" height="22"/></g>`;
-        s += `<rect x="${cx - barW / 2}" y="${y(f.dps)}" width="${barW}" height="${h}" rx="3" fill="${color}" opacity="0.88"><title>${esc(full)}: ${fmt(f.dps)} DPS · ${fmt(f.avgTargets, 1)} целей</title></rect>`;
-        const lines = wrapBoss(full);
-        lines.forEach((line, li) => {
-          s += `<text x="${cx}" y="${H - 100 + li * 12}" text-anchor="middle" fill="var(--muted-1)" font-size="9.5">${esc(line)}</text>`;
+        const simPart = f.simDps ? ` · сим ${fmt(f.simDps)}${f.pct != null ? ` (${f.pct}%)` : ""}` : "";
+        return `<button type="button" class="ov-row" data-boss="${f.id}" title="Открыть таймлайн: ${esc(full)}">
+          ${bossIc(f.short)}
+          <span class="ov-meta">
+            <span class="ov-name">${esc(full)}</span>
+            <span class="ov-sub"><i class="ov-dot ${f.group}"></i>${groupLabel(f.group)} · ${fmt(f.dur)} с${simPart}</span>
+          </span>
+          <span class="ov-track"><span class="ov-fill ${f.group}" style="width:${pct}%"></span></span>
+          <span class="ov-val">${fmt(f.dps)}<small>DPS</small></span>
+        </button>`;
+      }).join("");
+      el.innerHTML = legend + `<div class="ov-list">${rows}</div>`;
+      el.querySelectorAll(".ov-row").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedBoss = Number(btn.getAttribute("data-boss")) || (DATA.fights[0] ? DATA.fights[0].id : 0);
+          switchTab("bosses");
+          renderTimeline(selectedBoss);
+          const tl = document.getElementById("timeline-panel");
+          if (tl) setTimeout(() => tl.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
         });
-        s += `<text x="${cx}" y="${H - 46}" text-anchor="middle" fill="var(--muted-2)" font-size="10">${fmt(f.dps)}</text>`;
       });
-      const simSt = DATA.groups && DATA.groups.st ? DATA.groups.st.simDps : null;
-      if (simSt) {
-        const simY = y(simSt);
-        s += `<line x1="${left}" x2="${W - right}" y1="${simY}" y2="${simY}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
-        s += `<text x="${W - right}" y="${simY - 6}" text-anchor="end" fill="var(--primary-ink)" font-size="10.5" font-weight="600">сим ST ${fmt(simSt, 1)}</text>`;
-      }
-      s += `<line x1="${left}" x2="${W - right}" y1="${y(0)}" y2="${y(0)}" stroke="var(--border-2)" stroke-width="1"/>`;
-      s += `<text x="${left}" y="${H - 10}" fill="var(--muted-2)" font-size="10">Зелёный — 1 цель · жёлтый — 2 цели · синий — 3–5 целей${simSt ? " · пунктир — сим ST" : " · сим: -"}</text>`;
-      s += "</svg>";
-      document.getElementById("overview-chart").innerHTML = s;
     }
 
     // ---------- Bosses ----------
@@ -3290,33 +3479,29 @@ sup a {
       const tb = document.querySelector("#boss-table tbody");
       const rows = DATA.fights.filter((f) => bossFilter === "all" || f.group === bossFilter);
       tb.innerHTML = rows.map((f) => {
-        const ms = (f.castCounts && f.castCounts.multi) || 0;
-        const vol = (f.castCounts && f.castCounts.volley) || 0;
-        const msClass = ms === 0 && (f.group === "two" || f.group === "many") ? "bad-text" : "";
         return `<tr class="clickable" data-boss="${f.id}">
           <td><div class="boss-name">${bossIc(f.short)}<span>${esc(bossFull(f.short, f.name))}</span></div></td>
           <td class="num">${fmt(f.dur)}</td>
           <td>${fmt(f.avgTargets, 1)} / ${f.maxTargets}</td>
           <td class="num"><div class="dps-bar"><span class="dps-num">${fmt(f.dps)}</span>${f.simDps ? `<span class="bar-track"><span class="bar-fill ${f.dps >= f.simDps ? "ok" : f.pct >= 80 ? "warn" : "bad"}" style="width:${Math.min(100, Math.max(0, f.pct || 0))}%"></span></span>` : ""}<span class="tiny muted">${f.simDps ? `${f.pct}% сима · ${fmt(f.simDps)}` : "сим -"}</span></div></td>
           <td><span class="grade-chip ${gradeClass(f.grade)}">${esc(f.grade)}</span></td>
-          <td class="${msClass}">${ms} / ${vol}</td>
-          <td class="tiny muted" style="min-width:180px">${esc(f.note)}</td>
+          <td class="tiny muted" style="min-width:220px"><div>${esc(f.note && f.note !== "-" ? f.note : "без замечаний")}</div>${f.trinkets ? `<div class="boss-prep-note"><b>Тринкет:</b> ${esc(f.trinkets)}</div>` : ""}${f.prepot ? `<div class="boss-prep-note"><b>${/на пуле|до пула/.test(f.prepot) ? "Пре-пот" : "Пот"}:</b> ${esc(f.prepot)}</div>` : ""}</td>
           <td><button type="button" class="btn small" data-timeline="${f.id}">Таймлайн →</button></td>
         </tr>`;
       }).join("");
+      const openTimeline = (id) => {
+        selectedBoss = Number(id);
+        renderTimeline(selectedBoss);
+        const tl = document.getElementById("timeline-panel");
+        if (tl) tl.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
       tb.querySelectorAll("tr").forEach((tr) => {
-        tr.addEventListener("click", () => {
-          selectedBoss = Number(tr.getAttribute("data-boss"));
-          switchTab("timeline");
-          renderTimeline(selectedBoss);
-        });
+        tr.addEventListener("click", () => openTimeline(tr.getAttribute("data-boss")));
       });
       tb.querySelectorAll("[data-timeline]").forEach((btn) => {
         btn.addEventListener("click", (ev) => {
           ev.stopPropagation();
-          selectedBoss = Number(btn.getAttribute("data-timeline"));
-          switchTab("timeline");
-          renderTimeline(selectedBoss);
+          openTimeline(btn.getAttribute("data-timeline"));
         });
       });
     }
@@ -3581,22 +3766,6 @@ sup a {
             how: "Держать 2 ястребов: HHA-цикл Hawk → Hawk → Arcane с шагом 6 с (Summon Hawk и Arcane Shot делят 6-секундное КД; до 2 активных, каждый живёт 18 с); без Arcane — Summon Hawk каждые ~6 с. При 2 и более целях призыв ястребов приоритетнее лишнего выстрела по одной цели.",
             ghosts: [{ t: a === 0 ? 0.5 : a, k: "hawk" }],
             band: true,
-          });
-        }
-      }
-      // Opener: no pre-cast Sniper Shot.
-      {
-        const snipers = castsOf("sniper");
-        const firstSniper = snipers.length ? snipers[0] : null;
-        if (firstSniper == null || firstSniper > 1.5) {
-          add({
-            type: "opener", severity: "minor", start: 0, end: 0.5, t: 0.3, icon: "sniper",
-            title: "Нет предкаста Sniper Shot",
-            short: "0 предкастов",
-            detail: `Сим начинает с Track + Hunter's Mark + Aspect of the Hawk до пула и Sniper Shot за 3.48 с до пула. HM может повесить другой охотник в рейде; проверяй, что метка на цели. У тебя первый Sniper Shot ${firstSniper != null ? "на " + f1(firstSniper) + " с" : "не нажат вовсе"}.`,
-            how: "До пула: Track + Aspect of the Hawk, HM — если на цели нет метки (её может повесить другой хант), затем Sniper Shot за 3.48 с до пула; после пула — кулдауны в первые 5 с.",
-            ghosts: [{ t: 0.3, k: "sniper" }],
-            band: false,
           });
         }
       }
@@ -4110,6 +4279,7 @@ sup a {
           <td class="tiny">${esc(n.mods)}<br><span class="muted">${esc(n.track)}</span></td>
           <td class="tiny">${dur}</td>
           <td><span class="build-pill ${cls}">${esc(n.build)}</span></td>
+          <td class="tiny skip-col">${esc(n.skip || "-")}</td>
           <td class="tiny">${esc(n.plan)}${n.trinkets ? `<div class="note-trinkets"><strong>Обязательный тринкет:</strong> ${esc(n.trinkets)}</div>` : ""}</td>
         </tr>`;
       }).join("");
@@ -4142,9 +4312,11 @@ sup a {
     function topValidBosses() {
       const tc = DATA.topCompare;
       if (!tc || !tc.bosses) return [];
+      const order = new Map((DATA.fights || []).map((f, i) => [f.id, i]));
       return tc.bosses
         .map((b) => ({ ...b, top: (b.top || []).filter((t) => t && !t.error && t.rankingDps) }))
-        .filter((b) => b.egor && b.top && b.top.length);
+        .filter((b) => b.egor && b.top && b.top.length)
+        .sort((a, b) => (order.has(a.ourFightId) ? order.get(a.ourFightId) : 999) - (order.has(b.ourFightId) ? order.get(b.ourFightId) : 999));
     }
     function topAvgCpm(b, k) {
       if (!b.top.length) return 0;
@@ -4167,32 +4339,24 @@ sup a {
         { l: `${PLAYER} · средний DPS`, v: fmt(DATA.meta.dps), s: `${DATA.meta.kills} боссов · игрок + питомцы` },
         { l: "Топ-1 WCL · средний DPS", v: "-", s: "-" },
         { l: `${PLAYER} от топ-1`, v: "-", s: "-" },
-        { l: `${PLAYER} от топ-3`, v: "-", s: "-" },
+        { l: "Отставание от топ-1", v: "-", s: "-" },
       ];
       el.innerHTML = cards.map((c) => `<div class="sim-card"><div class="l">${esc(c.l)}</div><div class="v">${esc(c.v)}</div><div class="s">${esc(c.s)}</div></div>`).join("");
       document.getElementById("top-lead").textContent = "-";
       const hawkNote = document.getElementById("top-hawk-note");
       if (hawkNote) hawkNote.textContent = "-";
-      document.querySelector("#top-boss-table tbody").innerHTML = fights.map((f) => `<tr class="clickable" data-top-boss="${f.id}">
-        <td><div class="boss-name">${bossIc(f.short)}<span>${esc(bossFull(f.short, f.name))}</span></div></td>
-        <td class="num"><strong>${fmt(f.dps, 1)}</strong></td>
-        <td><div class="top-name">-<small>- · - DPS</small></div></td>
-        <td class="num">-</td>
-        <td class="num"><span class="top-pct">-</span></td>
-        <td class="num"><span class="top-pct">-</span></td>
-        <td class="num tiny muted">${fmt(f.dur, 1)} / -</td>
-      </tr>`).join("");
+      document.getElementById("top-boss-chart").innerHTML = `<div class="muted">Сравнение с топами WCL: -</div>`;
       const b = fights.find((x) => x.id === selectedTopBoss) || fights[0];
       if (!b) return;
       document.getElementById("top-detail-title").innerHTML = `${bossIc(b.short)}<span>${esc(bossFull(b.short, b.name))}: ${esc(PLAYER)} против топов WCL</span>`;
-      document.getElementById("top-detail-sub").textContent = "WCL characterRankings · Hunter / Marksmanship · DPS: -";
+      document.getElementById("top-detail-sub").textContent = "WCL · Hunter / Marksmanship · DPS по рейтингу: -";
       const cards2 = [`<div class="top-card egor">
         <div class="rk">Твой лог · ${esc(bossFull(b.short, b.name))}</div>
         <div class="nm">${esc(PLAYER)}</div>
         <div class="dps">${fmt(b.dps, 1)}<span>DPS</span></div>
         <div class="meta">${fmt(b.dur, 1)} с · ${fmt(b.playerDps, 1)} игрок + ${fmt(b.petDps, 1)} пет<br>${(b.castCounts.multi || 0)} Multi-Shot · ${(b.castCounts.volley || 0)} Volley · -% от топ-1</div>
       </div>`];
-      for (let rank = 1; rank <= 3; rank++) cards2.push(`<div class="top-card"><div class="rk">#${rank} WCL · топ-${rank}</div><div class="nm">-</div><div class="dps">-<span>DPS</span></div><div class="meta">- с · -<br>-</div></div>`);
+      for (let rank = 1; rank <= 3; rank++) cards2.push(`<div class="top-card"><div class="rk">#${rank} в WCL</div><div class="nm">-</div><div class="dps">-<span>DPS</span></div><div class="meta">- с · -<br>-</div></div>`);
       document.getElementById("top-cards").innerHTML = cards2.join("");
       document.getElementById("top-dps-bars").innerHTML = "";
       document.getElementById("top-diff-list").innerHTML = `<div class="top-diff-row">${ic("other")}<div>Данные топов WCL: -</div></div>`;
@@ -4210,47 +4374,85 @@ sup a {
       const lead = document.getElementById("top-lead");
       const egorAvg = valid.reduce((s, b) => s + b.egor.dps, 0) / valid.length;
       const top1Avg = valid.reduce((s, b) => s + b.top[0].rankingDps, 0) / valid.length;
-      const top3Avg = valid.reduce((s, b) => s + b.top.reduce((x, t) => x + t.rankingDps, 0) / b.top.length, 0) / valid.length;
       const pct1 = valid.reduce((s, b) => s + b.egor.dps / b.top[0].rankingDps, 0) / valid.length * 100;
-      const pct3 = valid.reduce((s, b) => s + b.egor.dps / (b.top.reduce((x, t) => x + t.rankingDps, 0) / b.top.length), 0) / valid.length * 100;
       const byPct = valid.slice().sort((a, b) => (b.egor.dps / b.top[0].rankingDps) - (a.egor.dps / a.top[0].rankingDps));
       const best = byPct[0], worst = byPct[byPct.length - 1];
-      const worstFight = DATA.fights.find((f) => f.id === worst.ourFightId);
-      const worstNote = worstFight && worstFight.deathEnd != null ? ` (смерть на ${fmt(worstFight.deathEnd, 1)} с — не прохил, не ошибка ротации)` : "";
+      const gapAvg = top1Avg - egorAvg;
+      const gapText = gapAvg >= 0 ? `${fmt(gapAvg, 1)} DPS` : `+${fmt(Math.abs(gapAvg), 1)} DPS`;
       const cards = [
         { l: `${PLAYER} · средний DPS`, v: fmt(egorAvg, 1), s: `${valid.length} боссов · игрок + питомцы` },
-        { l: "Топ-1 WCL · средний DPS", v: fmt(top1Avg, 1), s: "лучший Marksmanship на каждом боссе" },
-        { l: `${PLAYER} от топ-1`, v: pct1.toFixed(0) + "%", s: `лучший — ${bossFull(best.short, best.boss)} ${(best.egor.dps / best.top[0].rankingDps * 100).toFixed(0)}%` },
-        { l: `${PLAYER} от топ-3`, v: pct3.toFixed(0) + "%", s: `топ-3 avg · средний разрыв с топ-1 ${fmt(top1Avg - egorAvg, 1)} DPS` },
+        { l: "Топ-1 WCL · средний DPS", v: fmt(top1Avg, 1), s: "лучший результат на каждом боссе" },
+        { l: `${PLAYER} от топ-1`, v: pct1.toFixed(0) + "%", s: `в среднем по ${valid.length} боссам` },
+        { l: "Отставание от топ-1", v: gapText, s: "в среднем за бой" },
       ];
       el.innerHTML = cards.map((c) => `<div class="sim-card"><div class="l">${esc(c.l)}</div><div class="v">${esc(c.v)}</div><div class="s">${esc(c.s)}</div></div>`).join("");
-      lead.innerHTML = `Лучше всего: <strong style="color:var(--text)">${esc(bossFull(best.short, best.boss))}</strong> — ${(best.egor.dps / best.top[0].rankingDps * 100).toFixed(0)}% от топ-1 (${fmt(best.egor.dps, 1)} против ${fmt(best.top[0].rankingDps, 1)} DPS). Хуже всего: <strong style="color:var(--text)">${esc(bossFull(worst.short, worst.boss))}</strong> — ${(worst.egor.dps / worst.top[0].rankingDps * 100).toFixed(0)}% (${fmt(worst.egor.dps, 1)} против ${fmt(worst.top[0].rankingDps, 1)} DPS)${esc(worstNote)}.`;
+      lead.innerHTML = `Лучше всего: <strong style="color:var(--text)">${esc(bossFull(best.short, best.boss))}</strong> — ${fmt(best.egor.dps, 1)} DPS (${(best.egor.dps / best.top[0].rankingDps * 100).toFixed(0)}% от топ-1). Хуже всего: <strong style="color:var(--text)">${esc(bossFull(worst.short, worst.boss))}</strong> — ${fmt(worst.egor.dps, 1)} DPS (${(worst.egor.dps / worst.top[0].rankingDps * 100).toFixed(0)}%).`;
       const noHawkTop1 = valid.filter((b) => ((b.top[0].castCats || {}).hawk || 0) === 0).length;
       const hawkNote = document.getElementById("top-hawk-note");
-      if (hawkNote) hawkNote.innerHTML = `<strong style="color:var(--gold)">Hawk / HHA:</strong> у топ-1 Summon Hawk 0 на ${noHawkTop1} из ${valid.length} боссов; Hawk не критерий отставания — подробности в «Билде».`;
+      if (hawkNote) hawkNote.innerHTML = `<strong style="color:var(--gold)">Hawk:</strong> у топ-1 Summon Hawk не использовался на ${noHawkTop1} из ${valid.length} боссов — Hawk не критерий отставания, подробнее во вкладке «Билд».`;
     }
-    function renderTopBossTable() {
+    function renderTopChart() {
       const valid = topValidBosses();
-      const tb = document.querySelector("#top-boss-table tbody");
-      tb.innerHTML = valid.map((b) => {
+      const el = document.getElementById("top-boss-chart");
+      if (!el) return;
+      const fightsById = new Map((DATA.fights || []).map((f) => [f.id, f]));
+      const simOf = (b) => {
+        const f = fightsById.get(b.ourFightId);
+        return f && f.simDps != null ? Number(f.simDps) : null;
+      };
+      const maxDps = Math.max(1, ...valid.flatMap((b) => [b.egor.dps, b.top[0].rankingDps, simOf(b) || 0]));
+      const rows = valid.map((b) => {
         const e = b.egor, t1 = b.top[0];
-        const t3 = b.top.reduce((s, t) => s + t.rankingDps, 0) / b.top.length;
-        const p1 = e.dps / t1.rankingDps * 100, p3 = e.dps / t3 * 100;
-        return `<tr class="clickable ${b.ourFightId === selectedTopBoss ? "active" : ""}" data-top-boss="${b.ourFightId}">
-          <td><div class="boss-name">${bossIc(b.short)}<span>${esc(bossFull(b.short, b.boss))}</span></div></td>
-          <td class="num"><strong>${fmt(e.dps, 1)}</strong></td>
-          <td><div class="top-name">${esc(t1.name)}<small>${esc([t1.guild, t1.server].filter(Boolean).join(" · ") || "—")} · ${fmt(t1.rankingDps, 1)} DPS</small></div></td>
-          <td class="num">${fmt(t3, 1)}</td>
-          <td class="num"><span class="top-pct ${topPctClass(p1)}">${p1.toFixed(0)}%</span></td>
-          <td class="num"><span class="top-pct ${topPctClass(p3)}">${p3.toFixed(0)}%</span></td>
-          <td class="num tiny muted">${fmt(e.dur, 1)} / ${fmt(t1.dur, 1)}</td>
-        </tr>`;
+        const p1 = e.dps / t1.rankingDps * 100;
+        const simDps = simOf(b);
+        const full = bossFull(b.short, b.boss);
+        const yourW = Math.max(2, Math.min(100, Math.round(e.dps / maxDps * 100)));
+        const topW = Math.max(2, Math.min(100, Math.round(t1.rankingDps / maxDps * 100)));
+        const simW = simDps != null ? Math.max(2, Math.min(100, Math.round(simDps / maxDps * 100))) : 0;
+        const cls = topPctClass(p1);
+        const simTitle = simDps != null ? ` · Сим: ${fmt(simDps, 1)} DPS` : "";
+        return `<button type="button" class="top-row ${b.ourFightId === selectedTopBoss ? "active" : ""}" data-top-boss="${b.ourFightId}" title="Ты: ${fmt(e.dps, 1)} DPS${simTitle} · Топ-1: ${fmt(t1.rankingDps, 1)} DPS (${esc(t1.name)})">
+          <span class="top-row-head">
+            ${bossIc(b.short)}
+            <span class="top-row-title">
+              <span class="ov-name">${esc(full)}</span>
+              <span class="ov-sub">топ-1 WCL: ${esc(t1.name)}</span>
+            </span>
+            <span class="top-pct ${cls}">${p1.toFixed(0)}% от топ-1</span>
+          </span>
+          <span class="top-bars">
+            <span class="top-bar-line you">
+              <span class="top-bar-label">Ты</span>
+              <span class="ov-track"><span class="ov-fill you" style="width:${yourW}%"></span></span>
+              <span class="top-bar-val">${fmt(e.dps, 1)} <small>DPS</small></span>
+            </span>
+            ${simDps != null ? `<span class="top-bar-line sim">
+              <span class="top-bar-label">Сим</span>
+              <span class="ov-track"><span class="ov-fill sim" style="width:${simW}%"></span></span>
+              <span class="top-bar-val">${fmt(simDps, 1)} <small>DPS</small></span>
+            </span>` : ""}
+            <span class="top-bar-line top">
+              <span class="top-bar-label">Топ-1</span>
+              <span class="ov-track"><span class="ov-fill top" style="width:${topW}%"></span></span>
+              <span class="top-bar-val">${fmt(t1.rankingDps, 1)} <small>DPS</small></span>
+            </span>
+          </span>
+        </button>`;
       }).join("");
-      tb.querySelectorAll("tr").forEach((tr) => {
-        tr.addEventListener("click", () => {
-          selectedTopBoss = Number(tr.getAttribute("data-top-boss"));
-          renderTopBossTable();
+      const legend = `<div class="ov-legend">
+        <span class="ov-legend-item"><i class="ov-dot you"></i>твой DPS</span>
+        <span class="ov-legend-item"><i class="ov-dot sim"></i>сим на твоём гире (без ошибок)</span>
+        <span class="ov-legend-item"><i class="ov-dot top"></i>топ-1 WCL</span>
+        <span class="ov-legend-hint">клик по строке → разбор</span>
+      </div>`;
+      el.innerHTML = legend + `<div class="ov-list">${rows}</div>`;
+      el.querySelectorAll(".top-row").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedTopBoss = Number(btn.getAttribute("data-top-boss"));
+          renderTopChart();
           renderTopDetail(selectedTopBoss);
+          const detail = document.getElementById("top-detail");
+          if (detail && detail.scrollIntoView) detail.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
     }
@@ -4262,28 +4464,24 @@ sup a {
       const push = (icon, html) => items.push({ icon, html });
       const pct = e.dps / t1.rankingDps * 100;
       push("boss", `<b>DPS:</b> ${fmt(e.dps, 1)} против ${fmt(t1.rankingDps, 1)} у ${esc(t1.name)} — ${pct.toFixed(0)}% от топ-1; длительность ${fmt(e.dur, 1)} с против ${fmt(t1.dur, 1)} с.`);
-      const fight = DATA.fights.find((f) => f.id === b.ourFightId);
-      if (fight && fight.deathEnd != null) {
-        push("other", `<b>Смерть:</b> на ${fmt(fight.deathEnd, 1)} с; до конца боя ${fmt(fight.dur - fight.deathEnd, 1)} с без урона — это занижает DPS за бой, но не является ошибкой ротации (недолеченный урон).`);
-      }
       const msAvg = topAvgCpm(b, "multi"), volAvg = topAvgCpm(b, "volley");
       const eMs = eCpm("multi"), eVol = eCpm("volley");
       if ((msAvg - eMs >= 0.5 || volAvg - eVol >= 0.4) && (msAvg > 0.15 || volAvg > 0.15)) {
         const showVol = volAvg > 0.15 || eVol > 0;
         if (showVol) {
-          push("multi", `<b>Multi-Shot / Volley:</b> у тебя ${eCasts("multi")} Multi-Shot и ${eCasts("volley")} Volley (${eMs.toFixed(1)} / ${eVol.toFixed(1)} CPM), у топ-3 в среднем ${topAvgCasts(b, "multi").toFixed(1)} / ${topAvgCasts(b, "volley").toFixed(1)} каст. (${msAvg.toFixed(1)} / ${volAvg.toFixed(1)} CPM).`);
+          push("multi", `<b>Multi-Shot / Volley:</b> у тебя ${eCasts("multi")} Multi-Shot и ${eCasts("volley")} Volley (${eMs.toFixed(1)} / ${eVol.toFixed(1)} каст/мин), у топ-3 в среднем ${topAvgCasts(b, "multi").toFixed(1)} / ${topAvgCasts(b, "volley").toFixed(1)} каст. (${msAvg.toFixed(1)} / ${volAvg.toFixed(1)} каст/мин).`);
         } else {
-          push("multi", `<b>Multi-Shot:</b> у тебя ${eCasts("multi")} каст. (${eMs.toFixed(1)} CPM), у топ-3 в среднем ${topAvgCasts(b, "multi").toFixed(1)} каст. (${msAvg.toFixed(1)} CPM).`);
+          push("multi", `<b>Multi-Shot:</b> у тебя ${eCasts("multi")} каст. (${eMs.toFixed(1)} каст/мин), у топ-3 в среднем ${topAvgCasts(b, "multi").toFixed(1)} каст. (${msAvg.toFixed(1)} каст/мин).`);
         }
       }
       const arcAvg = topAvgCpm(b, "arcane"), eArc = eCpm("arcane");
-      if (arcAvg - eArc >= 1.5) push("arcane", `<b>Arcane Shot:</b> топ-3 используют чаще — ${arcAvg.toFixed(1)} CPM (${topAvgCasts(b, "arcane").toFixed(0)} каст.) против ${eArc.toFixed(1)} CPM (${eCasts("arcane")} каст.) у тебя.`);
+      if (arcAvg - eArc >= 1.5) push("arcane", `<b>Arcane Shot:</b> топ-3 используют чаще — ${arcAvg.toFixed(1)} каст/мин (${topAvgCasts(b, "arcane").toFixed(0)} каст.) против ${eArc.toFixed(1)} каст/мин (${eCasts("arcane")} каст.) у тебя.`);
       const aimAvg = topAvgCpm(b, "aimed"), eAim = eCpm("aimed");
-      if (eAim - aimAvg >= 1.2) push("aimed", `<b>Aimed Shot:</b> у тебя больше — ${eAim.toFixed(1)} CPM (${eCasts("aimed")} каст.) против ${aimAvg.toFixed(1)} CPM (${topAvgCasts(b, "aimed").toFixed(0)} каст.) у топ-3.`);
+      if (eAim - aimAvg >= 1.2) push("aimed", `<b>Aimed Shot:</b> у тебя больше — ${eAim.toFixed(1)} каст/мин (${eCasts("aimed")} каст.) против ${aimAvg.toFixed(1)} каст/мин (${topAvgCasts(b, "aimed").toFixed(0)} каст.) у топ-3.`);
       const autoAvg = topAvgCpm(b, "auto"), eAuto = eCpm("auto");
-      if (autoAvg - eAuto >= 1.5) push("auto", `<b>Auto Shot:</b> у топ-3 ${autoAvg.toFixed(1)} CPM (${topAvgCasts(b, "auto").toFixed(0)} автоатак) против ${eAuto.toFixed(1)} CPM (${eCasts("auto")}) у тебя — меньше автоатак между кастами.`);
+      if (autoAvg - eAuto >= 1.5) push("auto", `<b>Auto Shot:</b> у топ-3 ${autoAvg.toFixed(1)} каст/мин (${topAvgCasts(b, "auto").toFixed(0)} автоатак) против ${eAuto.toFixed(1)} каст/мин (${eCasts("auto")} автоатак) у тебя — меньше автоатак между кастами.`);
       const serpAvg = topAvgCpm(b, "serpent"), eSerp = eCpm("serpent");
-      if (serpAvg - eSerp >= 1.2) push("serpent", `<b>Serpent Sting:</b> у топ-3 ${serpAvg.toFixed(1)} CPM (${topAvgCasts(b, "serpent").toFixed(0)} каст.) против ${eSerp.toFixed(1)} CPM (${eCasts("serpent")}) у тебя.`);
+      if (serpAvg - eSerp >= 1.2) push("serpent", `<b>Serpent Sting:</b> у топ-3 ${serpAvg.toFixed(1)} каст/мин (${topAvgCasts(b, "serpent").toFixed(0)} каст.) против ${eSerp.toFixed(1)} каст/мин (${eCasts("serpent")} каст.) у тебя.`);
       const cdRows = [["rf", "Rapid Fire"], ["bf", "Blood Fury"], ["bh", "Blackhand's Breadth"], ["frenzy", "Major Frenzy Potion"], ["rune", "Dark Rune"]];
       const cdDiff = [];
       for (const [k, name] of cdRows) if (topAvgCpm(b, k) - eCpm(k) >= 0.35) cdDiff.push(`${name}: ${topAvgCasts(b, k).toFixed(1)} против ${eCasts(k)} каст.`);
@@ -4304,7 +4502,7 @@ sup a {
       const e = b.egor, t1 = b.top[0];
       const t3 = b.top.reduce((s, t) => s + t.rankingDps, 0) / b.top.length;
       document.getElementById("top-detail-title").innerHTML = `${bossIc(b.short)}<span>${esc(bossFull(b.short, b.boss))}: ${esc(PLAYER)} против топов WCL</span>`;
-      document.getElementById("top-detail-sub").textContent = "WCL characterRankings · Hunter / Marksmanship · DPS";
+      document.getElementById("top-detail-sub").textContent = "WCL · Hunter / Marksmanship · DPS по рейтингу";
       const ePct = e.dps / t1.rankingDps * 100;
       const cards = [];
       cards.push(`<div class="top-card egor">
@@ -4317,7 +4515,7 @@ sup a {
         const diff = Math.abs(t.dps - t.rankingDps) / t.rankingDps;
         const evNote = diff > 0.02 ? `<br><span title="Сумма событий WCL включает урон от механик/окружения или другое окно боя; рейтинг WCL — основной">по событиям: ${fmt(t.dps, 1)} DPS</span>` : "";
         cards.push(`<div class="top-card">
-          <div class="rk">#${t.rank} WCL · топ-${t.rank}</div>
+          <div class="rk">#${t.rank} в WCL</div>
           <div class="nm">${esc(t.name)}</div>
           <div class="dps">${fmt(t.rankingDps, 1)}<span>DPS</span></div>
           <div class="meta">${fmt(t.dur, 1)} с · ${esc([t.guild, t.server].filter(Boolean).join(" · ") || "—")}<br>${topReportLink(t)}${evNote}</div>
@@ -4369,7 +4567,7 @@ sup a {
       if (!valid.length) { topFallback(); return; }
       if (!valid.some((b) => b.ourFightId === selectedTopBoss)) selectedTopBoss = valid[0].ourFightId;
       renderTopSummary();
-      renderTopBossTable();
+      renderTopChart();
       renderTopDetail(selectedTopBoss);
     }
 
@@ -4401,7 +4599,7 @@ sup a {
         document.querySelector("#build-top-boss-table tbody").innerHTML = `<tr><td colspan="7" class="muted">-</td></tr>`;
         document.getElementById("build-top-note").textContent = "-";
         document.querySelector("#build-sim-table tbody").innerHTML = `<tr><td colspan="5" class="muted">-</td></tr>`;
-        document.getElementById("build-egor-list").innerHTML = `<li><strong>Билд:</strong> ${esc(buildLabel)} · ${esc(ilvl)}.</li><li><strong>Таланты:</strong> -</li><li><strong>Сим:</strong> -</li><li><strong>Пет и Hawk:</strong> -</li><li><strong>Hawk/HHA:</strong> -</li><li><strong>2T/4T:</strong> -</li>`;
+        document.getElementById("build-egor-list").innerHTML = `<li><strong>Билд:</strong> ${esc(buildLabel)} · ${esc(ilvl)}.</li><li><strong>Таланты:</strong> -</li><li><strong>Сим:</strong> -</li><li><strong>Пет и Hawk:</strong> -</li><li><strong>Hawk и Arcane Shot:</strong> -</li><li><strong>2 цели / 4+ цели:</strong> -</li>`;
         document.getElementById("build-meta-list").innerHTML = `<li><strong>Таланты:</strong> -</li><li><strong>Сим:</strong> -</li><li><strong>Когда брать:</strong> -</li><li><strong>Ротация:</strong> -</li><li><strong>Гир:</strong> -</li>`;
         document.getElementById("build-hha-note").textContent = "-";
         document.getElementById("build-gear-note").textContent = "-";
@@ -4422,60 +4620,56 @@ sup a {
       const altFour = dps(isLone ? "4t_ff" : "4t_lone_wolf");
       const cards = [
         {
-          l: `Текущий · ${curLabel}`,
-          v: curSt != null ? `${fmt(curSt, 0)} DPS ST` : "-",
-          s: `билд: ${buildLabel} · ${ilvl}${eg.setPieces ? ` · ${eg.setPieces} T1` : ""}${curTwo != null ? ` · 2T ${fmt(curTwo, 0)}` : ""}${curFour != null ? ` · 4T ${fmt(curFour, 0)}` : ""}`,
+          l: `Текущий билд · ${curLabel}`,
+          v: curSt != null ? `${fmt(curSt, 0)} DPS (1 цель)` : "-",
+          s: `билд: ${buildLabel} · ${ilvl}${eg.setPieces ? ` · ${eg.setPieces} T1` : ""}${curTwo != null ? ` · 2 цели ${fmt(curTwo, 0)}` : ""}${curFour != null ? ` · 4+ цели ${fmt(curFour, 0)}` : ""}`,
         },
         {
-          l: `Второй спек · ${altLabel}`,
-          v: altSt != null ? `${fmt(altSt, 0)} / ${altFour != null ? fmt(altFour, 0) : "-"}` : "-",
-          s: altSt != null ? `ST / 4T на твоём гире · 4T ${signed(pct(altFour, curFour))}${altTwo != null ? ` · 2T ${signed(pct(altTwo, curTwo))}` : ""}` : "сим: -",
+          l: `Другой билд · ${altLabel}`,
+          v: altSt != null ? `${fmt(altSt, 0)} DPS (1 цель)` : "-",
+          s: altSt != null ? `на твоём гире · 2 цели ${signed(pct(altTwo, curTwo))} · 4+ цели ${signed(pct(altFour, curFour))} к текущему` : "сим: -",
         },
         {
           l: "Гир · Hunter Raid BiS",
-          v: dps("st_bis_pet") != null ? `${fmt(dps("st_bis_pet"), 0)} DPS ST` : "-",
+          v: dps("st_bis_pet") != null ? `${fmt(dps("st_bis_pet"), 0)} DPS (1 цель)` : "-",
           s: dps("st_bis_pet") != null ? `${signed(pct(dps("st_bis_pet"), curSt))} к твоему гиру · 5 T1 · лук 70` : "сим: -",
         },
       ];
       document.getElementById("build-cards").innerHTML = cards.map((c) => `<div class="sim-card"><div class="l">${esc(c.l)}</div><div class="v">${esc(c.v)}</div><div class="s">${esc(c.s)}</div></div>`).join("");
-      let rule1, rule2, rule4;
-      if (curSt != null && altSt != null) {
-        const stDiff = pct(altSt, curSt);
-        rule1 = `${curLabel} — ${fmt(curSt, 0)} DPS ST${Math.abs(stDiff) <= 1 ? " (паритет с " + altLabel + ")" : stDiff > 0 ? `; ${altLabel} ${signed(stDiff)}` : `; ${curLabel} ${signed(-stDiff)} к ${altLabel}`}.`;
-      } else rule1 = "-";
-      if (curTwo != null && altTwo != null) {
-        const d = pct(altTwo, curTwo);
-        rule2 = `${Math.abs(d) <= 1 ? "Паритет билдов" : d > 0 ? `${altLabel} ${signed(d)}` : `${curLabel} ${signed(-d)} к ${altLabel}`} — ${fmt(curTwo, 0)} против ${fmt(altTwo, 0)} DPS.`;
-      } else rule2 = "-";
-      if (curFour != null && altFour != null) {
-        const d = pct(altFour, curFour);
-        rule4 = `${Math.abs(d) <= 1 ? "Паритет билдов" : d > 0 ? `${altLabel} ${signed(d)}` : `${curLabel} ${signed(-d)} к ${altLabel}`} — ${fmt(curFour, 0)} против ${fmt(altFour, 0)} DPS.`;
-      } else rule4 = "-";
+      const curName = isLone ? "Lone Wolf" : "Focused Fire + Hawk";
+      const altName = isLone ? "Focused Fire + Hawk" : "Lone Wolf";
+      const ruleText = (aLabel, bLabel, aVal, bVal) => {
+        if (aVal == null || bVal == null) return "-";
+        const diff = pct(bVal, aVal);
+        if (Math.abs(diff) <= 1) return `Почти одинаково: ${aLabel} — ${fmt(aVal, 0)} DPS, ${bLabel} — ${fmt(bVal, 0)} DPS.`;
+        if (diff > 0) return `${bLabel} сильнее: ${fmt(bVal, 0)} против ${fmt(aVal, 0)} DPS (+${Math.abs(pct(bVal, aVal)).toFixed(1)}%).`;
+        return `${aLabel} сильнее: ${fmt(aVal, 0)} против ${fmt(bVal, 0)} DPS (+${Math.abs(pct(aVal, bVal)).toFixed(1)}%).`;
+      };
+      const rule1 = ruleText(curName, altName, curSt, altSt);
+      const rule2 = ruleText(curName, altName, curTwo, altTwo);
+      const rule4 = ruleText(curName, altName, curFour, altFour);
       document.getElementById("build-callout").innerHTML = `<strong>Правило для тебя:</strong>
         <ul>
           <li><strong>1 цель:</strong> ${esc(rule1)}</li>
           <li><strong>2 цели:</strong> ${esc(rule2)}</li>
           <li><strong>4 и более целей:</strong> ${esc(rule4)}</li>
         </ul>
-        <span class="muted">${curSt != null ? `Сим wowsimcli${DATA.meta.simIterations ? ` (${DATA.meta.simIterations} итераций)` : ""} на твоём гире; топы WCL чаще играют ${bc.counts.lone >= bc.counts.focused ? "Lone Wolf" : "Focused Fire"} (${bc.counts.lone} LW / ${bc.counts.focused} FF в выборке).` : "Сим и рекомендации по билду: -."}</span>`;
-      const shortBuild = (e) => e.buildKey === "lone" ? "LW 5/43/3" : e.buildKey === "hybrid" ? (e.points && e.points.bm != null ? `гибрид ${e.points.bm}/${e.points.mm}/${e.points.sv}` : "гибрид") : e.buildKey === "focused" ? (e.points && e.points.bm != null ? (e.points.bm === 16 && e.points.mm === 32 && e.points.sv === 3 ? "FF 16/32/3" : `FF ${e.points.bm}/${e.points.mm}/${e.points.sv}`) : "FF") : "другой";
+        <span class="muted">${curSt != null ? `Сим wowsimcli${DATA.meta.simIterations ? ` (${DATA.meta.simIterations} итераций)` : ""} на твоём гире; топы WCL чаще играют ${bc.counts.lone >= bc.counts.focused ? "Lone Wolf" : "Focused Fire"} (${bc.counts.lone} Lone Wolf / ${bc.counts.focused} Focused Fire в выборке).` : "Сим и рекомендации по билду: -."}</span>`;
+      const shortBuild = (e) => e.buildKey === "lone" ? "Lone Wolf 5/43/3" : e.buildKey === "hybrid" ? (e.points && e.points.bm != null ? `гибрид ${e.points.bm}/${e.points.mm}/${e.points.sv}` : "гибрид") : e.buildKey === "focused" ? (e.points && e.points.bm != null ? (e.points.bm === 16 && e.points.mm === 32 && e.points.sv === 3 ? "Focused Fire 16/32/3" : `Focused Fire ${e.points.bm}/${e.points.mm}/${e.points.sv}`) : "Focused Fire") : "другой";
       const simGroup = (b) => {
         const f = DATA.fights.find((x) => x.id === b.id);
         const grp = f && f.group ? f.group : "st";
-        const cfg = grp === "st" ? { ff: "st_base", lw: "st_lone_wolf", tag: "ST" } : grp === "two" ? { ff: "2t_base", lw: "2t_lone_wolf", tag: "2T" } : { ff: "4t_base", lw: "4t_lone_wolf", tag: "4T" };
+        const cfg = grp === "st" ? { ff: "st_base", lw: "st_lone_wolf" } : grp === "two" ? { ff: "2t_base", lw: "2t_lone_wolf" } : { ff: "4t_base", lw: "4t_lone_wolf" };
         const ff = dps(cfg.ff), lw = dps(cfg.lw);
-        return { grp, tag: cfg.tag, ff, lw, lwDelta: pct(lw, ff) };
+        return { grp, ff, lw, lwDelta: pct(lw, ff) };
       };
       const topMixOf = (top) => {
         const builds = [...new Set(top.map((e) => e.buildKey))];
-        return builds.length > 1 ? "топ-3: смешанные" : builds[0] === "lone" ? "топ-3: LW" : builds[0] === "focused" ? "топ-3: FF" : "топ-3: гибрид";
+        return builds.length > 1 ? "топ-3: смешанные" : builds[0] === "lone" ? "топ-3: Lone Wolf" : builds[0] === "focused" ? "топ-3: Focused Fire" : "топ-3: гибрид";
       };
       const flagFor = (b) => {
         if (isLone) return "Lone Wolf — без пета и Hawk";
-        const flags = [`пет ${fmt(b.petDps, 0)} DPS (${fmt(b.petShare, 0)}%)`];
-        if (b.hawkCasts === 0) flags.push("Hawk не призывался");
-        else flags.push(`Hawk не активен ${fmt(b.hawkUptime0, 0)} с`);
-        return flags.join(" · ");
+        return `пет ${fmt(b.petDps, 0)} DPS (${fmt(b.petShare, 0)}%)`;
       };
       const groupDefs = [{ key: "st", label: "1 цель" }, { key: "two", label: "2 цели" }, { key: "many", label: "4 и более целей" }];
       const bossRowHtml = (b) => {
@@ -4486,14 +4680,25 @@ sup a {
         let recLabel, recCls, recText;
         if (s.grp === "many") {
           const lwBetter = s.lwDelta != null && s.lwDelta > 0;
-          recLabel = lwBetter ? "Lone Wolf" : curLabel;
-          recCls = lwBetter ? "lone" : isLone ? "lone" : "focused";
-          recText = s.lwDelta != null ? `4+ цели: LW ${signed(s.lwDelta)} к FF+Hawk. ${topMix}.` : `Сим: -. ${topMix}.`;
+          recLabel = lwBetter ? "Lone Wolf" : "Focused Fire + Hawk";
+          recCls = lwBetter ? "lone" : "focused";
+          recText = s.lwDelta != null
+            ? Math.abs(s.lwDelta) <= 1
+              ? `4+ цели: билды почти равны — Focused Fire ${fmt(s.ff, 0)}, Lone Wolf ${fmt(s.lw, 0)} DPS. ${topMix}.`
+              : lwBetter
+                ? `4+ цели: Lone Wolf сильнее — ${fmt(s.lw, 0)} против ${fmt(s.ff, 0)} DPS. ${topMix}.`
+                : `4+ цели: Focused Fire + Hawk сильнее — ${fmt(s.ff, 0)} против ${fmt(s.lw, 0)} DPS. ${topMix}.`
+            : `Сим: -. ${topMix}.`;
         } else {
           const ffBetter = s.ff != null && s.lw != null && s.ff >= s.lw;
+          const near = s.ff != null && s.lw != null && Math.abs(pct(s.lw, s.ff)) <= 1;
           recLabel = ffBetter || s.ff == null ? "Focused Fire + Hawk" : "Lone Wolf";
           recCls = recLabel.startsWith("Lone") ? "lone" : "focused";
-          recText = s.ff != null && s.lw != null ? `${s.grp === "two" ? "2 цели" : "1 цель"}: FF+Hawk ${fmt(s.ff, 0)} против LW ${fmt(s.lw, 0)} (${signed(pct(s.lw, s.ff))}). ${topMix}.` : `Сим: -. ${topMix}.`;
+          recText = s.ff != null && s.lw != null
+            ? near
+              ? `${s.grp === "two" ? "2 цели" : "1 цель"}: билды почти равны — Focused Fire ${fmt(s.ff, 0)}, Lone Wolf ${fmt(s.lw, 0)} DPS. ${topMix}.`
+              : `${s.grp === "two" ? "2 цели" : "1 цель"}: ${ffBetter ? "Focused Fire + Hawk сильнее" : "Lone Wolf сильнее"} — ${fmt(s.ff, 0)} против ${fmt(s.lw, 0)} DPS. ${topMix}.`
+            : `Сим: -. ${topMix}.`;
         }
         return `<tr>
           <td><div class="boss-name">${bossIc(b.short)}<span>${esc(bossFull(b.short, b.name))}</span></div><div class="tiny muted">${fmt(b.dur, 0)} с · ${fmt(b.dps, 0)} DPS</div></td>
@@ -4502,23 +4707,12 @@ sup a {
           <td class="rec">${esc(recText)} <span class="tiny muted">${esc(flagFor(b))}</span></td>
         </tr>`;
       };
-      const tableRows = [];
-      for (const g of groupDefs) {
-        const rows = (bc.bosses || []).filter((b) => simGroup(b).grp === g.key);
-        if (!rows.length) continue;
-        const s = simGroup(rows[0]);
-        let groupText;
-        if (s.ff != null && s.lw != null) {
-          const cmp = Math.abs(s.lwDelta) <= 1 ? "паритет (±1%)" : s.lwDelta > 0 ? `LW ${signed(s.lwDelta)} к FF+Hawk` : `FF+Hawk ${signed(-s.lwDelta)} к LW`;
-          groupText = `<strong>${g.label}</strong> · Сим на твоём гире (${s.tag}): <strong>FF+Hawk ${fmt(s.ff, 0)}</strong> против <strong>LW ${fmt(s.lw, 0)}</strong> DPS → <strong>${cmp}</strong>`;
-        } else groupText = `<strong>${g.label}</strong> · Сим: -`;
-        tableRows.push(`<tr class="group-row"><td colspan="4">${groupText}</td></tr>`);
-        for (const b of rows) tableRows.push(bossRowHtml(b));
-      }
+      const order = new Map((DATA.fights || []).map((f, i) => [f.id, i]));
+      const tableRows = (bc.bosses || []).slice().sort((a, b) => (order.get(a.id) ?? 999) - (order.get(b.id) ?? 999)).map(bossRowHtml);
       document.querySelector("#build-boss-table tbody").innerHTML = tableRows.join("") || `<tr><td colspan="4" class="muted">-</td></tr>`;
       document.getElementById("build-boss-note").innerHTML = curSt != null
-        ? `<strong>Сим:</strong> wowsimcli${DATA.meta.simIterations ? `, ${DATA.meta.simIterations} итераций` : ""}, 180 с, полный набор рейд-баффов; 1 цель — ST, 2 цели — 2T, 4 и более — 4T. На твоём гире: ${isLone ? "LW" : "FF+Hawk"} — текущий билд.<br><span class="muted">«Hawk не активен N с» — сколько секунд боя не было ни одного активного ястреба (Hawk живёт 18 с, одновременно максимум 2). «Hawk не призывался» — 0 кастов Summon Hawk за бой.</span>`
-        : `<strong>Сим и рекомендации по билду:</strong> -.<br><span class="muted">«Hawk не активен N с» — сколько секунд боя не было ни одного активного ястреба; «Hawk не призывался» — 0 кастов Summon Hawk за бой.</span>`;
+        ? `<strong>Сим:</strong> wowsimcli${DATA.meta.simIterations ? `, ${DATA.meta.simIterations} итераций` : ""}, 180 с, полный набор рейд-баффов; для 1 цели, 2 целей и 4+ целей. На твоём гире: ${isLone ? "Lone Wolf" : "Focused Fire + Hawk"} — текущий билд.`
+        : `<strong>Сим и рекомендации по билду:</strong> -.`;
       const validTop = (DATA.topCompare && DATA.topCompare.bosses ? DATA.topCompare.bosses : []).map((b) => ({ ...b, top: (b.top || []).filter((t) => t && !t.error && t.rankingDps) })).filter((b) => b.top.length);
       const top1 = bc.top1 || { lone: 0, focused: 0, hybrid: 0, other: 0 };
       const topTotal = (bc.topEntries || []).length;
@@ -4533,8 +4727,8 @@ sup a {
         const avgSim = avg(btAll, (x) => x.simDps);
         const avgTopIlvl = avg(btAll, (x) => x.ilvl);
         const avgTopSet = avg(btAll, (x) => x.setPieces);
-        document.getElementById("build-top-verdict").innerHTML = `<strong>Короткий ответ:</strong> в выборке топ-3 WCL ${topTotal} записей: ${bc.counts.lone} Lone Wolf, ${bc.counts.focused} Focused Fire, ${bc.counts.hybrid} гибрид; в топ-1 — ${top1.lone} LW и ${top1.focused} FF.${avgIlvl != null ? ` Средний ilvl у FF 16/32/3 — ${avgIlvl}, у тебя ${eg.ilvl != null ? eg.ilvl : "-"} ilvl и ${eg.setPieces} T1.` : ""}${btAll.length ? ` Сим топ-1 (wowsimcli${DATA.meta.simIterations ? `, ${DATA.meta.simIterations} итераций` : ""}) совпадает с фактом в пределах ±6% у ${within} из ${btAll.length} боссов; средний факт ${fmt(avgActual, 0)} против сима ${fmt(avgSim, 0)}. У топ-1 в среднем ${avgTopIlvl != null ? avgTopIlvl.toFixed(1) : "-"} ilvl и ${avgTopSet != null ? avgTopSet.toFixed(1) : "-"} T1 против ${eg.ilvl != null ? eg.ilvl : "-"} ilvl и ${eg.setPieces} T1 у тебя.` : " Симы топ-1: -."}`;
-        const buildName = (k) => k === "lone" ? "LW 5/43/3" : k === "focused" ? "FF 16/32/3" : k === "hybrid" ? "гибрид" : "другой";
+        document.getElementById("build-top-verdict").innerHTML = `<strong>Короткий ответ:</strong> в выборке топ-3 WCL ${topTotal} записей: ${bc.counts.lone} Lone Wolf, ${bc.counts.focused} Focused Fire, ${bc.counts.hybrid} гибрид; в топ-1 — ${top1.lone} Lone Wolf и ${top1.focused} Focused Fire.${avgIlvl != null ? ` Средний ilvl у Focused Fire 16/32/3 — ${avgIlvl}, у тебя ${eg.ilvl != null ? eg.ilvl : "-"} ilvl и ${eg.setPieces} T1.` : ""}${btAll.length ? ` Сим топ-1 (wowsimcli${DATA.meta.simIterations ? `, ${DATA.meta.simIterations} итераций` : ""}) совпадает с фактом в пределах ±6% у ${within} из ${btAll.length} боссов; средний факт ${fmt(avgActual, 0)} против сима ${fmt(avgSim, 0)}. У топ-1 в среднем ${avgTopIlvl != null ? avgTopIlvl.toFixed(1) : "-"} ilvl и ${avgTopSet != null ? avgTopSet.toFixed(1) : "-"} T1 против ${eg.ilvl != null ? eg.ilvl : "-"} ilvl и ${eg.setPieces} T1 у тебя.` : " Симы топ-1: -."}`;
+        const buildName = (k) => k === "lone" ? "Lone Wolf 5/43/3" : k === "focused" ? "Focused Fire 16/32/3" : k === "hybrid" ? "гибрид" : "другой";
         const verdictOf = (x) => {
           if (Math.abs(x.deltaPct) <= 6) return x.targets >= 4 ? "4 цели: сим = факт" : x.aoeShare >= 15 ? "билд+гир + AoE аддов" : "билд+гир объясняют";
           if (x.deltaPct > 6) return x.aoeShare >= 15 ? "AoE/расходники + бафы" : "короткий бой + бафы/проки";
@@ -4579,16 +4773,16 @@ sup a {
       const simRows = [];
       if (isLone) {
         simRows.push({ label: "Lone Wolf · 5/43/3 (текущий)", st: "st_base", two: "2t_base", many: "4t_base", note: "база на твоём гире" });
-        simRows.push({ label: "Focused Fire · пет + Hawk", st: "st_ff", two: "2t_ff", many: "4t_ff", note: `ST ${signed(pct(altSt, curSt))} · 2T ${signed(pct(altTwo, curTwo))} · 4T ${signed(pct(altFour, curFour))} к Lone Wolf` });
+        simRows.push({ label: "Focused Fire · пет + Hawk", st: "st_ff", two: "2t_ff", many: "4t_ff", note: `1 цель ${signed(pct(altSt, curSt))} · 2 цели ${signed(pct(altTwo, curTwo))} · 4+ цели ${signed(pct(altFour, curFour))} к Lone Wolf` });
       } else {
         simRows.push({ label: "Focused Fire · пет + Hawk (текущий)", st: "st_base", two: "2t_base", many: "4t_base", note: "база на твоём гире" });
-        simRows.push({ label: "Focused Fire · без пета", st: "st_no_pet", note: `${signed(pct(dps("st_no_pet"), curSt))} ST: Focused Fire не работает без пета` });
-        simRows.push({ label: "Focused Fire · без Hawk", st: "st_no_hawk", note: `${signed(pct(dps("st_no_hawk"), curSt))} ST: Arcane занимает общее 6 с КД` });
-        simRows.push({ label: "Focused Fire · без пета и Hawk", st: "st_no_pet_no_hawk", note: `${signed(pct(dps("st_no_pet_no_hawk"), curSt))} ST` });
-        simRows.push({ label: "Lone Wolf · 5/43/3", st: "st_lone_wolf", two: "2t_lone_wolf", many: "4t_lone_wolf", note: `ST ${signed(pct(altSt, curSt))} · 2T ${signed(pct(altTwo, curTwo))} · 4T ${signed(pct(altFour, curFour))} к Focused Fire` });
+        simRows.push({ label: "Focused Fire · без пета", st: "st_no_pet", note: `${signed(pct(dps("st_no_pet"), curSt))} на 1 цели: Focused Fire не работает без пета` });
+        simRows.push({ label: "Focused Fire · без Hawk", st: "st_no_hawk", note: `${signed(pct(dps("st_no_hawk"), curSt))} на 1 цели: Arcane занимает общее 6 с КД` });
+        simRows.push({ label: "Focused Fire · без пета и Hawk", st: "st_no_pet_no_hawk", note: `${signed(pct(dps("st_no_pet_no_hawk"), curSt))} на 1 цели` });
+        simRows.push({ label: "Lone Wolf · 5/43/3", st: "st_lone_wolf", two: "2t_lone_wolf", many: "4t_lone_wolf", note: `1 цель ${signed(pct(altSt, curSt))} · 2 цели ${signed(pct(altTwo, curTwo))} · 4+ цели ${signed(pct(altFour, curFour))} к Focused Fire` });
       }
-      simRows.push({ label: "Focused Fire · Hunter Raid BiS", st: "st_bis_pet", two: "2t_bis_pet", many: "4t_bis_pet", note: `${signed(pct(dps("st_bis_pet"), curSt))} ST к твоему гиру` });
-      simRows.push({ label: "Lone Wolf · Hunter Raid BiS", st: "st_bis_lone_wolf", two: "2t_bis_lone_wolf", many: "4t_bis_lone_wolf", note: `ST ${signed(pct(dps("st_bis_lone_wolf"), dps("st_bis_pet")))} · 2T ${signed(pct(dps("2t_bis_lone_wolf"), dps("2t_bis_pet")))} · 4T ${signed(pct(dps("4t_bis_lone_wolf"), dps("4t_bis_pet")))} к FF BiS` });
+      simRows.push({ label: "Focused Fire · Hunter Raid BiS", st: "st_bis_pet", two: "2t_bis_pet", many: "4t_bis_pet", note: `${signed(pct(dps("st_bis_pet"), curSt))} на 1 цели к твоему гиру` });
+      simRows.push({ label: "Lone Wolf · Hunter Raid BiS", st: "st_bis_lone_wolf", two: "2t_bis_lone_wolf", many: "4t_bis_lone_wolf", note: `1 цель ${signed(pct(dps("st_bis_lone_wolf"), dps("st_bis_pet")))} · 2 цели ${signed(pct(dps("2t_bis_lone_wolf"), dps("2t_bis_pet")))} · 4+ цели ${signed(pct(dps("4t_bis_lone_wolf"), dps("4t_bis_pet")))} к Focused Fire BiS` });
       document.querySelector("#build-sim-table tbody").innerHTML = simRows.map((r) => `<tr>
         <td>${esc(r.label)}</td>
         <td class="num"><strong>${dps(r.st) != null ? fmt(dps(r.st), 0) : "-"}</strong></td>
@@ -4598,7 +4792,6 @@ sup a {
       </tr>`).join("");
       const petFights = fights.filter((f) => f.petDps > 0);
       const hawkFights = fights.filter((f) => (f.castCounts.hawk || 0) > 0);
-      const hawkInactiveTotal = fights.reduce((s, f) => s + (f.hawk ? f.hawk.zero : 0), 0);
       const ownSt = simVal("st_base");
       const ownHawk = ownSt && ownSt.casts && typeof ownSt.casts["Summon Hawk"] === "number" ? ownSt.casts["Summon Hawk"] : null;
       const ownArcane = ownSt && ownSt.casts && typeof ownSt.casts["Arcane Shot"] === "number" ? ownSt.casts["Arcane Shot"] : null;
@@ -4606,10 +4799,10 @@ sup a {
       const hawkNoHawkArcane = st2 && st2.casts && typeof st2.casts["Arcane Shot"] === "number" ? st2.casts["Arcane Shot"] : null;
       document.getElementById("build-egor-list").innerHTML = `
         <li><strong>Таланты:</strong> ${eg.points.bm} BM / ${eg.points.mm} MM / ${eg.points.sv} SV, ${esc(buildLabel)}; ${isLone ? "без пета и Hawk" : "пет + Hawk"}.</li>
-        <li><strong>Сим:</strong> ${curSt != null ? `${fmt(curSt, 0)} ST / ${fmtOrDash(curTwo)} 2T / ${fmtOrDash(curFour)} 4T` : "-"}${curSt != null && dps("st_no_pet") != null ? `; без пета ${signed(pct(dps("st_no_pet"), curSt))} ST, без Hawk ${signed(pct(dps("st_no_hawk"), curSt))} ST` : ""}.</li>
-        <li><strong>Пет и Hawk:</strong> ${isLone ? "Lone Wolf — без пета и Hawk." : `пет ${fmt(DATA.meta.petDps)} DPS; бои с петом: ${petFights.length} из ${fights.length}; Hawk не активен ${Math.round(hawkInactiveTotal)} с, бои с Hawk: ${hawkFights.length} из ${fights.length}.`}</li>
-        <li><strong>Hawk/HHA:</strong> ${ownSt ? (isLone ? `Lone Wolf: Arcane Shot ${ownArcane != null ? ownArcane : "-"} за 180 с (${ownArcane != null ? (ownArcane / 3).toFixed(1) : "-"}/мин).` : `Сим ST: ${ownHawk != null ? ownHawk : "-"} Hawk + ${ownArcane != null ? ownArcane : "-"} Arcane за 180 с${ownHawk != null && ownArcane != null ? ` (${((ownHawk + ownArcane) / 3).toFixed(1)} каста/мин)` : ""}${hawkNoHawkArcane != null ? `; без Hawk — ${hawkNoHawkArcane} Arcane` : ""}. Summon Hawk и Arcane Shot делят 6-секундное КД.`) : "-"}</li>
-        <li><strong>2T/4T:</strong> ${curSt != null ? `Multi-Shot при 2 и более целях, Volley при 4 и более целях; в симе 2T ${fmtOrDash(curTwo)} / 4T ${fmtOrDash(curFour)} DPS.` : "-"}</li>`;
+        <li><strong>Сим:</strong> ${curSt != null ? `${fmt(curSt, 0)} на 1 цели / ${fmtOrDash(curTwo)} на 2 целях / ${fmtOrDash(curFour)} на 4+ целях` : "-"}${curSt != null && dps("st_no_pet") != null ? `; без пета ${signed(pct(dps("st_no_pet"), curSt))} на 1 цели, без Hawk ${signed(pct(dps("st_no_hawk"), curSt))} на 1 цели` : ""}.</li>
+        <li><strong>Пет и Hawk:</strong> ${isLone ? "Lone Wolf — без пета и Hawk." : `пет ${fmt(DATA.meta.petDps)} DPS; бои с петом: ${petFights.length} из ${fights.length}; Hawk использовался в ${hawkFights.length} из ${fights.length} боёв.`}</li>
+        <li><strong>Hawk и Arcane Shot:</strong> ${ownSt ? (isLone ? `Lone Wolf: Arcane Shot ${ownArcane != null ? ownArcane : "-"} за 180 с (${ownArcane != null ? (ownArcane / 3).toFixed(1) : "-"}/мин).` : `Сим на 1 цели: ${ownHawk != null ? ownHawk : "-"} Hawk + ${ownArcane != null ? ownArcane : "-"} Arcane за 180 с${ownHawk != null && ownArcane != null ? ` (${((ownHawk + ownArcane) / 3).toFixed(1)} каста/мин)` : ""}${hawkNoHawkArcane != null ? `; без Hawk — ${hawkNoHawkArcane} Arcane` : ""}. Summon Hawk и Arcane Shot делят 6-секундное КД.`) : "-"}</li>
+        <li><strong>2 цели / 4+ цели:</strong> ${curSt != null ? `Multi-Shot при 2 и более целях, Volley при 4 и более целях; в симе 2 цели ${fmtOrDash(curTwo)} / 4+ цели ${fmtOrDash(curFour)} DPS.` : "-"}</li>`;
       const altSimSt = isLone ? dps("st_ff") : dps("st_lone_wolf");
       const altSimFour = isLone ? dps("4t_ff") : dps("4t_lone_wolf");
       const altSimTwo = isLone ? dps("2t_ff") : dps("2t_lone_wolf");
@@ -4619,19 +4812,19 @@ sup a {
       const altBetter = altSimSt != null && curSt != null ? (altSimSt > curSt ? "1 цель" : "") + (altSimFour != null && curFour != null && altSimFour > curFour ? `${altSimSt > curSt ? ", " : ""}4+ целей` : "") : "";
       document.getElementById("build-meta-list").innerHTML = `
         <li><strong>Таланты:</strong> ${isLone ? "16 BM / 32 MM / 3 SV, Focused Fire + пет + Hawk" : "5 BM / 43 MM / 3 SV, Lone Wolf; без пета и Hawk; Imp Arcane Shot 5/5 + Efficiency 5/5"}.</li>
-        <li><strong>Сим:</strong> ${altSimSt != null ? `${fmt(altSimSt, 0)} ST / ${fmtOrDash(altSimTwo)} 2T / ${fmtOrDash(altSimFour)} 4T; при 4 и более целях ${signed(pct(altSimFour, curFour))} к текущему билду` : "-"}.</li>
+        <li><strong>Сим:</strong> ${altSimSt != null ? `${fmt(altSimSt, 0)} на 1 цели / ${fmtOrDash(altSimTwo)} на 2 целях / ${fmtOrDash(altSimFour)} на 4+ целях; на 4+ целях ${signed(pct(altSimFour, curFour))} к текущему билду` : "-"}.</li>
         <li><strong>Когда брать:</strong> ${altBetter ? altBetter + " (по симу на твоём гире)" : "-"}.</li>
         <li><strong>Ротация:</strong> ${altSimCasts ? `${isLone ? `Hawk ${altHawk != null ? altHawk : "-"}, ` : ""}Arcane ${altArcane != null ? altArcane : "-"} за 180 с${altArcane != null ? ` (${(altArcane / 3).toFixed(1)}/мин)` : ""}.` : "-"}</li>
-        <li><strong>Гир:</strong> ${eg.setPieces != null ? `${eg.setPieces} T1 и ${eg.ilvl != null ? eg.ilvl : "-"} ilvl` : "-"}${dps("st_bis_pet") != null && curSt != null ? `; Hunter Raid BiS ${fmt(dps("st_bis_pet"), 0)} ST (${signed(pct(dps("st_bis_pet"), curSt))})` : "; сим BiS: -"}.</li>`;
+        <li><strong>Гир:</strong> ${eg.setPieces != null ? `${eg.setPieces} T1 и ${eg.ilvl != null ? eg.ilvl : "-"} ilvl` : "-"}${dps("st_bis_pet") != null && curSt != null ? `; Hunter Raid BiS ${fmt(dps("st_bis_pet"), 0)} на 1 цели (${signed(pct(dps("st_bis_pet"), curSt))})` : "; сим BiS: -"}.</li>`;
       const hhaNote = document.getElementById("build-hha-note");
       if (hhaNote) {
         if (ownSt) {
           const baseTotal = ownHawk != null && ownArcane != null ? ownHawk + ownArcane : null;
-          hhaNote.innerHTML = `<strong>Общее КД Hawk и Arcane Shot:</strong> Summon Hawk и Arcane Shot делят 6-секундное КД (GCD 1.5 с). HHA — это Hawk → Hawk → Arcane с шагом 6 с, а не три каста подряд. Сим это учитывает: ${isLone ? `Lone Wolf — Arcane Shot ${ownArcane != null ? ownArcane : "-"} за 180 с (${ownArcane != null ? (ownArcane / 3).toFixed(1) : "-"}/мин).` : `база ${ownHawk != null ? ownHawk : "-"} Hawk + ${ownArcane != null ? ownArcane : "-"} Arcane за 180 с${baseTotal != null ? ` (${(baseTotal / 3).toFixed(1)} каста/мин)` : ""}${hawkNoHawkArcane != null ? `; без Hawk — ${hawkNoHawkArcane} Arcane` : ""}.`}`;
+          hhaNote.innerHTML = `<strong>Общее КД Hawk и Arcane Shot:</strong> Summon Hawk и Arcane Shot делят 6-секундное КД (пауза между кастами 1.5 с). Цикл — Hawk → Hawk → Arcane с шагом 6 с, а не три каста подряд. Сим это учитывает: ${isLone ? `Lone Wolf — Arcane Shot ${ownArcane != null ? ownArcane : "-"} за 180 с (${ownArcane != null ? (ownArcane / 3).toFixed(1) : "-"}/мин).` : `база ${ownHawk != null ? ownHawk : "-"} Hawk + ${ownArcane != null ? ownArcane : "-"} Arcane за 180 с${baseTotal != null ? ` (${(baseTotal / 3).toFixed(1)} каста/мин)` : ""}${hawkNoHawkArcane != null ? `; без Hawk — ${hawkNoHawkArcane} Arcane` : ""}.`}`;
         } else hhaNote.textContent = "-";
       }
       document.getElementById("build-gear-note").innerHTML = curSt != null && dps("st_bis_pet") != null
-        ? `<strong>Сим на одном APL и баффах:</strong> твой гир — ${fmt(curSt, 0)} ST; Hunter Raid BiS — ${fmt(dps("st_bis_pet"), 0)} (${signed(pct(dps("st_bis_pet"), curSt))}); Lone Wolf BiS — ${fmtOrDash(dps("st_bis_lone_wolf"))}. Главный разрыв — гир и Tier 1, а не выбор билда.`
+        ? `<strong>Сим на одном APL и баффах:</strong> твой гир — ${fmt(curSt, 0)} на 1 цели; Hunter Raid BiS — ${fmt(dps("st_bis_pet"), 0)} (${signed(pct(dps("st_bis_pet"), curSt))}); Lone Wolf BiS — ${fmtOrDash(dps("st_bis_lone_wolf"))}. Главный разрыв — гир и Tier 1, а не выбор билда.`
         : `<strong>Сим по гиру:</strong> -.`;
       if (gu && gu.upgrades && gu.base) {
         const ups = gu.upgrades.slice().sort((a, b) => b.delta - a.delta);
@@ -4656,6 +4849,223 @@ sup a {
       document.getElementById("build-bis-note").innerHTML = `Hunter Raid BiS — сет из приложенного сима: 5 предметов Wildstalker's (Tier 1), лук Premier High Warlord's Recurve, Blackmaw Chopper, Kindred Bands, Locket of Forbidden Love.${dps("st_bis_pet") != null ? ` DPS этого сета на том же APL — в таблице сим-проверки выше.` : ` Сим этого сета: -.`}`;
     }
 
+    // ---------- Prep ----------
+    function prepChip(text, cls, title) {
+      return `<span class="prep-chip ${cls || ""}"${title ? ` title="${esc(title)}"` : ""}>${esc(text)}</span>`;
+    }
+    function renderPrep() {
+      const p = DATA.prep;
+      const plural = (n, one, few, many) => { const m = n % 10, h = n % 100; if (m === 1 && h !== 11) return one; if (m >= 2 && m <= 4 && (h < 12 || h > 14)) return few; return many; };
+      const summaryEl = document.getElementById("prep-summary");
+      const detailsEl = document.getElementById("prep-details");
+      const spendEl = document.getElementById("prep-spend");
+      const tb = document.querySelector("#prep-table tbody");
+      const skipEl = document.getElementById("prep-skip-notes");
+      if (!p) {
+        if (summaryEl) summaryEl.innerHTML = `<div class="prep-card"><div class="k">Подготовка</div><div class="v">-</div><div class="d">Данных подготовки нет</div></div>`;
+        if (detailsEl) detailsEl.innerHTML = `<div class="prep-box"><h3>Чары и баффы</h3><div class="prep-chips">${prepChip("данных нет", "muted")}</div></div>`;
+        if (spendEl) spendEl.innerHTML = `<div class="prep-box"><h3>Итого за рейд</h3><div class="prep-chips">${prepChip("данных нет", "muted")}</div></div>`;
+        if (tb) tb.innerHTML = `<tr><td colspan="4" class="muted">-</td></tr>`;
+        if (skipEl) skipEl.innerHTML = `<div class="prep-skip"><div class="note">-</div></div>`;
+        return;
+      }
+      const st = p.stats || {};
+      const statItems = [
+        ["Сила", st.strength != null ? Math.round(Number(st.strength)) : null],
+        ["Ловкость", st.agility != null ? Math.round(Number(st.agility)) : null],
+        ["Интеллект", st.intellect != null ? Math.round(Number(st.intellect)) : null],
+        ["Выносливость", st.stamina != null ? Math.round(Number(st.stamina)) : null],
+        ["Дух", st.spirit != null ? Math.round(Number(st.spirit)) : null],
+        ["Крит (WCL)", st.crit != null ? Math.round(Number(st.crit)) : null],
+        ["Броня", st.armor != null ? Math.round(Number(st.armor)) : null],
+      ].filter(([, v]) => v != null);
+      const statChips = statItems.map(([k, v]) => prepChip(`${k}: ${v}`, "")).join("");
+      const ench = p.enchants || { items: [], missing: [] };
+      const raid = p.raidBuffs || [];
+      const rbIssues = raid.filter((b) => b.providerInRaid && b.missingFights > 0 && !b.optional);
+      const rbOptional = raid.filter((b) => b.providerInRaid && b.missingFights > 0 && b.optional);
+      const sum = p.summary || {};
+      const noPotion = (sum.noPotionFights || []).length;
+      const noRune = (sum.noRuneFights || []).length;
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <div class="prep-card">
+            <div class="k">Билд и статы</div>
+            <div class="v">${esc(p.spec || "-")}</div>
+            <div class="d">${esc(p.build || "-")}</div>
+            <div class="prep-stats">${statChips || prepChip("статы: -", "muted")}</div>
+          </div>
+          <div class="prep-card">
+            <div class="k">Чары</div>
+            <div class="v">${ench.missing.length ? ench.missing.length + " не хватает" : "все есть"}</div>
+            <div class="d">${ench.missing.length ? "Нет чар: " + esc(ench.missing.join(", ")) : "Базовые слоты закрыты"}</div>
+          </div>
+          <div class="prep-card">
+            <div class="k">Рейд-баффы</div>
+            <div class="v">${rbIssues.length ? rbIssues.length + " " + plural(rbIssues.length, "проблема", "проблемы", "проблем") : "ок"}</div>
+            <div class="d">${rbIssues.length ? esc(rbIssues.map((b) => `${b.label}: нет на ${b.missingFights} ${plural(b.missingFights, "бою", "боях", "боях")}${b.missingFull && b.missingFull.length ? ` — ${b.missingFull.join(", ")}` : ""}`).join("; ")) : "Ключевые баффы были на пуле"}${rbOptional.length ? " · необязательные: " + esc(rbOptional.map((b) => b.label).join(", ")) : ""}</div>
+          </div>
+          <div class="prep-card">
+            <div class="k">Расходники за рейд</div>
+            <div class="v">${sum.spendTotal || 0} шт.</div>
+            <div class="d">не нажато/спало: ${sum.unusedTotal || 0} · без зелья: ${noPotion} · без руны в мили: ${noRune}</div>
+          </div>`;
+      }
+      if (detailsEl) {
+        const enchChips = (ench.items || []).map((e) => {
+          const has = e.enchant && e.enchant !== "-";
+          const cls = has ? "ok" : e.core ? "bad" : "muted";
+          return prepChip(`${e.label}: ${e.enchant || "-"}`, cls, e.item || "");
+        }).join("");
+        const weaponChips = (p.weaponBuffs || []).map((w) => prepChip(`Временное: ${w.name}`, "ok")).join("");
+        const raidChips = raid.map((b) => {
+          if (!b.providerInRaid) return prepChip(`${b.label}: нет класса (${b.from})`, "muted");
+          if (b.missingFights > 0) return prepChip(`${b.label}: нет${b.missingNames && b.missingNames.length ? ` (${b.missingNames.join(", ")})` : ""}`, b.optional ? "warn" : "bad", b.missingFull && b.missingFull.length ? `Нет на боях: ${b.missingFull.join(", ")}` : "");
+          return prepChip(`${b.label}: ок`, "ok");
+        }).join("");
+        detailsEl.innerHTML = `
+          <div class="prep-box">
+            <h3>Чары и временные баффы на оружие</h3>
+            <div class="prep-chips">${enchChips || prepChip("чары: -", "muted")}${weaponChips}</div>
+          </div>
+          <div class="prep-box">
+            <h3>Рейд-баффы на охотнике</h3>
+            <div class="prep-chips">${raidChips || prepChip("данных нет", "muted")}</div>
+          </div>`;
+      }
+      const spend = p.spend || { total: [], byKind: {} };
+      if (spendEl) {
+        const totalChips = (spend.total || []).map((x) => prepChip(`${x.name} ×${x.count}`, "ok")).join("");
+        const kindChips = Object.entries(spend.byKind || {}).map(([k, v]) => prepChip(`${k}: ${v}`, "muted")).join("");
+        spendEl.innerHTML = `
+          <div class="prep-box">
+            <h3>Итого за рейд</h3>
+            <div class="prep-chips">${totalChips || prepChip("нет данных", "muted")}</div>
+            <div class="prep-stats">${kindChips}</div>
+          </div>`;
+      }
+      const fights = p.fights || [];
+      if (tb) {
+        tb.innerHTML = fights.map((f) => {
+          const atPull = (f.atPull || []).map((x) => prepChip(x.name + (x.wasted ? " (лишний)" : ""), x.wasted ? "bad" : x.status === "kept" ? "ok" : x.status === "death" ? "muted" : "warn", x.detail || "")).join("");
+          const mid = (f.mid || []).map((x) => prepChip(x.name + " (в бою)", x.status === "kept" ? "ok" : "warn", x.detail || "")).join("");
+          const uses = (f.uses || []).map((u) => prepChip(`${u.name} ×${u.count}`, "ok")).join("");
+          const unused = (f.unused || []).length
+            ? `<div class="prep-unused">${f.unused.map(esc).join("<br>")}</div>`
+            : prepChip("всё использовано", "ok");
+          const bossCell = `<div class="boss-name">${bossIc(f.short)}<span>${esc(bossFull(f.short, f.name))}</span></div><div class="tiny muted">${fmt(f.dur)} с</div>`;
+          return `<tr>
+            <td>${bossCell}</td>
+            <td>${atPull || mid ? `<div class="prep-chips">${atPull}${mid}</div>` : '<span class="prep-none">-</span>'}</td>
+            <td>${uses ? `<div class="prep-chips">${uses}</div>` : '<span class="prep-none">-</span>'}</td>
+            <td>${unused}</td>
+          </tr>`;
+        }).join("") || '<tr><td colspan="4" class="muted">-</td></tr>';
+      }
+      if (skipEl) {
+        const seen = new Set();
+        const skips = [];
+        for (const f of fights) {
+          if (seen.has(f.short)) continue;
+          seen.add(f.short);
+          const note = (p.skipByShort || {})[f.short];
+          if (note) skips.push([f.short, note]);
+        }
+        if (!skips.length) {
+          for (const [short, note] of Object.entries(p.skipByShort || {})) skips.push([short, note]);
+        }
+        skipEl.innerHTML = skips.map(([short, note]) => `
+          <div class="prep-skip">
+            <div class="boss">${bossIc(short)}${esc(bossFull(short, short))}</div>
+            <div class="note">${esc(note)}</div>
+          </div>`).join("") || `<div class="prep-skip"><div class="note">-</div></div>`;
+      }
+    }
+
+    // ---------- Audit ----------
+    function auditStatusLabel(st) {
+      return st === "bad" ? "провал" : st === "warn" ? "улучшить" : st === "external" ? "внешнее" : st === "info" ? "инфо" : st === "na" ? "н/д" : "ок";
+    }
+    function renderAudit() {
+      const a = DATA.audit;
+      const sumEl = document.getElementById("audit-summary");
+      const catEl = document.getElementById("audit-categories");
+      const badge = document.getElementById("audit-badge");
+      if (!a) {
+        if (badge) badge.textContent = "";
+        if (sumEl) sumEl.innerHTML = `<div class="audit-card"><div class="k">Аудит</div><div class="v">-</div><div class="d">Данных аудита нет</div></div>`;
+        if (catEl) catEl.innerHTML = "";
+        return;
+      }
+      const s = a.summary || {};
+      if (badge) badge.textContent = s.playerErrors ? String(s.playerErrors) : "";
+      const cards = [
+        { k: "Ошибки охотника", v: s.playerErrors || 0, d: `провалов: ${s.playerBad || 0} · улучшить: ${s.playerWarn || 0}` },
+        { k: "Внешние факторы", v: s.external || 0, d: "смерти, рейд-баффы, Wisdom — не ошибка ротации" },
+        { k: "Пройдено проверок", v: s.passed || 0, d: "без замечаний" },
+        { k: "Не оценивается", v: s.na || 0, d: "например, предкаст Sniper Shot до пула" },
+      ];
+      if (sumEl) sumEl.innerHTML = cards.map((c) => `<div class="audit-card"><div class="k">${esc(c.k)}</div><div class="v">${esc(String(c.v))}</div><div class="d">${esc(c.d)}</div></div>`).join("");
+      if (!catEl) return;
+      catEl.innerHTML = (a.categories || []).map((cat) => {
+        const counts = { bad: 0, warn: 0, ok: 0, na: 0, other: 0 };
+        for (const it of cat.items || []) {
+          if (it.status === "bad") counts.bad++;
+          else if (it.status === "warn") counts.warn++;
+          else if (it.status === "ok") counts.ok++;
+          else if (it.status === "na") counts.na++;
+          else counts.other++;
+        }
+        const chips = [
+          counts.bad ? `<span class="prep-chip bad">${counts.bad} провал.</span>` : "",
+          counts.warn ? `<span class="prep-chip warn">${counts.warn} улучшить</span>` : "",
+          counts.ok ? `<span class="prep-chip ok">${counts.ok} ок</span>` : "",
+          counts.na ? `<span class="prep-chip muted">${counts.na} н/д</span>` : "",
+          counts.other ? `<span class="prep-chip muted">${counts.other} внеш./инфо</span>` : "",
+        ].join("");
+        const items = (cat.items || []).map((it) => {
+          const bossCls = it.status === "bad" ? "bad" : it.status === "warn" ? "warn" : it.status === "ok" ? "ok" : "muted";
+          const bosses = (it.bosses || []).map((b) => `<span class="prep-chip ${bossCls}">${esc(b.name || b.short)}${b.detail ? " — " + esc(b.detail) : ""}</span>`).join("");
+          const evidence = (it.evidence || []).map((e) => `<span class="chip">${esc(e)}</span>`).join("");
+          const action = it.actionTab
+            ? `<button type="button" class="btn small audit-action" data-audit-tab="${esc(it.actionTab)}"${it.actionBossId ? ` data-audit-boss="${it.actionBossId}"` : ""}>${esc(it.actionLabel || "Открыть")} →</button>`
+            : "";
+          return `<div class="audit-item ${esc(it.status)}">
+            <div class="audit-item-head">
+              <span class="audit-pill ${esc(it.status)}">${esc(auditStatusLabel(it.status))}</span>
+              <span class="audit-title">${esc(it.title)}</span>
+              <span class="audit-kind">${it.kind === "player" ? "ошибка охотника" : it.kind === "external" ? "внешний фактор" : "информация"}</span>
+            </div>
+            <div class="audit-text">${esc(it.summary)}</div>
+            ${it.details ? `<div class="audit-detail">${esc(it.details)}</div>` : ""}
+            ${bosses ? `<div class="audit-bosses">${bosses}</div>` : ""}
+            ${evidence ? `<div class="audit-evidence">${evidence}</div>` : ""}
+            ${action}
+          </div>`;
+        }).join("");
+        return `<div class="audit-cat">
+          <div class="audit-cat-head">
+            <div><h2>${esc(cat.title)}</h2><span class="sub">${esc(cat.sub)}</span></div>
+            <div class="prep-chips">${chips}</div>
+          </div>
+          <div class="audit-items">${items || '<div class="audit-text">-</div>'}</div>
+        </div>`;
+      }).join("");
+      catEl.querySelectorAll(".audit-action").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.getAttribute("data-audit-tab");
+          const boss = btn.getAttribute("data-audit-boss");
+          if (boss) {
+            selectedBoss = Number(boss);
+            switchTab(tab);
+            if (tab === "timeline") renderTimeline(selectedBoss);
+          } else {
+            switchTab(tab);
+          }
+        });
+      });
+    }
+
     // ---------- Init ----------
     function applyGenericText() {
       const m = DATA.meta;
@@ -4668,7 +5078,8 @@ sup a {
       setHtml("hero-breakdown", `<div><strong style="color:var(--text)">${fmt(m.playerDps)}</strong> DPS игрок + <strong style="color:var(--text)">${fmt(m.petDps)}</strong> DPS питомец</div><div>${m.kills} боссов · ${fmtDur(m.dur)} боя</div>`);
       setText("checklist-intro", `${DATA.checklist.length} правил, которые определяют качество ротации в этих логах. Полоса — выполнение относительно порога, справа — что именно происходит.`);
       const simSt = DATA.groups && DATA.groups.st ? DATA.groups.st.simDps : null;
-      setText("overview-chart-sub", simSt ? `твой DPS по WCL против одноцелевого сима (${fmt(simSt, 1)} DPS)` : "твой DPS по WCL против одноцелевого сима (- DPS)");
+      setText("overview-chart-title", "DPS по боссам");
+      setText("overview-chart-sub", simSt ? `факт WCL против одноцелевого сима (${fmt(simSt, 1)} DPS)` : `средний DPS за бой по WCL · ${DATA.fights.length} боссов · игрок + питомцы`);
       setText("overview-chart-note", ex.overviewNote || "-");
       setText("bosses-intro", ex.bossesIntro || "-");
       setText("bosses-note", ex.bossesNote || "-");
@@ -4678,13 +5089,13 @@ sup a {
       setText("top-caveat", ex.topCaveat || "-");
       setText("top-th-player", `${m.player} DPS`);
       setText("top-compare-summary", `DPS и что отличается: ${m.player} против топов`);
-      setText("top-cpm-summary", `CPM и касты по способностям: ${m.player} против топ-1/топ-3`);
+      setText("top-cpm-summary", `Касты в минуту и число кастов: ${m.player} против топ-1/топ-3`);
       setText("build-intro", DATA.meta.hasSim
         ? `Какой билд брать на каждом боссе. Сим wowsimcli${DATA.meta.simIterations ? ` (${DATA.meta.simIterations} итераций)` : ""} на твоём гире и APL, топы WCL и гир из combatantinfo; где данных нет — «-».`
         : "Какой билд брать на каждом боссе. Персональный сим, топы WCL, гир и BiS: - (данных пока нет); факты WCL — ниже.");
       setHtml("build-boss-intro", DATA.meta.hasSim
-        ? "<strong>Как читать:</strong> <strong>FF+Hawk</strong> — Focused Fire 16/32/3 + пет + Summon Hawk; <strong>LW</strong> — Lone Wolf 5/43/3 без пета и Hawk. В заголовках групп — сравнение сима, в строках — топ-3, рекомендация и что учесть."
-        : "<strong>Как читать:</strong> <strong>FF+Hawk</strong> — Focused Fire 16/32/3 + пет + Summon Hawk; <strong>LW</strong> — Lone Wolf 5/43/3 без пета и Hawk. Сим, топ-3 и рекомендации: -; факты WCL — в строках.");
+        ? "<strong>Как читать:</strong> <strong>Focused Fire</strong> — билд с петом и Hawk (16/32/3); <strong>Lone Wolf</strong> — без пета и Hawk (5/43/3). В строках — топ-3 WCL, рекомендация и сравнение с симом."
+        : "<strong>Как читать:</strong> <strong>Focused Fire</strong> — билд с петом и Hawk (16/32/3); <strong>Lone Wolf</strong> — без пета и Hawk (5/43/3). Сим, топ-3 и рекомендации: -; факты WCL — в строках.");
       setText("build-top-summary", DATA.buildTopSims && DATA.buildTopSims.bossTop && DATA.buildTopSims.bossTop.length ? `Топ-1 WCL: факт против сима (${DATA.fights.length} боссов)` : DATA.meta.hasTopCompare ? `Топ-1 WCL: факт и билд (${DATA.fights.length} боссов); сим топ-1: -` : `Топ-1 WCL: факт против сима (${DATA.fights.length} боссов)`);
       setText("timeline-title", DATA.meta.hasSim ? `Таймлайн боя: ${m.player} против эталона APL` : `Таймлайн боя: ${m.player}`);
       setHtml("timeline-sub", DATA.meta.hasSim
@@ -4707,6 +5118,9 @@ sup a {
       setHtml("boss-notes-callout", ex.planBossNotesCallout || "-");
       setText("boss-notes-intro", ex.planBossNotesIntro || "-");
       setText("boss-notes-note", ex.planBossNotesNote || "-");
+      setText("audit-intro", ex.auditIntro || "-");
+      setText("prep-intro", ex.prepIntro || "-");
+      setText("prep-note", ex.prepNote || "-");
       setText("limitations-text", ex.limitations || "-");
       setText("files-text", ex.files || "-");
       setText("footnote", ex.footer || "-");
@@ -4714,7 +5128,7 @@ sup a {
     applyGenericText();
     buildIconDefs();
     renderHero();
-    renderChecklist();
+    renderHumanSummary();
     renderOverviewChart();
     renderBossTable();
     renderTopCompare();
@@ -4722,12 +5136,7 @@ sup a {
     renderBossPills();
     initTimelineUI();
     renderTimeline(selectedBoss);
-    renderEffTable("st");
-    renderCooldowns();
-    renderOpeningPresets();
-    renderOpening();
-    renderPlan();
-    renderBossNotes();
+    renderPrep();
   </script>
   <div id="tl-tip" class="tl-tip" hidden></div>
 </body>

@@ -703,10 +703,13 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
       else exp = alive >= 5 ? 1 + Math.floor((alive - 5) / def.cd) : 0;
       const act = f.castCnt[def.k] || 0;
       expected += exp;
-      actual += act;
-      if (!def.manaBased && act < exp) missed.push(`${f.name} ${act}/${exp}`);
+      if (def.manaBased) actual += act;
+      else {
+        actual += Math.min(act, exp);
+        if (act < exp) missed.push(`${f.name} ${act}/${exp}`);
+      }
     }
-    const shownActual = expected ? Math.min(actual, expected) : actual;
+    const shownActual = def.manaBased && expected ? Math.min(actual, expected) : actual;
     cooldowns.push({
       k: def.k,
       name: def.name,
@@ -753,7 +756,7 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
   const avgSerpent = avgOf(firstVals("serpent"));
   const avgAimed = avgOf(firstVals("aimed"));
   const trackCasts = fights.reduce((s, f) => s + (f.castCnt.track || 0), 0);
-  const openerStatus = trackCasts === 0 && avgSniper != null && avgSniper <= 5 ? "ok" : trackCasts > 0 || (avgSniper != null && avgSniper > 10) ? "warn" : "ok";
+  const openerStatus = trackCasts > 0 ? "warn" : "ok";
   const firstRange = (key) => {
     const vals = firstVals(key);
     if (!vals.length) return "нет";
@@ -800,9 +803,7 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
   const serpSecondPct = twoFights.length ? Math.round((serpDotted.length / twoFights.length) * 100) : null;
   const serpCheckStatus = statusByPct(serpSecondPct, 80);
 
-  const precastFights = fights.filter((f) => f.firstTimes.sniper != null && f.firstTimes.sniper <= 0).length;
-  const openPct = fights.length ? Math.round((precastFights / fights.length) * 100) : null;
-  const openCheckStatus = statusByPct(openPct, 80);
+  const openCheckStatus = "na";
 
   const hmPct = Math.round((hmPass / Math.max(1, fights.length)) * 100);
   const hmCheckStatus = statusByPct(hmPct, 90);
@@ -820,7 +821,7 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
   if (serpDotted.length) dotParts.push(`второй таргет дотнут: ${serpDotted.map((f) => f.name).join(", ")}`);
   const dotDetail = dotParts.length ? `${dotParts.join("; ")}.` : "На двухцелевых боях второго таргета нет.";
   const sniperFirst = firstRange("sniper");
-  const openDetail = `Нет предкаста Sniper Shot (сим начинает за 3.48 с до пула); ${sniperFirst === "нет" ? "первый Sniper Shot не нажат" : `первый Sniper на ${sniperFirst}`}.`;
+  const openDetail = `Предкаст Sniper Shot до пула WCL не показывает (окно боя начинается с пула), поэтому опенер не оценивается; ${sniperFirst === "нет" ? "первый Sniper Shot в окне боя не нажат" : `первый Sniper в окне боя: ${sniperFirst}`}.`;
   const hmDetail = hmWorst.length
     ? `Нет метки: ${hmWorst.map((f) => {
         const g = biggestGap(f.hm.gaps);
@@ -878,11 +879,11 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
     {
       key: "open",
       icon: "sniper",
-      title: "Open strong",
+      title: "Опенер и предкаст Sniper Shot",
       status: openCheckStatus,
-      pct: openPct != null ? openPct : 0,
-      actual: `${precastFights} из ${fights.length}`,
-      target: "≥80%",
+      pct: 0,
+      actual: "н/д",
+      target: "—",
       detail: openDetail,
     },
     {
@@ -934,12 +935,13 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
   }
   if (cdPct < 95) {
     const missedAll = cooldowns.filter((c) => !c.manaBased && c.missed.length);
+    const missedFightCount = new Set(missedAll.flatMap((c) => c.missed.map((m) => m.replace(/\s+\d+\/\d+$/, "")))).size;
     addSug({
       severity: cdPct < 95 ? "major" : "minor",
       key: "cd",
       icon: "rf",
       title: "Кулдауны и расходники",
-      short: `${cdActual} из ${cdExpected} (${cdPct}%) — пропуски на ${missedAll.reduce((s, c) => s + c.missed.length, 0)} боях.`,
+      short: `${cdActual} из ${cdExpected} (${cdPct}%) — пропуски на ${missedFightCount} ${missedFightCount === 1 ? "бою" : "боях"}.`,
       text: `Выноси Rapid Fire, Blood Fury, Blackhand's Breadth и Major Frenzy Potion на пул/первые 5 с и не пропускай по КД. ${missedAll.map((c) => `${c.name}: ${c.missed.join(", ")}`).join("; ")}. Dark Rune — мана-расходник, его жмут по мане, а не на пуле.`,
       evidence: [`${cdActual} / ${cdExpected} (${cdPct}%)`, ...missedAll.slice(0, 3).map((c) => `${c.name}: ${c.missed.length} пропусков`)],
     });
@@ -976,10 +978,10 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
       severity: "minor",
       key: "opener",
       icon: "sniper",
-      title: "Опенер и Track",
-      short: `Sniper в среднем ${avgSniper != null ? avgSniper.toFixed(1) + " с" : "нет"}; Track в бою: ${trackCasts}.`,
-      text: `Track и Aspect of the Hawk — до пула; Sniper Shot — предкастом или сразу после пула. В окне боя первый Sniper: ${firstRange("sniper")}, Serpent: ${firstRange("serpent")}, Aimed: ${firstRange("aimed")}.${trackCasts ? ` Track в бою: ${trackCasts} каст. — лишние GCD.` : ""}`,
-      evidence: [`Sniper: ${firstRange("sniper")}`, `Track в бою: ${trackCasts}`, `Serpent: ${firstRange("serpent")}`],
+      title: "Лишний Track",
+      short: `Track — это способность выслеживания; ты включал её в бою ${trackCasts} ${trackCasts % 10 === 1 && trackCasts % 100 !== 11 ? "раз" : trackCasts % 10 >= 2 && trackCasts % 10 <= 4 && (trackCasts % 100 < 12 || trackCasts % 100 > 14) ? "раза" : "раз"} — это зря тратит время между выстрелами, включай до пула.`,
+      text: `Track и Aspect of the Hawk включаются до пула; Track в бою зря тратит время между выстрелами. Sniper Shot предкастом до пула WCL не показывает (окно начинается с пула), поэтому опенер не оценивается; первый Sniper в окне боя: ${firstRange("sniper")}, Serpent: ${firstRange("serpent")}, Aimed: ${firstRange("aimed")}.`,
+      evidence: [`Track в бою: ${trackCasts}`, `Sniper: ${firstRange("sniper")}`],
     });
   }
   if (hawkStatus !== "ok" && hawkStatus !== "na") {
@@ -1040,7 +1042,7 @@ function analyzeReport({ meta, fightData, player, wipes = 0, sourceUrl = null })
     petDps: Math.round(avgPetDps),
     build: buildLabel,
     ilvl,
-    version: "backend 1.0",
+    version: "backend 1.1",
     generatedAt: new Date().toISOString(),
     sourceUrl: sourceUrl || `https://www.warcraftlogs.com/reports/${meta.code}`,
     hasSim: false,

@@ -1,5 +1,6 @@
 const path = require("path");
 const crypto = require("crypto");
+const { mapLimit } = require("./async");
 const {
   CACHE_DIR,
   gql,
@@ -150,6 +151,7 @@ function rankingsPath(encounterID) {
   return path.join(RANKINGS_DIR, `e${Number(encounterID)}.json`);
 }
 
+const rankingsInflight = new Map();
 async function fetchRankings(encounterID, opts = {}) {
   const enc = Number(encounterID);
   if (!enc) return [];
@@ -160,40 +162,50 @@ async function fetchRankings(encounterID, opts = {}) {
       return cached.rankings;
     }
   }
-  const query = `{worldData{encounter(id:${enc}){name characterRankings(className:"Hunter",specName:"Marksmanship",metric:dps,difficulty:3,size:20,page:1)}}}`;
-  let data;
+  const flightKey = `${enc}|${opts.fresh ? "fresh" : "cached"}`;
+  if (rankingsInflight.has(flightKey)) return rankingsInflight.get(flightKey);
+  const task = (async () => {
+    const query = `{worldData{encounter(id:${enc}){name characterRankings(className:"Hunter",specName:"Marksmanship",metric:dps,difficulty:3,size:20,page:1)}}}`;
+    let data;
+    try {
+      data = await gql(query);
+    } catch (e) {
+      const cached = readJson(file);
+      if (cached && Array.isArray(cached.rankings)) return cached.rankings;
+      throw e;
+    }
+    const cr = data && data.worldData && data.worldData.encounter && data.worldData.encounter.characterRankings;
+    const obj = typeof cr === "string" ? JSON.parse(cr) : cr;
+    const arr = (obj && obj.rankings) || [];
+    const seen = new Set();
+    const out = [];
+    for (const r of arr) {
+      if (!r || !r.report || !r.report.code) continue;
+      const key = `${r.name}|${r.server ? r.server.id + ":" + r.server.name : ""}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({
+        rank: out.length + 1,
+        name: r.name,
+        amount: +(Number(r.amount) || 0).toFixed(1),
+        duration: +((Number(r.duration) || 0) / 1000).toFixed(1),
+        report: r.report.code,
+        fightID: r.report.fightID,
+        guild: r.guild ? r.guild.name : null,
+        server: r.server ? `${r.server.name}-${r.server.region}` : null,
+        bracketData: r.bracketData,
+      });
+      if (out.length >= 10) break;
+    }
+    writeJsonAtomic(file, { encounterID: enc, fetchedAt: new Date().toISOString(), rankings: out });
+    return out;
+  })();
+  rankingsInflight.set(flightKey, task);
   try {
-    data = await gql(query);
-  } catch (e) {
-    const cached = readJson(file);
-    if (cached && Array.isArray(cached.rankings)) return cached.rankings;
-    throw e;
+    return await task;
+  } finally {
+    rankingsInflight.delete(flightKey);
   }
-  const cr = data && data.worldData && data.worldData.encounter && data.worldData.encounter.characterRankings;
-  const obj = typeof cr === "string" ? JSON.parse(cr) : cr;
-  const arr = (obj && obj.rankings) || [];
-  const seen = new Set();
-  const out = [];
-  for (const r of arr) {
-    if (!r || !r.report || !r.report.code) continue;
-    const key = `${r.name}|${r.server ? r.server.id + ":" + r.server.name : ""}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out.push({
-      rank: out.length + 1,
-      name: r.name,
-      amount: +(Number(r.amount) || 0).toFixed(1),
-      duration: +((Number(r.duration) || 0) / 1000).toFixed(1),
-      report: r.report.code,
-      fightID: r.report.fightID,
-      guild: r.guild ? r.guild.name : null,
-      server: r.server ? `${r.server.name}-${r.server.region}` : null,
-      bracketData: r.bracketData,
-    });
-    if (out.length >= 10) break;
-  }
-  writeJsonAtomic(file, { encounterID: enc, fetchedAt: new Date().toISOString(), rankings: out });
-  return out;
 }
 
 function topCacheKey(code, fightID, name) {
@@ -201,64 +213,87 @@ function topCacheKey(code, fightID, name) {
   return path.join(TOP_DIR, `${code}_f${fightID}_${h}.json`);
 }
 
+const topInflight = new Map();
 async function fetchTopFight(code, fightID, playerName) {
   const file = topCacheKey(code, fightID, playerName);
   const cached = readJson(file);
   if (cached && cached.stats) return cached;
-  const meta = await fetchReportMeta(code);
-  const fight = (meta.fights || []).find((f) => Number(f.id) === Number(fightID));
-  if (!fight) throw new Error(`Бой ${fightID} не найден в отчёте ${code}`);
-  const fd = await fetchFightEvents(code, fight);
-  const stats = analyzeTopFight(fd.events, meta.masterData, fight, playerName);
-  const out = { report: code, fightID: Number(fightID), player: playerName, fetchedAt: new Date().toISOString(), stats };
-  writeJsonAtomic(file, out);
-  return out;
+  if (topInflight.has(file)) return topInflight.get(file);
+  const task = (async () => {
+    const meta = await fetchReportMeta(code);
+    const fight = (meta.fights || []).find((f) => Number(f.id) === Number(fightID));
+    if (!fight) throw new Error(`Бой ${fightID} не найден в отчёте ${code}`);
+    const fd = await fetchFightEvents(code, fight);
+    const stats = analyzeTopFight(fd.events, meta.masterData, fight, playerName);
+    const out = { report: code, fightID: Number(fightID), player: playerName, fetchedAt: new Date().toISOString(), stats };
+    writeJsonAtomic(file, out);
+    return out;
+  })();
+  topInflight.set(file, task);
+  try {
+    return await task;
+  } finally {
+    topInflight.delete(file);
+  }
 }
 
 function pdCacheKey(code, fightID) {
   return path.join(PD_DIR, `${code}_f${fightID}.json`);
 }
 
+const pdInflight = new Map();
 async function fetchPlayerDetails(code, fightID, playerName) {
   const file = pdCacheKey(code, fightID);
   let cached = readJson(file);
   if (!cached || !cached.players) {
-    const q = `query($code:String,$f:[Int]){reportData{report(code:$code){playerDetails(fightIDs:$f,includeCombatantInfo:true)}}}`;
-    const data = await gql(q, { code, f: [Number(fightID)] });
-    let pd = data && data.reportData && data.reportData.report && data.reportData.report.playerDetails;
-    if (typeof pd === "string") pd = JSON.parse(pd);
-    const pdata = pd && (pd.data ? pd.data.playerDetails : pd.playerDetails);
-    const all = [...((pdata && pdata.tanks) || []), ...((pdata && pdata.healers) || []), ...((pdata && pdata.dps) || [])];
-    cached = {
-      report: code,
-      fightID: Number(fightID),
-      fetchedAt: new Date().toISOString(),
-      players: all.map((p) => ({
-        name: p.name,
-        type: p.type,
-        specs: p.specs || [],
-        minItemLevel: p.minItemLevel,
-        maxItemLevel: p.maxItemLevel,
-        potionUse: p.potionUse,
-        stats: (p.combatantInfo && p.combatantInfo.stats) || null,
-        talentTree: (p.combatantInfo && p.combatantInfo.talentTree) || [],
-        specIDs: (p.combatantInfo && p.combatantInfo.specIDs) || [],
-        gear: ((p.combatantInfo && p.combatantInfo.gear) || []).map((g) => ({
-          slot: g.slot,
-          id: g.id,
-          name: g.name || null,
-          itemLevel: g.itemLevel,
-          quality: g.quality,
-          permanentEnchant: g.permanentEnchant || null,
-          permanentEnchantName: g.permanentEnchantName || null,
-          gems: g.gems || null,
-          gemNames: g.gemNames || null,
-          setID: g.setID || null,
-          temporaryEnchant: g.temporaryEnchant || null,
-        })),
-      })),
-    };
-    writeJsonAtomic(file, cached);
+    if (pdInflight.has(file)) cached = await pdInflight.get(file);
+    else {
+      const task = (async () => {
+        const q = `query($code:String,$f:[Int]){reportData{report(code:$code){playerDetails(fightIDs:$f,includeCombatantInfo:true)}}}`;
+        const data = await gql(q, { code, f: [Number(fightID)] });
+        let pd = data && data.reportData && data.reportData.report && data.reportData.report.playerDetails;
+        if (typeof pd === "string") pd = JSON.parse(pd);
+        const pdata = pd && (pd.data ? pd.data.playerDetails : pd.playerDetails);
+        const all = [...((pdata && pdata.tanks) || []), ...((pdata && pdata.healers) || []), ...((pdata && pdata.dps) || [])];
+        const out = {
+          report: code,
+          fightID: Number(fightID),
+          fetchedAt: new Date().toISOString(),
+          players: all.map((p) => ({
+            name: p.name,
+            type: p.type,
+            specs: p.specs || [],
+            minItemLevel: p.minItemLevel,
+            maxItemLevel: p.maxItemLevel,
+            potionUse: p.potionUse,
+            stats: (p.combatantInfo && p.combatantInfo.stats) || null,
+            talentTree: (p.combatantInfo && p.combatantInfo.talentTree) || [],
+            specIDs: (p.combatantInfo && p.combatantInfo.specIDs) || [],
+            gear: ((p.combatantInfo && p.combatantInfo.gear) || []).map((g) => ({
+              slot: g.slot,
+              id: g.id,
+              name: g.name || null,
+              itemLevel: g.itemLevel,
+              quality: g.quality,
+              permanentEnchant: g.permanentEnchant || null,
+              permanentEnchantName: g.permanentEnchantName || null,
+              gems: g.gems || null,
+              gemNames: g.gemNames || null,
+              setID: g.setID || null,
+              temporaryEnchant: g.temporaryEnchant || null,
+            })),
+          })),
+        };
+        writeJsonAtomic(file, out);
+        return out;
+      })();
+      pdInflight.set(file, task);
+      try {
+        cached = await task;
+      } finally {
+        pdInflight.delete(file);
+      }
+    }
   }
   const needle = String(playerName || "").toLowerCase();
   const p =
@@ -294,13 +329,13 @@ async function enrichTop({ data, meta, player, code, progress }) {
       events: "WCL events dataType All; damage = player + pets (petOwner); casts = player cast events; DPS = total damage / fight duration",
       topN: TOP_N,
       dpsNote:
-        "DPS игрока — по событиям лога (игрок + питомцы, как в остальном отчёте). DPS топов — рейтинг WCL (rankingDps): у части записей сумма событий включает урон от механик и окружения, который WCL не засчитывает в рейтинг, а у части боёв окно событий отличается на 1–5%. Поэтому DPS сравнивается по рейтингу WCL, а касты и CPM — по событиям.",
+        "DPS игрока — по событиям лога (игрок + питомцы, как в остальном отчёте). DPS топов — рейтинг WCL: у части записей события включают урон от механик и окружения, поэтому DPS сравнивается по рейтингу WCL. Касты и каст/мин — по событиям боёв.",
     },
     bosses: [],
   };
   const detailsCache = new Map();
-  for (let i = 0; i < fights.length; i++) {
-    const f = fights[i];
+  const bossConcurrency = Math.max(1, Math.min(5, Number(process.env.WCL_TOP_BOSS_CONCURRENCY || 3)));
+  out.bosses = await mapLimit(fights, bossConcurrency, async (f, i) => {
     if (progress) progress(`Сравниваю с топами WCL: ${f.name} (${i + 1} из ${fights.length})`);
     const encounterID = f.encounterID || null;
     const entry = {
@@ -323,13 +358,10 @@ async function enrichTop({ data, meta, player, code, progress }) {
             const key = `${r.report}|${r.fightID}|${r.name}`;
             let details = detailsCache.get(key);
             if (details === undefined) {
-              try {
-                details = await fetchPlayerDetails(r.report, r.fightID, r.name);
-              } catch {
-                details = null;
-              }
+              details = fetchPlayerDetails(r.report, r.fightID, r.name).catch(() => null);
               detailsCache.set(key, details);
             }
+            details = await details;
             entry.top.push({
               rank: r.rank,
               name: r.name,
@@ -371,8 +403,8 @@ async function enrichTop({ data, meta, player, code, progress }) {
         entry.error = String((e && e.message) || e).slice(0, 300);
       }
     }
-    out.bosses.push(entry);
-  }
+    return entry;
+  });
   data.topCompare = out;
   return out;
 }

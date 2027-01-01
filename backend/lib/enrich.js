@@ -1,6 +1,8 @@
 const { enrichTop } = require("./top");
 const { buildBuildCompare } = require("./build");
 const { enrichSim } = require("./sim");
+const { buildPrep } = require("./prep");
+const { buildAudit } = require("./audit");
 
 function signed(v, d = 1) {
   return `${v > 0 ? "+" : ""}${v.toFixed(d)}`;
@@ -194,6 +196,13 @@ async function enrichReport({ data, meta, fightData, player, code, progress }) {
     data.buildError = String((e && e.message) || e).slice(0, 300);
   }
   data.buildCompare = buildCompare;
+  if (progress) progress("Разбираю подготовку, расходники и заметки по механикам");
+  try {
+    data.prep = buildPrep({ data, meta, fightData, player });
+  } catch (e) {
+    data.prep = null;
+    data.prepError = String((e && e.message) || e).slice(0, 300);
+  }
   let simRes = { buildSim: null, apl: null, simMeta: null, buildTopSims: null, gearUpgrades: null };
   try {
     simRes = await enrichSim({ data, buildCompare, progress });
@@ -206,6 +215,12 @@ async function enrichReport({ data, meta, fightData, player, code, progress }) {
   data.gearUpgrades = simRes.gearUpgrades || null;
   data.buildTopSims = simRes.buildTopSims || null;
   applySimToReport(data);
+  try {
+    data.audit = buildAudit({ data, meta, fightData, player });
+  } catch (e) {
+    data.audit = null;
+    data.auditError = String((e && e.message) || e).slice(0, 300);
+  }
   return data;
 }
 
