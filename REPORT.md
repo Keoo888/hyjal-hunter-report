@@ -8,7 +8,7 @@
 
 ## 1. Коротко: главное
 
-1. **Одноцелевые бои (Decay, Anara, Stillwind) — ротация почти эталонная**: 945 DPS против 992.6 в симе на его же гире (95%). Aimed Shot 6.9/мин (сим 6.8), но проседают Arcane Shot (−24%), Summon Hawk (−12%), Sniper Shot (−11%), Auto Shot (−12%, в основном из-за меньшего аптайма Quick Shots). Лишние ранние обновления Serpent Sting (штраф в симе всего −0.7%).
+1. **Одноцелевые бои (Decay, Anara, Stillwind) — ротация почти эталонная**: 945 DPS против 992.6 в симе на его же гире (95%). Aimed Shot 6.9/мин (сим 6.8), но проседает связка Hawk/Arcane на общем 6-секундном КД: Hawk 5.75/мин против 6.5 (−12%), Arcane 2.30 против 3.03 (−24%), вместе 8.05 против 9.53 каста/мин (−15.5%); также Sniper Shot (−11%), Auto Shot (−12%, в основном из-за меньшего аптайма Quick Shots). Лишние ранние обновления Serpent Sting (штраф в симе всего −0.7%).
 2. **Двухцелевые бои — главный провал по ротации**: на всех семи боссах с 2 целями (Bandalar, Gloomlurker, Gharalis, Kathris, Sylvestris, Nythus, Wild King) **Multi-Shot = 0 кастов**, Volley всего 4 (3 на Nythus, 1 на Wild King). В симе Multi-Shot на 2 целях даёт +14.4% DPS над одноцелевой ротацией (1135.9 против 992.6), а вариант «без Multi-Shot» теряет 6.8%, «без Multi-Shot и без второго Serpent» — 14.0%. Использование Volley вместо Multi-Shot на 2 целях — 1032 DPS (−9.1% от 2t_base).
 3. **Мультидот Serpent Sting недоделан**: Bandalar и Gloomlurker — второй таргет не дотнут ни разу (maxConcurrent = 1); Kathris — только босс; Nythus — Crushing Bramble дотнут 1 раз (5.9 с из 109 с); Wild King — Wild Spirit 49.7 с из ~125 с. На Sylvestris и Gharalis мультидот был.
 4. **Бои с 3–5 целями (Time-Lost, Minderel, Council) — ротация ближе к одноцелевой, чем к AoE**:
@@ -20,7 +20,7 @@
 6. **Опенер**: в логах нет предкаста Sniper Shot (сим начинает каст за 3.48 с до пула), первый Sniper Shot на 1.6–16.7 с, первый Serpent Sting на 1.0–10.5 с, Track в бою 7 раз (Time-Lost 3, Sylvestris 2, Minderel 1, Nythus 1), тогда как APL делает Track/HM/Aspect до пула.
 7. **Смерти**: реальных смертей на киллах две — Kathris (87.4 с, Malady от адда) и Sylvestris (87.1 с, Rain of Arrows / Storm Leap; 53 с боя мёртв, без реза). На Ancient of Decay (25.4 с) и Time-Lost (59.9 с) был **Feign Death**, а не смерть. На Minderel 130.4–139.7 с игрок в Cyclonic Winds (механика, не ошибка ротации). Смерть на Sylvestris — крупнейшая потеря: 568 DPS за бой, ~913 DPS по времени жизни.
 8. **Hunter's Mark**: в основном висит с препула от второго охотника (Heiwit Xrw). Egor часто переводит метку на аддов, снимая её с босса (Gharalis на 43.8 с → Kathris, Sylvestris на 30.2 с → Stormwraith, Council 2.5/8.9 с), и не обновляет на боссе на длинных боях (Wild King: метка упала 118.3 с, обновлена только 156.5 с; Minderel: босс без метки до ~85–100 с). HM даёт +110 AP всем атакующим в рейде.
-9. **HHA-связка** (2 Summon Hawk → Arcane Shot) практически не выполняется: 1 корректная связка за все 13 киллов (Stillwind). Arcane Shot обычно идёт сразу после Aimed Shot. На одноцелевом бою ястребы стоят 27.7 DPS (−2.8%), Arcane — 17.0 DPS (−1.7%); на Council ястребов нет вообще. Важно: в топовых логах WCL Marksmanship Hawk/HHA почти не используется — Summon Hawk 0 CPM у топ-1 на 9 из 13 боссов и у всех топ-3 на 6 из 13; HHA — ориентир сима, а не топ-мета.
+9. **HHA-связка и общее КД Hawk/Arcane**: Summon Hawk и Arcane Shot делят 6-секундное КД (GCD 1.5 с), поэтому HHA — это Hawk → Hawk → Arcane с шагом 6 с, а не три каста подряд. Корректная связка зафиксирована 1 раз за 13 киллов (Stillwind); Arcane Shot обычно идёт сразу после Aimed Shot, а не в HHA. На одноцелевом бою Hawk 5.75/мин + Arcane 2.30/мин = 8.05 против 9.53 у сима (−15.5% на общем КД); по отдельности Hawk −12%, Arcane −24%. В симе без Hawk Arcane занимает тот же слот (28.5 кастов за 180 с = 9.5/мин), поэтому потеря всего 27.7 DPS (−2.8%), а без Arcane — 17.0 DPS (−1.7%); на Council ястребов нет вообще. Важно: в топовых логах WCL Marksmanship Hawk/HHA почти не используется — Summon Hawk 0 CPM у топ-1 на 9 из 13 боссов и у всех топ-3 на 6 из 13; HHA — ориентир сима, а не топ-мета.
 10. **Quick Shots (6150)**: аптайм в среднем 31.5% против 37.9% в симе, проков 1.33/мин против 2.43/мин; на Gharalis и Anara — 0 проков. Это RNG/крит-рейт (зависит от баффов/талантов/гира), не ошибка ротации; но именно этим в основном объясняется дефицит Auto Shot (−12% на одноцелевом бою). Auto Shot — 45% урона игрока в симе на Hyjal-гире.
 
 ---
@@ -56,8 +56,8 @@
 4. **Multi-Shot**, если целей ≥ 2 (или если включён Use Multi-Shot и выключен Use Aimed Shot);
 5. **multidot Serpent Sting** до 3 целей, `max_overlap=0ms` (обновление строго после тика);
 6. Serpent Sting rank 4, если на цели нет яда (экономия маны);
-7. **HHA-связка**: Summon Hawk, Summon Hawk, Arcane Shot (если включены и ястребы, и Arcane);
-8. иначе Summon Hawk / Arcane Shot по отдельности;
+7. **HHA-связка**: Hawk → Hawk → Arcane с шагом 6 с (Summon Hawk и Arcane Shot делят 6-секундное КД, поэтому это не три каста подряд; если включены и ястребы, и Arcane);
+8. иначе Summon Hawk / Arcane Shot по отдельности (то же общее 6-секундное КД);
 9. Aimed Shot, если мана не ниже `remaining_time_percent − 20%`;
 10. Aimed Shot rank 1 (дешёвый фолбэк);
 11. Sniper Shot (самый низкий DPS-приоритет);
@@ -81,6 +81,8 @@
 | Demonic Rune | 2.0 | 0.67 |
 | Major Mana Potion | 1.0 | 0.33 |
 | Aspect of the Hawk | 1.0 (препул) | — |
+
+Arcane Shot и Summon Hawk делят **6-секундное КД** (GCD 1.5 с): в базовом симе 19.5 Hawk + 9.1 Arcane = 28.6 каста за 180 с = **9.53/мин**; в связке HHA касты идут с шагом 6 с (Hawk → Hawk → Arcane), а не три подряд.
 
 Buff-аптайм в симе: Quick Shots (6150) — 68.2 с / 180 (37.9%), 7.3 прока (2.43/мин); Rapid Recuperation (1242512) — 162.7 с (90.4%), 11.3 прока.
 
@@ -173,14 +175,17 @@ Buff-аптайм в симе: Quick Shots (6150) — 68.2 с / 180 (37.9%), 7.3
 | Aimed Shot | 6.90 | 6.80 | +1% (все rank 6; в симе 4.93 rank 6 + 1.87 rank 1) |
 | Serpent Sting | 4.37 | 3.73 | +17% (ранние обновления) |
 | Sniper Shot | 2.99 | 3.37 | −11% |
-| Arcane Shot | 2.30 | 3.03 | −24% |
-| Summon Hawk | 5.75 | 6.50 | −12% |
+| Arcane Shot | 2.30 | 3.03 | −24% (общее 6 с КД с Hawk) |
+| Summon Hawk | 5.75 | 6.50 | −12% (общее 6 с КД с Arcane) |
+| **Hawk + Arcane (общий слот)** | **8.05** | **9.53** | **−15.5%** |
 | Rapid Fire / Blood Fury / BH / Frenzy / Dark Rune | 0.69 каждое | 0.33–0.67 | норма (1 каст за бой) |
 | Multi-Shot / Volley | 0 | 0 | — |
 | Quick Shots (аптайм) | 60 с / 261 с = 23% (Decay 24 с, Anara 0 с, Stillwind 36 с) | 37.9% | 5 проков / 261 с = 1.15/мин против 2.43/мин |
 | Rapid Recuperation | 245.8 с / 261 с = 94% | 90.4% | совпадает |
 
-**Вывод по ST**: ротация выдержана; основные потери — не в приоритете Aimed/Serpent, а в (а) меньшем числе Auto Shot (связано с Quick Shots/крит-рейтом и, возможно, клиппингом), (б) небольшом недоборе Hawk/Arcane/Sniper (≈10–24%), (в) раннем обновлении Serpent (интервалы 10.7–14.5 с вместо 15 с; штраф в симе `st_serpent_overlap2s` — 6.7 DPS, −0.7%), (г) отсутствии rank 1 Aimed как мана-фолбэка (но фактически он кастует полный Aimed с той же частотой — это скорее плюс по урону, чем минус).
+Arcane Shot и Summon Hawk делят **6-секундное КД**: HHA — это Hawk → Hawk → Arcane с шагом 6 с, а не три каста подряд. Суммарно на ST у Egor 8.05 каста/мин против 9.53 у сима (−15.5%); без Hawk сим добирает 28.5 Arcane за 180 с (9.5/мин, тот же слот), поэтому потеря Hawk всего −2.8%.
+
+**Вывод по ST**: ротация выдержана; основные потери — не в приоритете Aimed/Serpent, а в (а) меньшем числе Auto Shot (связано с Quick Shots/крит-рейтом и, возможно, клиппингом), (б) недоборе Hawk/Arcane на общем 6-секундном КД (8.05 против 9.53 каста/мин, −15.5%) и Sniper Shot (−11%), (в) раннем обновлении Serpent (интервалы 10.7–14.5 с вместо 15 с; штраф в симе `st_serpent_overlap2s` — 6.7 DPS, −0.7%), (г) отсутствии rank 1 Aimed как мана-фолбэка (но фактически он кастует полный Aimed с той же частотой — это скорее плюс по урону, чем минус).
 
 ### 5.3. Двухцелевые бои (Bandalar, Gloomlurker, Gharalis, Kathris, Sylvestris, Nythus, Wild King; 883 с): DPS 911 против 1135.9 в симе 2t_base (80%)
 
@@ -196,6 +201,8 @@ Buff-аптайм в симе: Quick Shots (6150) — 68.2 с / 180 (37.9%), 7.3
 | Volley | 0.27 (4 каста: Nythus 3, Wild King 1) | 0 |
 | Hunter's Mark | 0.27 | 0.67 |
 | Rapid Fire / Blood Fury / BH / Frenzy | 0.48 / 0.54 / 0.41 / 0.54 | 0.33 / 0.67 / 0.33 / 0.33 |
+
+Arcane Shot и Summon Hawk делят 6-секундное КД: на 2 целях суммарно 5.64/мин у Egor против 8.20/мин у сима 2t_base.
 
 Ключевое: **Multi-Shot не нажат ни разу на 7 боссах, где 2 цели были от 30 до 130 с**. Aimed Shot при этом зажат чаще сима (6.32 против 1.23/мин) — то есть на 2 целях продолжалась одноцелевая ротация.
 
@@ -230,6 +237,8 @@ Hunter's Mark: на Gharalis Egor на 43.8 с перевёл метку с бо
 | **Volley** | **0.14** | **1.67** | 0 |
 | Hunter's Mark | 1.24 | 0.67 | 0.67 |
 | Major Frenzy Potion | 0.00 | 0.33 | 0.33 |
+
+На 3–5 целях Arcane Shot и Hawk также делят 6-секундное КД: 3.45/мин у Egor против 5.94/мин у сима 4t_base.
 
 По боям:
 - **Time-Lost Battalion** (136 с; 1 цель 51 с, 2–3 цели 56 с, 4 и более целей 29 с): Multi-Shot 1, Volley 1, HM 5 (ротация меток по 3 боссам), Serpent 11, Aimed 11, Hawk 7, Arcane 2; Track Giants 2 + Track Dragonkin 1 в бою; Major Frenzy Potion 0; Feign Death 59.9 с; провал 36–44 с (только Auto Shot). DPS 711 — худший результат.
@@ -280,11 +289,13 @@ Hunter's Mark: на Gharalis Egor на 43.8 с перевёл метку с бо
 - Не дотнуты вторые цели: Bandalar (Treant), Gloomlurker (Foglurker), Kathris (адд), Nythus (Crushing Bramble почти всё время). Частично Wild King (Wild Spirit 49.7 с из ~125 с).
 - Ранние обновления: интервалы 10.7–14.5 с при длительности 15 с; особенно много на Wild King (10 ранних обновлений из 23 кастов), Stillwind (6 из 9), Gloomlurker (3 из 7), Anara (3 из 6), Sylvestris (4 из 9). Штраф в симе за `max_overlap=2s` — 6.7 DPS (−0.7%), т.е. это вторично по сравнению с отсутствием мультидота.
 
-### 7.3. Ястребы, HHA и Arcane Shot
+### 7.3. Ястребы, HHA и Arcane Shot (общее 6-секундное КД)
+- Summon Hawk и Arcane Shot делят **6-секундное КД** (GCD 1.5 с): HHA — это **Hawk → Hawk → Arcane** с шагом 6 с, а не три каста подряд. В симе на ST база 19.5 Hawk + 9.0 Arcane за 180 с = **9.5 каста/мин**; без Hawk Arcane занимает тот же слот — 28.5 Arcane (9.5/мин), поэтому потеря всего 27.7 DPS (−2.8%); без Arcane — 17.0 DPS (−1.7%). У Lone Wolf Improved Arcane Shot 5/5 снижает КД Arcane до 4.5 с: 37.5 Arcane за 180 с (12.5/мин), Hawk нет.
+- У Egor на ST: Hawk 5.75/мин + Arcane 2.30/мин = **8.05/мин** против 9.53 у сима (−15.5% на общем КД). По отдельности Hawk −12%, Arcane −24%, но это один слот: Arcane обычно кастуется сразу после Aimed Shot (тот же таймстамп или +0.15–0.4 с), а не в связке с Hawk.
 - Summon Hawk на ST: 5.75/мин против 6.5/мин в симе (−12%); на 2 целях 3.94 против 5.57; на 3–5 целях 1.52 против 4.07–5.57. На Council — 0 кастов, простой ястребов весь бой (123 с); на Minderel — 4 каста, простой 128 с из 176; на Time-Lost — 7 кастов, простой 43 с из 136.
-- Корректная HHA-связка (2 Hawk → Arcane) зафиксирована 1 раз за все киллы (Stillwind). Arcane Shot обычно кастуется сразу после Aimed Shot (тот же таймстамп или +0.15–0.4 с).
-- В симе на ST отсутствие ястребов стоит 27.7 DPS (−2.8%), отсутствие Arcane — 17.0 DPS (−1.7%), вместе — 125 DPS (−12.6%). Поскольку Arcane всё же кастуется (2.3/мин на ST против 3.03), а ястребы — 5.75 против 6.5, фактическая потеря меньше, но на Council (0 ястребов) и Minderel/Time-Lost (мало ястребов) она существеннее.
-- **Сравнение с топами WCL**: топы почти не играют через Hawk/HHA — у топ-1 Summon Hawk 0 на 9 из 13 боссов, у всех топ-3 — на 6 из 13. Их преимущество в Multi-Shot/Volley, Arcane Shot, Auto Shot, Serpent Sting и кулдаунах. Поэтому Hawk/HHA — вторичный sim-ориентир, а не главная причина отставания от топов.
+- Корректная HHA-связка (Hawk → Hawk → Arcane с шагом 6 с) зафиксирована 1 раз за все киллы (Stillwind).
+- В симе на ST отсутствие Hawk стоит 27.7 DPS (−2.8%), отсутствие Arcane — 17.0 DPS (−1.7%), а отсутствие обоих — 125 DPS (−12.6%): без одного второй занимает общий 6-секундный слот, без обоих слот простаивает. Поскольку Arcane всё же кастуется (2.3/мин на ST против 3.03), а ястребы — 5.75 против 6.5, фактическая потеря меньше, но на Council (0 ястребов) и Minderel/Time-Lost (мало ястребов) она существеннее.
+- **Сравнение с топами WCL**: топы почти не играют через Hawk/HHA — у топ-1 Summon Hawk 0 на 9 из 13 боссов, у всех топ-3 — на 6 из 13. У топов 16/32/3 Hawk 4.8 + Arcane 3.4 = 8.2/мин на общем 6 с КД; у Lone Wolf Hawk 0, Arcane 9.4 CPM за счёт Improved Arcane Shot 5/5 (КД 4.5 с). Их преимущество в Multi-Shot/Volley, Arcane Shot, Auto Shot, Serpent Sting и кулдаунах. Поэтому Hawk/HHA — вторичный sim-ориентир, а не главная причина отставания от топов.
 
 ### 7.4. Кулдауны и расходники
 - **Gharalis**: нет Rapid Fire, Blood Fury и Blackhand's Breadth вообще (только Major Frenzy Potion на 6.1 с и Dark Rune на 27.7 с). Потеря пакета кулдаунов в симе — 8.9% DPS; на этом бою фактический DPS 684 — второй худший.
@@ -327,7 +338,7 @@ Hunter's Mark: на Gharalis Egor на 43.8 с перевёл метку с бо
 6. **Выживание**: Sylvestris — 53 с мёртвым (крупнейшая потеря, 568 DPS за бой против ~913 по времени жизни); Kathris — 8.6 с мёртвым. Смерти на вайпах Wild King (4 вайпа с его смертью) тоже стоит разобрать отдельно.
 7. **Hunter's Mark**: держать на основном боссе, не переводить на аддов (или согласовать с Heiwit Xrw, кто держит метку); на длинных боях обновлять до истечения (Wild King 118.3→156.5 с, Minderel босс до ~85–100 с без метки).
 8. **Serpent Sting без ранних обновлений**: обновлять после тика (сейчас интервалы 10.7–14.5 с при 15 с); на Wild King 10 ранних обновлений. Штраф небольшой (−0.7%), но GCD-ы можно потратить на Multi-Shot/Volley/ястребов.
-9. **HHA-связка и ястребы — sim-ориентир, не топ-мета**: в симе 2 Hawk → Arcane даёт +2–3% на ST (ястребы 5.75 против 6.5/мин, Arcane 2.30 против 3.03/мин), но топы WCL почти не играют через Hawk (Summon Hawk 0 у топ-1 на 9 из 13 боссов). Не жертвуй Multi-Shot/Volley/Arcane Shot/Auto Shot ради HHA.
+9. **HHA-связка и ястребы — sim-ориентир, не топ-мета**: Summon Hawk и Arcane Shot делят 6-секундное КД; HHA — Hawk → Hawk → Arcane с шагом 6 с. На ST у Egor 5.75 Hawk + 2.30 Arcane = 8.05/мин против 9.53 у сима (−15.5%), но по отдельности потеря Hawk всего −2.8%, Arcane −1.7%: без одного второй занимает общий слот. Топы WCL почти не играют через Hawk (Summon Hawk 0 у топ-1 на 9 из 13 боссов). Не жертвуй Multi-Shot/Volley/Arcane Shot/Auto Shot ради HHA.
 10. **Auto Shot**: не клиппить автоатаки кастами (Aimed/Sniper) и по возможности держать Quick Shots (крит-рейт/баффы); на ST 21.4 автоатаки/мин против 24.4 в симе.
 
 ---
@@ -340,18 +351,18 @@ Hunter's Mark: на Gharalis Egor на 43.8 с перевёл метку с бо
 - **Механика и сим:** Lone Wolf даёт **+15% ко всему урону, пока нет активного пета**; Focused Fire 2/2 — **+2% тебе и пету, пока пет активен**. На твоём гире (62 ilvl, 0 T1):
   - **Focused Fire 16/32/3, пет + Hawk:** 992.2 ST / 1135.2 2T / 1310.5 4T.
   - **Focused Fire без пета:** 808.0 ST (−18.6%), 949.7 2T (−16.3%), 1120.6 4T (−14.5%).
-  - **Focused Fire без Hawk:** 965.3 ST (−2.7%), 1112.9 2T (−2.0%), 1296.0 4T (−1.1%).
+  - **Focused Fire без Hawk:** 965.3 ST (−2.7%, Arcane занимает общий 6 с КД), 1112.9 2T (−2.0%), 1296.0 4T (−1.1%).
   - **Focused Fire без пета и Hawk:** 782.6 ST (−21.1%), 925.6 2T (−18.5%), 1105.6 4T (−15.6%).
-  - **Lone Wolf 5/43/3 на том же гире:** 944.7 ST (−4.8% к Focused Fire), 1127.6 2T (−0.7%), 1422.1 4T (**+8.5%**).
+  - **Lone Wolf 5/43/3 на том же гире:** 944.7 ST (−4.8% к Focused Fire), 1127.6 2T (−0.7%), 1422.1 4T (**+8.5%**); Hawk нет, Improved Arcane Shot 5/5 снижает КД Arcane до 4.5 с.
   - **На топ-гире Haylando Asd (65 ilvl, 2 T1):** Focused Fire 1075.8 ST / 1242.9 2T / 1431.5 4T (+8.4% ST к твоему гиру); Lone Wolf на том же гире 1022.0 ST (−5.0% к FF).
   - **На топ-гире Jennifer Bøwpez (65 ilvl, 3 T1):** Lone Wolf 1028.3 ST / 1250.2 2T / 1578.3 4T — +10.3% к FF Haylando на 4T, −4.4% на ST, паритет на 2T (+0.6%).
   - **Hunter Raid BiS (приложенный сим):** Focused Fire 1155.7 ST (+16.5% к твоему гиру), Lone Wolf 1054.2 ST (−8.8% к Focused Fire на том же гире).
   - Вывод: на 1–2 целях сильнее **Focused Fire**, при 4 и более целях — **Lone Wolf**. Поэтому имеет смысл держать **два спека**: Focused Fire по умолчанию, Lone Wolf при 4 и более целях (Council, Time-Lost, Minderel) и тяжёлом AoE. Топ-логи: средний ranking DPS 9 записей 16/32/3 — 1226.7 против 1162.6 у Lone Wolf; pet-билд берёт #1 на Anara (Giggidy Goober), Minderel (Haylando Asd), Nythus (Rulero Hunterr) и Wild King (Tree Ranger), Lone Wolf — на 9 боссах.
 - **Проверка топов: факт против сима (13 боссов, топ-1, 4000 итераций):** WCL-рейтинг считается только по бою с боссом, треш в него не входит. На чистом ST (Decay, Anara, Stillwind) у топ-1 1200 / 1313 / 1059 DPS при доле AoE/бомб 1.0% / 0% / 2.8% — это не паддинг. На боссах с аддами AoE/бомбы дают: Council 52.9%, Bandalar 42.9%, Minderel 22.4%, Gloomlurker 18.9%, Sylvestris 17.3%. Сим на том же гире и билде совпал с фактом у 6 из 13 боссов в пределах ±6%; средний факт 1197 против 1227 у сима. Факт выше сима: Anara +20.1%, Bandalar +12.9%, Decay +12.1% (короткие бои 74–122 с, фулбафы/зелья и AoE/бомбы на Bandalar); сим выше факта: Minderel, Time-Lost, Gharalis, Kathris (в бою фазы одной цели и механики). У топ-1 в среднем 63.7 ilvl и 1.3 T1 против 62 ilvl и 0 T1 у Egor.
 - **Гир и статы Egor vs топы:** Egor — 62 ilvl, 506 Agility, 84 Crit, 203 Intellect, 0 предметов Tier 1 (set 2101). Топы 16/32/3 — 64.7 ilvl, 661 Agility, 92 Crit, 245 Intellect, у всех 9 записей 2+ предмета Tier 1. Lone Wolf — 63.4 ilvl, 624 Agility, 101 Crit, 239 Intellect, 7 из 28 записей с 2+ Tier 1. Всего 16 из 39 записей (10 игроков) носят 2+ предмета Tier 1 (3P — 3 записи, 4P — 1). Средний ilvl лука у топов 68.2 против Bloodseeker (63); плечи 66.8 против 62, руки 63.8 против 58, ступни 67.2 против 61, ноги 64.3 против 60. Частые апгрейды: Wildstalker's Spaulders/Gauntlets/Greaves/Legguards, Featherstorm Longbow / Crystalstring Hornbow / Buriza-Do Kyanon, Cutthroat's Signet, Onyxia Tooth Pendant. **Hunter Raid BiS** (из приложенного сима): Wildstalker's Helm / Spaulders / Breastplate / Gauntlets / Greaves, Locket of Forbidden Love, Omenfur Pelt, Kindred Bands, Moonsplitter Cord, Leggings of Borrowed Flesh, Loop of Lingering Echoes, Gloomrunner's Ring, Blackhand's Breadth, Rune of the Guard Captain, Blackmaw Chopper, Premier High Warlord's Recurve.
-- **Ротация по билдам (CPM):** Egor vs топы того же 16/32/3 vs Lone Wolf: Auto 19.9 / 28.6 / 24.5; Aimed 5.8 / 5.3 / 3.8; Multi-Shot 0.69 / 1.79 / 3.07; Volley 0.14 / 0.39 / 0.51; Serpent 4.9 / 5.0 / 5.6; Arcane 1.9 / 3.4 / 9.4; Sniper 2.7 / 2.4 / 2.3; Hawk 3.9 / 4.8 / 0. Разница Arcane объясняется билдом: Lone Wolf берёт Improved Arcane Shot 5/5 и Efficiency 5/5, не тратит GCD на пета и Hawk; в 16/32/3 Arcane нужен в основном для HHA (2 Hawk → Arcane) и как filler без Hawk. Egor не должен копировать Arcane-спам Lone Wolf; ему нужно добить Auto Shot, Hawk/HHA, Multi-Shot/Volley.
-- **Пет и Hawk:** в 13 киллах пет Egor не умирал; кот даёт 128–204 DPS, Hawk — 28–76 DPS, вместе 15–29% общего DPS. В текущем 16/32/3 убирать пета или Hawk нельзя: без Hawk сим теряет 2.7% на ST, 2.1% на 2 целях и 1.0% на 4 целях; без пета — 18.5% / 16.4% / 14.5%. Нужно добить Hawk: Council — 0 кастов (ошибка для pet-билда), Minderel — 127.8 с без ястребов (4 каста), Time-Lost — 42.8 с, Sylvestris — 59.3 с, Wild King — 60.5 с. В билде Lone Wolf, наоборот, пета и Hawk быть не должно на всех боссах: все 28 Lone Wolf-записей играют с 0 Summon Hawk.
-- **Вывод:** билд Egor не «неправильный» — это конкурентоспособный 16/32/3 Pet + Hawk, но он играется без T1-гира (0 предметов против 2+ у всех 9 топов того же билда) и с просадкой по Hawk/HHA, Auto Shot, Multi-Shot/Volley. Приоритет: гир (Tier 1, лук 70, плечи/руки/ступни/ноги, Agility/Crit/Int) → Hawk/HHA и Multi-Shot/Volley → Auto Shot; второй спек Lone Wolf 5/43/3 держать для 4 и более целей и тяжёлого AoE, но не заменять им Focused Fire на 1–2 целях.
+- **Ротация по билдам (CPM):** Egor vs топы того же 16/32/3 vs Lone Wolf: Auto 19.9 / 28.6 / 24.5; Aimed 5.8 / 5.3 / 3.8; Multi-Shot 0.69 / 1.79 / 3.07; Volley 0.14 / 0.39 / 0.51; Serpent 4.9 / 5.0 / 5.6; Arcane 1.9 / 3.4 / 9.4; Sniper 2.7 / 2.4 / 2.3; Hawk 3.9 / 4.8 / 0. Разница Arcane объясняется билдом и общим КД: Summon Hawk и Arcane Shot делят 6-секундное КД, поэтому в 16/32/3 HHA — это Hawk → Hawk → Arcane с шагом 6 с (не три каста подряд), а Arcane без Hawk занимает тот же слот. Lone Wolf берёт Improved Arcane Shot 5/5 и Efficiency 5/5, не тратит общее 6-секундное КД на Hawk, а Improved Arcane Shot снижает КД Arcane до 4.5 с — отсюда 9.4 CPM Arcane и 0 Hawk. У топов 16/32/3 Hawk 4.8 + Arcane 3.4 = 8.2/мин на общем КД; у Egor 3.9 + 1.9 = 5.8/мин. Egor не должен копировать Arcane-спам Lone Wolf; ему нужно добить Auto Shot, Hawk/HHA, Multi-Shot/Volley.
+- **Пет и Hawk:** в 13 киллах пет Egor не умирал; кот даёт 128–204 DPS, Hawk — 28–76 DPS, вместе 15–29% общего DPS. В текущем 16/32/3 убирать пета или Hawk нельзя: без Hawk сим теряет 2.7% на ST (Arcane занимает тот же слот общего 6 с КД), 2.1% на 2 целях и 1.0% на 4 целях; без пета — 18.5% / 16.4% / 14.5%. Нужно добить Hawk: Council — 0 кастов (ошибка для pet-билда), Minderel — 127.8 с без ястребов (4 каста), Time-Lost — 42.8 с, Sylvestris — 59.3 с, Wild King — 60.5 с. В билде Lone Wolf, наоборот, пета и Hawk быть не должно на всех боссах: все 28 Lone Wolf-записей играют с 0 Summon Hawk.
+- **Вывод:** билд Egor не «неправильный» — это конкурентоспособный 16/32/3 Pet + Hawk, но он играется без T1-гира (0 предметов против 2+ у всех 9 топов того же билда) и с просадкой по Hawk/HHA (8.05 против 9.53 каста/мин на ST на общем 6 с КД), Auto Shot, Multi-Shot/Volley. Приоритет: гир (Tier 1, лук 70, плечи/руки/ступни/ноги, Agility/Crit/Int) → Hawk/HHA и Multi-Shot/Volley → Auto Shot; второй спек Lone Wolf 5/43/3 держать для 4 и более целей и тяжёлого AoE, но не заменять им Focused Fire на 1–2 целях.
 
 ## 8.2. Заметки по боссам
 
