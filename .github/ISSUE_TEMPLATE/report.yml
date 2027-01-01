@@ -1,0 +1,22 @@
+name: Hunter report
+description: Build a Hyjal Summit hunter report from a Warcraft Logs link
+title: "Report: "
+body:
+  - type: input
+    id: url
+    attributes:
+      label: WCL link
+      description: Link to the Warcraft Logs report (or just the report code)
+      placeholder: https://www.warcraftlogs.com/reports/J7ZAMWnXVdNzQCPq
+    validations:
+      required: true
+  - type: input
+    id: player
+    attributes:
+      label: Hunter name
+      description: Optional if there is only one hunter in the report
+      placeholder: Egor Mashina
+  - type: markdown
+    attributes:
+      value: |
+        Workflow соберёт отчёт и опубликует его в `reports/` на GitHub Pages. Ссылка появится комментарием к этому issue.

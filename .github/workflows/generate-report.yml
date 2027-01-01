@@ -1,0 +1,108 @@
+name: Generate hunter report
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Warcraft Logs report URL"
+        required: true
+        type: string
+      player:
+        description: "Hunter name (optional if only one hunter in the report)"
+        required: false
+        type: string
+        default: ""
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: generate-hunter-report
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue &&
+       !github.event.issue.pull_request &&
+       contains(github.event.issue.body || '', 'warcraftlogs.com/reports/') &&
+       (github.event.issue.author_association == 'OWNER' ||
+        github.event.issue.author_association == 'MEMBER' ||
+        github.event.issue.author_association == 'COLLABORATOR'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install Linux wowsimcli
+        run: node backend/bootstrap-sim.js
+
+      - name: Generate report
+        id: gen
+        env:
+          WCL_TOKEN: ${{ secrets.WCL_TOKEN }}
+          REPORT_URL: ${{ inputs.url || '' }}
+          REPORT_PLAYER: ${{ inputs.player || '' }}
+          ISSUE_BODY: ${{ github.event.issue.body || '' }}
+          PAGES_BASE_URL: https://keoo888.github.io/hyjal-hunter-report/
+        run: node backend/generate.js
+
+      - name: Commit and push report
+        env:
+          REPORT_PLAYER: ${{ steps.gen.outputs.player }}
+          REPORT_CODE: ${{ steps.gen.outputs.report }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports
+          if git diff --cached --quiet; then
+            echo "No report changes to commit"
+          else
+            git commit -m "Add hunter report: ${REPORT_PLAYER} (${REPORT_CODE})"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - name: Comment report link on issue
+        if: github.event_name == 'issues' && success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPORT_URL_OUT: ${{ steps.gen.outputs.url }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "Отчёт готов: $REPORT_URL_OUT"
+          gh issue close "$ISSUE_NUMBER"
+
+      - name: Comment failure on issue
+        if: failure() && github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "Не удалось собрать отчёт. Проверь ссылку WCL и имя охотника (если охотников несколько — нужно точное имя). Лог: $RUN_URL"
+
+      - name: Add summary
+        if: success()
+        env:
+          REPORT_URL_OUT: ${{ steps.gen.outputs.url }}
+          REPORT_PLAYER: ${{ steps.gen.outputs.player }}
+        run: |
+          {
+            echo "### Отчёт готов"
+            echo ""
+            echo "- Игрок: ${REPORT_PLAYER}"
+            echo "- Ссылка: ${REPORT_URL_OUT}"
+          } >> "$GITHUB_STEP_SUMMARY"
