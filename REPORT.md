@@ -166,7 +166,7 @@ Buff-аптайм в симе: Quick Shots (6150) — 68.2 с / 180 (37.9%), 7.3
 | Blood Fury | 16 / 0.61 | 0.67 | 0 на Gharalis; 2 на боях ≥136 с |
 | Blackhand's Breadth | 12 / 0.46 | 0.33 | 0 на Gharalis |
 | Major Frenzy Potion | 11 / 0.42 | 0.33 | 0 на Time-Lost, Minderel, Council |
-| Dark Rune + Demonic Rune | 14 / 0.53 | 0.67 | на ST 0.69 — норма |
+| Dark Rune + Demonic Rune | 14 / 0.53 | 0.67 | на ST 0.69 — норма (по мане, не на пуле) |
 | Major Mana Potion (Restore Mana) | 5 / 0.19 | 0.33 | |
 
 ### 5.2. Чистый одноцелевой бой (Decay + Anara + Stillwind, 261 с): DPS 945 против 992.6 в симе (95%)
@@ -180,7 +180,7 @@ Buff-аптайм в симе: Quick Shots (6150) — 68.2 с / 180 (37.9%), 7.3
 | Arcane Shot | 2.30 | 3.03 | −24% (общее 6 с КД с Hawk) |
 | Summon Hawk | 5.75 | 6.50 | −12% (общее 6 с КД с Arcane) |
 | **Hawk + Arcane (общий слот)** | **8.05** | **9.53** | **−15.5%** |
-| Rapid Fire / Blood Fury / BH / Frenzy / Dark Rune | 0.69 каждое | 0.33–0.67 | норма (1 каст за бой) |
+| Rapid Fire / Blood Fury / BH / Frenzy | 0.69 каждое | 0.33–0.67 | норма (1 каст за бой) |
 | Multi-Shot / Volley | 0 | 0 | — |
 | Quick Shots (аптайм) | 60 с / 261 с = 23% (Decay 24 с, Anara 0 с, Stillwind 36 с) | 37.9% | 5 проков / 261 с = 1.15/мин против 2.43/мин |
 | Rapid Recuperation | 245.8 с / 261 с = 94% | 90.4% | совпадает |
@@ -303,7 +303,7 @@ Hunter's Mark: на Gharalis Egor на 43.8 с перевёл метку с бо
 - **Gharalis**: нет Rapid Fire, Blood Fury и Blackhand's Breadth вообще (только Major Frenzy Potion на 6.1 с и Dark Rune на 27.7 с). Потеря пакета кулдаунов в симе — 8.9% DPS; на этом бою фактический DPS 684 — второй худший.
 - **Time-Lost, Minderel, Council**: нет Major Frenzy Potion (0 кастов).
 - Задержки старта кулдаунов относительно 5 с в симе: Bandalar 0.3 с (рано/норм), Time-Lost 2.8 с, Sylvestris 2.3 с, Anara 2.4–5.8 с, Gloomlurker 5.9 с, Council 6.0 с, Kathris 7.7 с, Wild King 8.6 с, Stillwind 11.8–11.9 с, Decay 11.8–12.0 с, Minderel 14.2 с, Nythus 19.4–19.6 с.
-- Rapid Fire: 1 каст на бой (на Wild King 2 — бой 202 с), на Gharalis 0. Blood Fury: 1–2 на бой, на Gharalis 0. Blackhand's Breadth: 1 на бой, на Gharalis 0. Dark Rune: 1 на бой на ST (норма), 1–2 на длинных боях; Major Mana Potion: 5 кастов (Time-Lost 1, Minderel 2, Council 1, Wild King 1).
+- Rapid Fire: 1 каст на бой (на Wild King 2 — бой 202 с), на Gharalis 0. Blood Fury: 1–2 на бой, на Gharalis 0. Blackhand's Breadth: 1 на бой, на Gharalis 0. Dark Rune: 14 кастов за 13 боёв (0–2 на бой; на Gharalis 0), мана-расходник — жать по мане, не на пуле; Major Mana Potion: 5 кастов (Time-Lost 1, Minderel 2, Council 1, Wild King 1).
 
 ### 7.5. Опенер и Track
 - Сим: Track за 24 с, HM за 22 с, Aspect за 20 с, Sniper Shot начат за 3.48 с до пула, кулдауны на 5 с.
@@ -342,7 +342,7 @@ Hunter's Mark: на Gharalis Egor на 43.8 с перевёл метку с бо
    - Minderel (3.5 цели, 4 и более целей 68 с): сначала Wisdom на боссе (0 проков, 0 маны), затем Multi-Shot/Volley, ястребы (не активен 128 с), мультидот; HM на текущей цели.
    - Council (4 цели): попросить Wisdom на Mave с пула (сейчас 79%, первые 25.6 с без него), добавить Volley при 4 и более целях (сейчас 0), ястребов (0) и Aimed Shot в окна без Multi-Shot/Volley; мультидот и Multi-Shot уже близки к симу.
    - Ориентир: `4t_base` 1309.8 против `4t_no_volley_hawk_aimed` 1263.6 (−3.5%) и `4t_no_multishot` 1176.7 (−10.2%).
-4. **Кулдауны и расходники**: вынести Rapid Fire / Blood Fury / Blackhand's Breadth / Major Frenzy Potion / Dark Rune на 5 с (или макросом на пул), не пропускать на Gharalis (RF/BF/BH), Time-Lost/Minderel/Council (Frenzy Potion). Пакет кулдаунов в симе = 88.8 DPS (−8.9%).
+4. **Кулдауны и расходники**: вынести Rapid Fire / Blood Fury / Blackhand's Breadth / Major Frenzy Potion на 5 с (или макросом на пул), не пропускать на Gharalis (RF/BF/BH), Time-Lost/Minderel/Council (Frenzy Potion). Dark Rune — мана-расходник, жать по мане, не на пуле. Пакет кулдаунов в симе = 88.8 DPS (−8.9%).
 5. **Опенер**: Track + Aspect до пула; HM — если на цели нет метки (её может повесить другой хант); предкаст Sniper Shot за 3.48 с (макрос/таймер); первый Serpent Sting и Aimed Shot — сразу после пула, а не на 4–10 с. Не кастовать Track в бою (7 лишних GCD).
 6. **Seal of Wisdom (Judgement of Wisdom) на цели**: Elder Minderel — 0 проков и 0 маны (Wisdom только на аддах, 9%); Council of Thorns — 79% (метка с 25.6 с). Попросить паладина держать Wisdom на текущей цели; смерти — не ошибка ротации, а недолеченный урон.
 7. **Hunter's Mark на текущей цели**: метку может держать любой хант (Egor и Heiwit Xrw). Закрыть дыры: Old Gloomlurker 77.7–98.5 с, Nythus 0–32.1 с, Wild King 118.3–156.5 с, Elder Minderel 45.5–84.8 с, Sylvestris 91.1–116.1 с. Переводы на Kathris, Stormwraith и Sylandris — по текущей цели, не ошибки.
