@@ -95,7 +95,19 @@ async function gql(query, variables = {}, opts = {}) {
           signal: AbortSignal.timeout(45000),
         })
       );
-      if (res.status === 429 || res.status >= 500) {
+      if (res.status === 429) {
+        const retryAfter = Number(res.headers.get("retry-after") || 0);
+        const mins = retryAfter > 0 ? Math.max(1, Math.ceil(retryAfter / 60)) : 0;
+        lastErr = new Error(
+          mins
+            ? `Лимит запросов Warcraft Logs исчерпан. Попробуй позже — примерно через ${mins} мин.`
+            : "Лимит запросов Warcraft Logs исчерпан. Попробуй позже — лимит сбрасывается раз в час."
+        );
+        if (retryAfter > 120) throw lastErr;
+        await sleep(1500 * (attempt + 1));
+        continue;
+      }
+      if (res.status >= 500) {
         lastErr = new Error(`WCL временно недоступен (HTTP ${res.status})`);
         await sleep(1500 * (attempt + 1));
         continue;
@@ -109,7 +121,7 @@ async function gql(query, variables = {}, opts = {}) {
       if (json.errors && json.errors.length) {
         const msg = json.errors.map((e) => e.message || String(e)).join("; ");
         if (/rate limit|too many/i.test(msg)) {
-          lastErr = new Error("WCL rate limit");
+          lastErr = new Error("Лимит запросов Warcraft Logs исчерпан. Попробуй позже — лимит сбрасывается раз в час.");
           await sleep(2000 * (attempt + 1));
           continue;
         }

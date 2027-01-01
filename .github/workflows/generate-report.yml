@@ -38,6 +38,15 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Restore WCL cache
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: backend/data
+          key: wcl-cache-${{ github.run_id }}
+          restore-keys: |
+            wcl-cache-
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -56,6 +65,18 @@ jobs:
           REPORT_ERROR_FILE: report-error.txt
           PAGES_BASE_URL: https://keoo888.github.io/hyjal-hunter-report/
         run: node backend/generate.js
+
+      - name: Ensure cache directory
+        if: always()
+        run: mkdir -p backend/data
+
+      - name: Save WCL cache
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: backend/data
+          key: wcl-cache-${{ github.run_id }}
 
       - name: Commit and push report
         env:
