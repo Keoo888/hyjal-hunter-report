@@ -171,18 +171,71 @@ function blockCredential(key, ms) {
   credState.set(key, state);
 }
 
-function rateLimitError() {
-  const creds = getCredentials();
-  const now = Date.now();
-  const waits = creds
-    .map((c) => (credState.get(c.key)?.blockedUntil || 0) - now)
-    .filter((ms) => ms > 0);
-  const minWait = waits.length ? Math.min(...waits) : 0;
-  if (minWait > 0 && minWait < 55 * 60 * 1000) {
-    const mins = Math.max(1, Math.ceil(minWait / 60000));
-    return new Error(`Лимит запросов Warcraft Logs исчерпан. Попробуй позже — примерно через ${mins} мин.`);
+let rateLimitInfoCache = null;
+
+async function getRateLimitInfo() {
+  if (rateLimitInfoCache && Date.now() - rateLimitInfoCache.at < 30000) return rateLimitInfoCache.info;
+  const query =
+    "{rateLimitData{limitPerHour pointsSpentThisHour pointsResetIn databaseLimitPerHour databasePointsSpentThisHour userHasRemainingPoints userPointsResetIn}}";
+  for (const cred of getCredentials().slice(0, 2)) {
+    try {
+      const token = await accessTokenFor(cred);
+      const state = stateFor(cred);
+      const endpoint = state.endpoint || cred.endpoint;
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          authorization: "Bearer " + token,
+          "content-type": "application/json",
+          accept: "application/json",
+          "user-agent": "hyjal-hunter-report/1.0",
+        },
+        body: JSON.stringify({ query }),
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!res.ok) continue;
+      const json = await res.json();
+      const info = json && json.data && json.data.rateLimitData;
+      if (info) {
+        rateLimitInfoCache = { at: Date.now(), info };
+        return info;
+      }
+    } catch {}
   }
-  return new Error("Лимит запросов Warcraft Logs исчерпан. Попробуй позже — лимит сбрасывается раз в час.");
+  return null;
+}
+
+function pluralMinutes(n) {
+  const m10 = n % 10;
+  const m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return "минуту";
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "минуты";
+  return "минут";
+}
+
+async function rateLimitError() {
+  const info = await getRateLimitInfo();
+  let mins = 0;
+  if (info) {
+    const resetSec = Number(info.pointsResetIn) || Number(info.userPointsResetIn) || 0;
+    if (resetSec > 0) mins = Math.max(1, Math.ceil(resetSec / 60));
+  }
+  if (!mins) {
+    const creds = getCredentials();
+    const now = Date.now();
+    const waits = creds
+      .map((c) => (credState.get(c.key)?.blockedUntil || 0) - now)
+      .filter((ms) => ms > 0);
+    const minWait = waits.length ? Math.min(...waits) : 0;
+    if (minWait > 0 && minWait < 55 * 60 * 1000) mins = Math.max(1, Math.ceil(minWait / 60000));
+  }
+  const limit = info ? Math.round(Number(info.limitPerHour) || 0) : 0;
+  const spent = info ? Math.round(Number(info.pointsSpentThisHour) || 0) : 0;
+  const pointsText = limit > 0 ? ` (${spent} из ${limit} points)` : "";
+  if (mins > 0) {
+    return new Error(`Лимит запросов Warcraft Logs исчерпан${pointsText}. Повторите через ${mins} ${pluralMinutes(mins)}.`);
+  }
+  return new Error(`Лимит запросов Warcraft Logs исчерпан${pointsText}. Повторите позже — лимит сбрасывается раз в час.`);
 }
 
 async function gql(query, variables = {}, opts = {}) {
@@ -198,7 +251,7 @@ async function gql(query, variables = {}, opts = {}) {
       const waits = creds
         .map((c) => (credState.get(c.key)?.blockedUntil || 0) - now)
         .filter((ms) => ms > 0);
-      if (waits.length) throw rateLimitError();
+      if (waits.length) throw await rateLimitError();
       throw lastErr || new Error("Не удалось получить ответ WCL");
     }
     let token;
@@ -241,7 +294,7 @@ async function gql(query, variables = {}, opts = {}) {
         const retryAfter = Number(res.headers.get("retry-after") || 0);
         blockCredential(cred.key, retryAfter > 0 ? retryAfter * 1000 : 60 * 60 * 1000);
         failed.add(cred.key);
-        lastErr = rateLimitError();
+        lastErr = await rateLimitError();
         continue;
       }
       if (res.status >= 500) {
@@ -260,7 +313,7 @@ async function gql(query, variables = {}, opts = {}) {
         if (/rate limit|too many/i.test(msg)) {
           blockCredential(cred.key, 60 * 60 * 1000);
           failed.add(cred.key);
-          lastErr = rateLimitError();
+          lastErr = await rateLimitError();
           continue;
         }
         throw new Error("WCL API: " + msg.slice(0, 500));
